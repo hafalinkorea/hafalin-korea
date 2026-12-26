@@ -1,0 +1,363 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142B4A">
+
+  <title>HAFALIN KOREA | Belajar Kosakata Bahasa Korea</title>
+
+  <style>
+    :root {
+      --navy: #142B4A;
+      --blue: #2878D0;
+      --sky: #EAF4FF;
+      --coral: #FF786F;
+      --yellow: #FFD166;
+      --purple: #8174D8;
+      --green: #32A889;
+      --text: #23344D;
+      --muted: #718096;
+      --background: #F5F7FC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--navy);
+      padding: 14px 7%;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 18px rgba(20,43,74,0.15);
+    }
+
+    .logo {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid white;
+    }
+
+    .brand h1 {
+      color: white;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      color: var(--yellow);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .banner {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 48px auto;
+      padding: 0 22px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .welcome .tag {
+      display: inline-block;
+      background: #E3F0FF;
+      color: #2878D0;
+      padding: 8px 17px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .welcome h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 27px 20px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #E8EDF5;
+      box-shadow: 0 7px 25px rgba(35,52,77,0.05);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 30px rgba(35,52,77,0.12);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .card:nth-child(1) { --accent: var(--coral); }
+    .card:nth-child(2) { --accent: var(--blue); }
+    .card:nth-child(3) { --accent: var(--purple); }
+    .card:nth-child(4) { --accent: var(--green); }
+
+    .icon-box {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 17px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 22px;
+      background: color-mix(in srgb, var(--accent) 13%, white);
+      font-size: 36px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 11px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 66px;
+    }
+
+    .card button {
+      margin-top: 17px;
+      width: 100%;
+      padding: 12px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card button:hover {
+      background: var(--blue);
+      transform: scale(1.02);
+    }
+
+    .info {
+      margin-top: 38px;
+      padding: 32px 22px;
+      text-align: center;
+      background: linear-gradient(120deg, #E8F2FF, #F1EDFF);
+      border-radius: 20px;
+      line-height: 2;
+    }
+
+    .info h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .info p {
+      color: #50627B;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 50px;
+      background: var(--navy);
+      color: white;
+      padding: 30px 15px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: var(--yellow);
+      font-size: 17px;
+    }
+
+    @media (max-width: 900px) {
+      .menu {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      header {
+        padding: 12px 16px;
+      }
+
+      .logo {
+        width: 55px;
+        height: 55px;
+      }
+
+      .brand h1 {
+        font-size: 19px;
+      }
+
+      .brand p {
+        font-size: 10px;
+      }
+
+      .container {
+        margin: 32px auto;
+        padding: 0 15px;
+      }
+
+      .welcome h2 {
+        font-size: 23px;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card p {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img
+      src="logo-hafalin-korea.webp"
+      alt="Logo HAFALIN KOREA"
+      class="logo"
+    >
+
+    <div class="brand">
+      <h1>HAFALIN KOREA</h1>
+      <p>Hafalan Kosa Kata Jadi Lebih Terasah!</p>
+    </div>
+  </header>
+
+  <img
+    src="banner-hafalin-korea.webp"
+    alt="Banner HAFALIN KOREA"
+    class="banner"
+  >
+
+  <main class="container">
+
+    <section class="welcome">
+      <span class="tag">🇰🇷 BELAJAR BAHASA KOREA</span>
+
+      <h2>Selamat Datang di HAFALIN KOREA</h2>
+
+      <p>
+        Mari belajar dan mengasah hafalan kosakata bahasa Korea
+        untuk persiapan EPS-TOPIK dan TOPIK.
+      </p>
+    </section>
+
+    <section class="menu">
+
+      <div class="card">
+        <div class="icon-box">👤</div>
+        <h3>Akun Siswa</h3>
+        <p>Masuk dan kelola akun belajar Anda.</p>
+        <button onclick="alert('Fitur akun segera tersedia.')">
+          Masuk
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">📚</div>
+        <h3>Bank Kosakata</h3>
+        <p>Pelajari kumpulan kosakata Korea-Indonesia dalam 60 bab.</p>
+        <button onclick="alert('Bank kosakata segera tersedia.')">
+          Lihat Kosakata
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">🧠</div>
+        <h3>Hafalan Kosakata</h3>
+        <p>Hafalkan kosakata Korea ke Indonesia atau sebaliknya.</p>
+        <button onclick="alert('Fitur hafalan segera tersedia.')">
+          Mulai Hafalan
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">📝</div>
+        <h3>Ujian Kosakata</h3>
+        <p>Kerjakan latihan soal dan dapatkan nilai otomatis.</p>
+        <button onclick="alert('Fitur ujian segera tersedia.')">
+          Mulai Ujian
+        </button>
+      </div>
+
+    </section>
+
+    <section class="info">
+      <h3>HAFALIN KOREA</h3>
+      <p>📚 60 Bab Pembelajaran Kosakata</p>
+      <p>🔄 Hafalan Korea-Indonesia dan Indonesia-Korea</p>
+      <p>🎯 Latihan dan Evaluasi Otomatis</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>HAFALIN KOREA</strong>
+    <br>
+    Hafalan Kosa Kata Jadi Lebih Terasah!
+    <br>
+    © 2026 HAFALIN KOREA. Semua Hak Dilindungi.
+  </footer>
+
+</body>
+</html>
+```
+
