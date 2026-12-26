@@ -1,363 +1,401 @@
-```html
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#142B4A">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142B4A">
 
-  <title>HAFALIN KOREA | Belajar Kosakata Bahasa Korea</title>
+<title>HAFALIN KOREA | Belajar Kosakata Bahasa Korea</title>
 
-  <style>
-    :root {
-      --navy: #142B4A;
-      --blue: #2878D0;
-      --sky: #EAF4FF;
-      --coral: #FF786F;
-      --yellow: #FFD166;
-      --purple: #8174D8;
-      --green: #32A889;
-      --text: #23344D;
-      --muted: #718096;
-      --background: #F5F7FC;
-      --white: #FFFFFF;
-    }
+<style>
+:root {
+  --navy: #142B4A;
+  --blue: #2878D0;
+  --sky: #EAF4FF;
+  --coral: #FF786F;
+  --yellow: #FFD166;
+  --purple: #8174D8;
+  --green: #32A889;
+  --background: #F5F7FC;
+  --white: #FFFFFF;
+  --text: #26364B;
+  --muted: #718096;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      background: var(--background);
-      color: var(--text);
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-    header {
-      background: var(--navy);
-      padding: 14px 7%;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      box-shadow: 0 4px 18px rgba(20,43,74,0.15);
-    }
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: auto;
+}
 
-    .logo {
-      width: 65px;
-      height: 65px;
-      object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid white;
-    }
+header {
+  background: var(--white);
+  padding: 18px 0;
+  box-shadow: 0 3px 15px rgba(20,43,74,.07);
+}
 
-    .brand h1 {
-      color: white;
-      font-size: 24px;
-      letter-spacing: 1px;
-    }
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
 
-    .brand p {
-      color: var(--yellow);
-      font-size: 12px;
-      margin-top: 6px;
-    }
+.logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
 
-    .banner {
-      width: 100%;
-      display: block;
-      height: auto;
-    }
+.brand h1 {
+  color: var(--navy);
+  font-size: 23px;
+  letter-spacing: 1px;
+}
 
-    .container {
-      max-width: 1150px;
-      margin: 48px auto;
-      padding: 0 22px;
-    }
+.brand p {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: bold;
+}
 
-    .welcome {
-      text-align: center;
-      margin-bottom: 36px;
-    }
+.banner {
+  width: 100%;
+  display: block;
+  margin: 25px auto;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(20,43,74,.10);
+}
 
-    .welcome .tag {
-      display: inline-block;
-      background: #E3F0FF;
-      color: #2878D0;
-      padding: 8px 17px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
+.welcome {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
 
-    .welcome h2 {
-      color: var(--navy);
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+.welcome h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
 
-    .welcome p {
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-    }
+.welcome p {
+  color: var(--muted);
+}
 
-    .menu {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
+.section-title {
+  color: var(--navy);
+  margin: 25px 0 15px;
+  font-size: 21px;
+}
 
-    .card {
-      background: white;
-      padding: 27px 20px;
-      border-radius: 20px;
-      text-align: center;
-      border: 1px solid #E8EDF5;
-      box-shadow: 0 7px 25px rgba(35,52,77,0.05);
-      transition: 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
 
-    .card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 14px 30px rgba(35,52,77,0.12);
-    }
+.menu-card {
+  background: var(--white);
+  padding: 23px;
+  border-radius: 16px;
+  border: 1px solid #E8EDF5;
+  box-shadow: 0 5px 15px rgba(20,43,74,.04);
+  transition: .2s;
+}
 
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 5px;
-      background: var(--accent);
-    }
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(20,43,74,.10);
+}
 
-    .card:nth-child(1) { --accent: var(--coral); }
-    .card:nth-child(2) { --accent: var(--blue); }
-    .card:nth-child(3) { --accent: var(--purple); }
-    .card:nth-child(4) { --accent: var(--green); }
+.menu-card h3 {
+  color: var(--navy);
+  margin-bottom: 7px;
+}
 
-    .icon-box {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 17px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 22px;
-      background: color-mix(in srgb, var(--accent) 13%, white);
-      font-size: 36px;
-    }
+.menu-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
 
-    .card h3 {
-      color: var(--navy);
-      font-size: 18px;
-      margin-bottom: 11px;
-    }
+.menu-card button,
+.back-button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--blue);
+}
 
-    .card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-      min-height: 66px;
-    }
+.profile-card { border-top: 5px solid var(--coral); }
+.bank-card { border-top: 5px solid var(--blue); }
+.study-card { border-top: 5px solid var(--purple); }
+.quiz-card { border-top: 5px solid var(--green); }
 
-    .card button {
-      margin-top: 17px;
-      width: 100%;
-      padding: 12px;
-      background: var(--navy);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+.profile-section {
+  display: none;
+  background: var(--white);
+  padding: 25px;
+  border-radius: 16px;
+  margin: 25px 0;
+  box-shadow: 0 5px 18px rgba(20,43,74,.06);
+}
 
-    .card button:hover {
-      background: var(--blue);
-      transform: scale(1.02);
-    }
+.profile-section h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
 
-    .info {
-      margin-top: 38px;
-      padding: 32px 22px;
-      text-align: center;
-      background: linear-gradient(120deg, #E8F2FF, #F1EDFF);
-      border-radius: 20px;
-      line-height: 2;
-    }
+.profile-description {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
 
-    .info h3 {
-      color: var(--navy);
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
 
-    .info p {
-      color: #50627B;
-      font-size: 14px;
-    }
+.profile-field {
+  background: #F5F7FC;
+  padding: 15px;
+  border-radius: 11px;
+  border: 1px solid #E8EDF5;
+}
 
-    footer {
-      margin-top: 50px;
-      background: var(--navy);
-      color: white;
-      padding: 30px 15px;
-      text-align: center;
-      font-size: 13px;
-      line-height: 2;
-    }
+.profile-field label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
 
-    footer strong {
-      color: var(--yellow);
-      font-size: 17px;
-    }
+.profile-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: bold;
+}
 
-    @media (max-width: 900px) {
-      .menu {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+.readonly-note {
+  background: var(--sky);
+  color: var(--navy);
+  padding: 13px;
+  border-radius: 10px;
+  margin: 18px 0;
+  font-size: 13px;
+}
 
-    @media (max-width: 550px) {
-      header {
-        padding: 12px 16px;
-      }
+.back-button {
+  background: var(--navy);
+}
 
-      .logo {
-        width: 55px;
-        height: 55px;
-      }
+.information {
+  background: var(--sky);
+  padding: 22px;
+  border-radius: 15px;
+  margin: 30px 0;
+}
 
-      .brand h1 {
-        font-size: 19px;
-      }
+.information h3 {
+  color: var(--navy);
+  margin-bottom: 7px;
+}
 
-      .brand p {
-        font-size: 10px;
-      }
+.information p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
-      .container {
-        margin: 32px auto;
-        padding: 0 15px;
-      }
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 35px;
+  font-size: 13px;
+}
 
-      .welcome h2 {
-        font-size: 23px;
-      }
-
-      .menu {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .card p {
-        min-height: auto;
-      }
-    }
-  </style>
+@media (max-width: 600px) {
+  .brand h1 { font-size: 19px; }
+  .logo { width: 55px; height: 55px; }
+  .menu-grid, .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .welcome, .profile-section {
+    padding: 19px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <img
-      src="logo-hafalin-korea.png"
-      alt="Logo HAFALIN KOREA"
-      class="logo"
-    >
+<header>
+  <div class="container header-content">
+    <img src="logo-hafalin-korea.png"
+         alt="Logo HAFALIN KOREA"
+         class="logo">
 
     <div class="brand">
       <h1>HAFALIN KOREA</h1>
       <p>Hafalan Kosa Kata Jadi Lebih Terasah!</p>
     </div>
-  </header>
+  </div>
+</header>
 
-  <img
-    src="banner-hafalin-korea.png"
-    alt="Banner HAFALIN KOREA"
-    class="banner"
-  >
+<main class="container">
 
-  <main class="container">
+  <img src="banner-hafalin-korea.png"
+       alt="Banner HAFALIN KOREA"
+       class="banner">
 
-    <section class="welcome">
-      <span class="tag">🇰🇷 BELAJAR BAHASA KOREA</span>
+  <section class="welcome" id="welcome">
+    <h2>Selamat Datang di HAFALIN KOREA!</h2>
+    <p>
+      Hafalan Kosa Kata Jadi Lebih Terasah!
+    </p>
+  </section>
 
-      <h2>Selamat Datang di HAFALIN KOREA</h2>
+  <section id="mainMenu">
+    <h2 class="section-title">Menu Utama</h2>
 
-      <p>
-        Mari belajar dan mengasah hafalan kosakata bahasa Korea
-        untuk persiapan EPS-TOPIK dan TOPIK.
-      </p>
-    </section>
+    <div class="menu-grid">
 
-    <section class="menu">
-
-      <div class="card">
-        <div class="icon-box">👤</div>
-        <h3>Akun Siswa</h3>
-        <p>Masuk dan kelola akun belajar Anda.</p>
-        <button onclick="alert('Fitur akun segera tersedia.')">
-          Masuk
-        </button>
+      <div class="menu-card profile-card">
+        <h3>Akun Pengguna</h3>
+        <p>Lihat informasi dan status akun pengguna.</p>
+        <button onclick="showProfile()">Buka Profil</button>
       </div>
 
-      <div class="card">
-        <div class="icon-box">📚</div>
+      <div class="menu-card bank-card">
         <h3>Bank Kosakata</h3>
-        <p>Pelajari kumpulan kosakata Korea-Indonesia dalam 60 bab.</p>
-        <button onclick="alert('Bank kosakata segera tersedia.')">
-          Lihat Kosakata
-        </button>
+        <p>Kumpulan kosakata Korea untuk EPS-TOPIK dan TOPIK.</p>
+        <button onclick="comingSoon()">Buka Bank Kosakata</button>
       </div>
 
-      <div class="card">
-        <div class="icon-box">🧠</div>
+      <div class="menu-card study-card">
         <h3>Hafalan Kosakata</h3>
-        <p>Hafalkan kosakata Korea ke Indonesia atau sebaliknya.</p>
-        <button onclick="alert('Fitur hafalan segera tersedia.')">
-          Mulai Hafalan
-        </button>
+        <p>Latihan menghafal Korea-Indonesia dan sebaliknya.</p>
+        <button onclick="comingSoon()">Mulai Hafalan</button>
       </div>
 
-      <div class="card">
-        <div class="icon-box">📝</div>
+      <div class="menu-card quiz-card">
         <h3>Ujian Kosakata</h3>
-        <p>Kerjakan latihan soal dan dapatkan nilai otomatis.</p>
-        <button onclick="alert('Fitur ujian segera tersedia.')">
-          Mulai Ujian
-        </button>
+        <p>Uji kemampuan dan lihat hasil latihan kosakata.</p>
+        <button onclick="comingSoon()">Mulai Ujian</button>
       </div>
 
-    </section>
+    </div>
+  </section>
 
-    <section class="info">
-      <h3>HAFALIN KOREA</h3>
-      <p>📚 60 Bab Pembelajaran Kosakata</p>
-      <p>🔄 Hafalan Korea-Indonesia dan Indonesia-Korea</p>
-      <p>🎯 Latihan dan Evaluasi Otomatis</p>
-    </section>
+  <section class="profile-section" id="profileSection">
+    <h2>Profil Pengguna</h2>
+    <p class="profile-description">
+      Informasi identitas dan masa berlaku akun HAFALIN KOREA.
+    </p>
 
-  </main>
+    <div class="profile-grid">
 
-  <footer>
-    <strong>HAFALIN KOREA</strong>
-    <br>
-    Hafalan Kosa Kata Jadi Lebih Terasah!
-    <br>
-    © 2026 HAFALIN KOREA. Semua Hak Dilindungi.
-  </footer>
+      <div class="profile-field">
+        <label>Nomor Pendaftaran</label>
+        <input type="text" value="Belum tersedia" readonly>
+      </div>
+
+      <div class="profile-field">
+        <label>Nama Pengguna</label>
+        <input type="text" value="Belum tersedia" readonly>
+      </div>
+
+      <div class="profile-field">
+        <label>Nomor Handphone</label>
+        <input type="text" value="Belum tersedia" readonly>
+      </div>
+
+      <div class="profile-field">
+        <label>Tanggal Aktivasi</label>
+        <input type="text" value="Belum tersedia" readonly>
+      </div>
+
+      <div class="profile-field">
+        <label>Tanggal Expired</label>
+        <input type="text" value="Belum tersedia" readonly>
+      </div>
+
+    </div>
+
+    <div class="readonly-note">
+      <strong>Informasi:</strong>
+      Data profil ini hanya dapat dilihat oleh pengguna.
+      Perubahan data tertentu hanya dapat dilakukan oleh admin.
+    </div>
+
+    <button class="back-button" onclick="hideProfile()">
+      Kembali ke Menu Utama
+    </button>
+  </section>
+
+  <section class="information">
+  <h3>Menghafal Lebih Terasah!</h3>
+  <p>
+    HAFALIN KOREA hadir untuk mengingatkanmu bahwa setiap
+    langkah kecil sangat berarti. Mulailah dari satu kata,
+    terus tambah kosakata, dan semakin dekat dengan impianmu
+    menguasai bahasa Korea. Belajar sedikit demi sedikit,
+    asalkan tidak pernah berhenti melangkah!
+  </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>2026 HAFALIN KOREA</p>
+  <p>Hafalan Kosa Kata Jadi Lebih Terasah!</p>
+</footer>
+
+<script>
+function showProfile() {
+  document.getElementById("mainMenu").style.display = "none";
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("profileSection").style.display = "block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function hideProfile() {
+  document.getElementById("profileSection").style.display = "none";
+  document.getElementById("mainMenu").style.display = "block";
+  document.getElementById("welcome").style.display = "block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function comingSoon() {
+  alert("Fitur ini sedang dalam tahap pengembangan.");
+}
+</script>
 
 </body>
 </html>
-```
-
