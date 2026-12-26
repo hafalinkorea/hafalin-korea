@@ -20,7 +20,7 @@
   --background: #F5F7FC;
   --white: #FFFFFF;
   --text: #26364B;
-  --muted: #718096;
+  --muted: #66758A;
 }
 
 * {
@@ -31,9 +31,9 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: var(--background);
+  background: linear-gradient(135deg, #F5F7FC, #EEF4FF);
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .container {
@@ -42,10 +42,12 @@ body {
   margin: auto;
 }
 
+/* HEADER */
+
 header {
-  background: var(--white);
+  background: white;
   padding: 18px 0;
-  box-shadow: 0 3px 15px rgba(20,43,74,.07);
+  box-shadow: 0 4px 18px rgba(20,43,74,.09);
 }
 
 .header-content {
@@ -61,110 +63,204 @@ header {
 }
 
 .brand h1 {
-  color: var(--navy);
-  font-size: 23px;
+  background: linear-gradient(90deg, #1456B8, #2878D0, #7652C8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 25px;
+  font-weight: 900;
   letter-spacing: 1px;
 }
 
 .brand p {
-  color: var(--blue);
+  color: #E05B67;
   font-size: 13px;
   font-weight: bold;
 }
+
+/* BANNER */
 
 .banner {
   width: 100%;
   display: block;
   margin: 25px auto;
   border-radius: 18px;
-  box-shadow: 0 5px 20px rgba(20,43,74,.10);
+  box-shadow: 0 7px 24px rgba(20,43,74,.12);
 }
 
+/* WELCOME */
+
 .welcome {
-  background: var(--white);
-  padding: 25px;
-  border-radius: 16px;
+  background: white;
+  padding: 27px;
+  border-radius: 18px;
   margin-bottom: 25px;
+  border-left: 5px solid #2878D0;
+  box-shadow: 0 5px 18px rgba(20,43,74,.05);
 }
 
 .welcome h2 {
-  color: var(--navy);
+  background: linear-gradient(90deg, #1769D2, #7652C8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-bottom: 8px;
 }
 
 .welcome p {
-  color: var(--muted);
+  color: #66758A;
+  text-align: justify;
 }
 
+/* SECTION TITLE */
+
 .section-title {
-  color: var(--navy);
-  margin: 25px 0 15px;
-  font-size: 21px;
+  background: linear-gradient(90deg, #1769D2, #7652C8, #E05B67);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 28px 0 17px;
+  font-size: 23px;
+  font-weight: 900;
 }
+
+/* MENU */
 
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
 .menu-card {
-  background: var(--white);
-  padding: 23px;
-  border-radius: 16px;
+  --accent: #2878D0;
+  --accent2: #1769D2;
+
+  position: relative;
+  overflow: hidden;
+  background: white;
+  padding: 25px;
+  border-radius: 19px;
   border: 1px solid #E8EDF5;
-  box-shadow: 0 5px 15px rgba(20,43,74,.04);
-  transition: .2s;
+  border-top: 5px solid var(--accent);
+  box-shadow: 0 7px 20px rgba(20,43,74,.07);
+  transition: .25s ease;
+}
+
+.menu-card::after {
+  content: "";
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .055;
+  right: -45px;
+  top: -45px;
 }
 
 .menu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 22px rgba(20,43,74,.10);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 27px rgba(20,43,74,.13);
+}
+
+.profile-card {
+  --accent: #FF786F;
+  --accent2: #E44D72;
+}
+
+.bank-card {
+  --accent: #2878D0;
+  --accent2: #1555A8;
+}
+
+.study-card {
+  --accent: #9175E8;
+  --accent2: #6544C7;
+}
+
+.quiz-card {
+  --accent: #32A889;
+  --accent2: #13845F;
+}
+
+/* MODERN ICON */
+
+.menu-icon {
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 23px;
+  margin-bottom: 16px;
+  background: linear-gradient(145deg, #FFFFFF, #EDF3FC);
+  box-shadow:
+    0 7px 17px rgba(20,43,74,.10),
+    inset 0 2px 5px rgba(255,255,255,.9);
+}
+
+.menu-icon svg {
+  width: 65px;
+  height: 65px;
+  overflow: visible;
+  filter: drop-shadow(0 4px 3px rgba(20,43,74,.13));
 }
 
 .menu-card h3 {
-  color: var(--navy);
+  color: var(--accent2);
+  font-size: 19px;
   margin-bottom: 7px;
+  font-weight: 800;
 }
 
 .menu-card p {
-  color: var(--muted);
+  color: #64748B;
   font-size: 14px;
-  margin-bottom: 15px;
+  margin-bottom: 17px;
+  text-align: justify;
 }
+
+/* BUTTON */
 
 .menu-card button,
 .back-button {
   border: none;
-  padding: 10px 18px;
-  border-radius: 9px;
+  padding: 11px 19px;
+  border-radius: 11px;
   color: white;
   font-weight: bold;
   cursor: pointer;
-  background: var(--blue);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 4px 11px rgba(20,43,74,.13);
+  transition: .2s;
 }
 
-.profile-card { border-top: 5px solid var(--coral); }
-.bank-card { border-top: 5px solid var(--blue); }
-.study-card { border-top: 5px solid var(--purple); }
-.quiz-card { border-top: 5px solid var(--green); }
+.menu-card button:hover,
+.back-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+/* PROFILE */
 
 .profile-section {
   display: none;
-  background: var(--white);
-  padding: 25px;
-  border-radius: 16px;
+  background: white;
+  padding: 27px;
+  border-radius: 18px;
   margin: 25px 0;
-  box-shadow: 0 5px 18px rgba(20,43,74,.06);
+  box-shadow: 0 6px 22px rgba(20,43,74,.07);
+  border-top: 5px solid #2878D0;
 }
 
 .profile-section h2 {
-  color: var(--navy);
+  color: #1769D2;
   margin-bottom: 8px;
 }
 
 .profile-description {
-  color: var(--muted);
+  color: #66758A;
   margin-bottom: 20px;
   font-size: 14px;
 }
@@ -176,15 +272,15 @@ header {
 }
 
 .profile-field {
-  background: #F5F7FC;
+  background: linear-gradient(135deg, #F5F8FF, #EDF4FF);
   padding: 15px;
-  border-radius: 11px;
-  border: 1px solid #E8EDF5;
+  border-radius: 12px;
+  border: 1px solid #DFE9F7;
 }
 
 .profile-field label {
   display: block;
-  color: var(--muted);
+  color: #64748B;
   font-size: 13px;
   margin-bottom: 5px;
 }
@@ -194,58 +290,93 @@ header {
   border: none;
   outline: none;
   background: transparent;
-  color: var(--navy);
+  color: #1769D2;
   font-size: 15px;
   font-weight: bold;
 }
 
 .readonly-note {
-  background: var(--sky);
-  color: var(--navy);
-  padding: 13px;
-  border-radius: 10px;
-  margin: 18px 0;
+  background: linear-gradient(120deg, #EAF4FF, #F0EDFF);
+  color: #385477;
+  padding: 14px;
+  border-radius: 11px;
+  margin: 19px 0;
   font-size: 13px;
 }
 
 .back-button {
-  background: var(--navy);
+  background: linear-gradient(135deg, #2878D0, #142B4A);
 }
 
+/* INFORMATION */
+
 .information {
-  background: var(--sky);
-  padding: 22px;
-  border-radius: 15px;
-  margin: 30px 0;
+  background: linear-gradient(120deg, #E8F3FF, #F0EDFF, #FFF0F1);
+  padding: 25px;
+  border-radius: 17px;
+  margin: 32px 0;
+  border-left: 5px solid #8174D8;
 }
 
 .information h3 {
-  color: var(--navy);
-  margin-bottom: 7px;
+  background: linear-gradient(90deg, #1769D2, #7652C8, #E05B67);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+  font-size: 20px;
 }
 
 .information p {
-  color: var(--muted);
+  color: #52647A;
   font-size: 14px;
+  text-align: justify;
 }
 
+/* FOOTER */
+
 footer {
-  background: var(--navy);
+  background: linear-gradient(120deg, #142B4A, #204F83, #493C83);
   color: white;
   text-align: center;
-  padding: 22px;
+  padding: 23px;
   margin-top: 35px;
   font-size: 13px;
 }
 
+footer p:first-child {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 600px) {
-  .brand h1 { font-size: 19px; }
-  .logo { width: 55px; height: 55px; }
-  .menu-grid, .profile-grid {
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .brand p {
+    font-size: 11px;
+  }
+
+  .logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .menu-grid,
+  .profile-grid {
     grid-template-columns: 1fr;
   }
-  .welcome, .profile-section {
+
+  .welcome,
+  .profile-section {
     padding: 19px;
+  }
+
+  .menu-card {
+    padding: 21px;
   }
 }
 </style>
@@ -284,25 +415,140 @@ footer {
 
     <div class="menu-grid">
 
+      <!-- AKUN PENGGUNA -->
+
       <div class="menu-card profile-card">
+
+        <div class="menu-icon">
+          <svg viewBox="0 0 64 64" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="11" width="54" height="42"
+                  rx="9" fill="#D6E9FF"
+                  stroke="#1769D2" stroke-width="2.5"/>
+            <rect x="9" y="15" width="46" height="34"
+                  rx="6" fill="url(#idbg)"/>
+            <circle cx="23" cy="27" r="7"
+                    fill="#1769D2"/>
+            <path d="M12 44C13.5 37 18 34 23 34
+                     C28 34 32 37 34 44"
+                  fill="#1769D2"/>
+            <path d="M39 25H51M39 32H49M39 39H47"
+                  stroke="#FFFFFF" stroke-width="3"
+                  stroke-linecap="round"/>
+            <path d="M48 11V17"
+                  stroke="#FF786F" stroke-width="3"
+                  stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="idbg" x1="9" y1="15"
+                              x2="55" y2="49">
+                <stop stop-color="#2878D0"/>
+                <stop offset="1" stop-color="#72B7FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
         <h3>Akun Pengguna</h3>
         <p>Lihat informasi dan status akun pengguna.</p>
         <button onclick="showProfile()">Buka Profil</button>
       </div>
 
+      <!-- BANK KOSAKATA -->
+
       <div class="menu-card bank-card">
+
+        <div class="menu-icon">
+          <svg viewBox="0 0 64 64" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 16C16 11 25 13 32 19V53
+                     C24 47 15 45 7 49V16Z"
+                  fill="#FFB45E" stroke="#D97706"
+                  stroke-width="2.5"/>
+            <path d="M57 16C48 11 39 13 32 19V53
+                     C40 47 49 45 57 49V16Z"
+                  fill="#FFD58A" stroke="#D97706"
+                  stroke-width="2.5"/>
+            <path d="M32 19V53"
+                  stroke="#B76B19" stroke-width="2.5"/>
+            <path d="M13 24L25 27M13 31L25 34
+                     M39 27L51 24M39 34L51 31"
+                  stroke="#FFFFFF" stroke-width="2.5"
+                  stroke-linecap="round"/>
+            <path d="M10 12L30 16M54 12L34 16"
+                  stroke="#F59E0B" stroke-width="2"
+                  stroke-linecap="round"/>
+          </svg>
+        </div>
+
         <h3>Bank Kosakata</h3>
         <p>Kumpulan kosakata Korea untuk EPS-TOPIK dan TOPIK.</p>
         <button onclick="comingSoon()">Buka Bank Kosakata</button>
       </div>
 
+      <!-- HAFALAN KOSAKATA -->
+
       <div class="menu-card study-card">
+
+        <div class="menu-icon">
+          <svg viewBox="0 0 64 64" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M31 12C24 5 12 12 15 22
+                     C5 25 9 39 17 41
+                     C14 51 26 57 32 49V14Z"
+                  fill="#B99AF7" stroke="#7044C8"
+                  stroke-width="2.5"/>
+            <path d="M33 12C40 5 52 12 49 22
+                     C59 25 55 39 47 41
+                     C50 51 38 57 32 49V14Z"
+                  fill="#D4C1FF" stroke="#7044C8"
+                  stroke-width="2.5"/>
+            <path d="M32 12V51M20 23L27 28
+                     M44 23L37 28M19 39L27 37
+                     M45 39L37 37"
+                  stroke="#7044C8" stroke-width="2.5"
+                  stroke-linecap="round"/>
+            <path d="M9 12L12 8M52 8L55 12
+                     M32 4V1"
+                  stroke="#A78BFA" stroke-width="2.5"
+                  stroke-linecap="round"/>
+          </svg>
+        </div>
+
         <h3>Hafalan Kosakata</h3>
         <p>Latihan menghafal Korea-Indonesia dan sebaliknya.</p>
         <button onclick="comingSoon()">Mulai Hafalan</button>
       </div>
 
+      <!-- UJIAN KOSAKATA -->
+
       <div class="menu-card quiz-card">
+
+        <div class="menu-icon">
+          <svg viewBox="0 0 64 64" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="10" width="40" height="46"
+                  rx="7" fill="#B8F0D2"
+                  stroke="#15965D" stroke-width="2.5"/>
+            <rect x="19" y="6" width="26" height="9"
+                  rx="4" fill="#32A889"
+                  stroke="#13845F" stroke-width="2"/>
+            <path d="M21 27L25 31L32 23"
+                  stroke="#13845F" stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M36 27H45"
+                  stroke="#13845F" stroke-width="2.5"
+                  stroke-linecap="round"/>
+            <path d="M21 41L25 45L32 37"
+                  stroke="#13845F" stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M36 41H45"
+                  stroke="#13845F" stroke-width="2.5"
+                  stroke-linecap="round"/>
+          </svg>
+        </div>
+
         <h3>Ujian Kosakata</h3>
         <p>Uji kemampuan dan lihat hasil latihan kosakata.</p>
         <button onclick="comingSoon()">Mulai Ujian</button>
@@ -311,8 +557,12 @@ footer {
     </div>
   </section>
 
+  <!-- PROFIL PENGGUNA -->
+
   <section class="profile-section" id="profileSection">
+
     <h2>Profil Pengguna</h2>
+
     <p class="profile-description">
       Informasi identitas dan masa berlaku akun HAFALIN KOREA.
     </p>
@@ -355,17 +605,20 @@ footer {
     <button class="back-button" onclick="hideProfile()">
       Kembali ke Menu Utama
     </button>
+
   </section>
 
+  <!-- INFORMASI -->
+
   <section class="information">
-  <h3>Menghafal Lebih Terasah!</h3>
-  <p>
-    HAFALIN KOREA hadir untuk mengingatkanmu bahwa setiap
-    langkah kecil sangat berarti. Mulailah dari satu kata,
-    terus tambah kosakata, dan semakin dekat dengan impianmu
-    menguasai bahasa Korea. Belajar sedikit demi sedikit,
-    asalkan tidak pernah berhenti melangkah!
-  </p>
+    <h3>Menghafal Lebih Terasah!</h3>
+    <p>
+      HAFALIN KOREA hadir untuk mengingatkanmu bahwa setiap
+      langkah kecil sangat berarti. Mulailah dari satu kata,
+      terus tambah kosakata, dan semakin dekat dengan impianmu
+      menguasai bahasa Korea. Belajar sedikit demi sedikit,
+      asalkan tidak pernah berhenti melangkah!
+    </p>
   </section>
 
 </main>
