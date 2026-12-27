@@ -1,494 +1,16 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#142B4A">
-<title>HAFALIN KOREA | Belajar Kosakata Bahasa Korea</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --navy:#142B4A;--blue:#2878D0;--coral:#FF746F;
-  --yellow:#FFD166;--purple:#8067D8;--green:#2CA987;
-  --orange:#FF9E43;--pink:#EC75B5;--bg:#EDF3FC;
-  --white:#FFFFFF;--text:#263B58;--muted:#75849A;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Nunito',sans-serif;
-  background:radial-gradient(circle at 8% 8%,#D9E9FF 0,transparent 28%),
-  radial-gradient(circle at 92% 25%,#FFE0DD 0,transparent 25%),
-  radial-gradient(circle at 50% 70%,#E6DFFF 0,transparent 25%),var(--bg);
-  color:var(--text);overflow-x:hidden
-}
-button{font-family:inherit;cursor:pointer}
-.container{width:min(1120px,92%);margin:auto}
-.clay{
-  background:linear-gradient(145deg,#FFFFFF,#E7EEF8);
-  box-shadow:9px 9px 20px #C9D4E4,-9px -9px 20px #FFFFFF,inset 1px 1px 2px #FFFFFF;
-  border:1px solid rgba(255,255,255,.8)
-}
-
-/* HEADER */
-header{
-  background:linear-gradient(125deg,#142B4A,#245B91,#2878D0);
-  color:white;padding:22px 0;position:relative;overflow:hidden
-}
-header::before,header::after{
-  content:"";position:absolute;border:2px solid rgba(255,255,255,.15);
-  border-radius:35px;transform:rotate(35deg)
-}
-header::before{width:180px;height:180px;right:8%;top:-110px}
-header::after{width:100px;height:100px;right:25%;bottom:-75px}
-.header-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;position:relative;z-index:2
-}
-.brand{display:flex;align-items:center;gap:14px;min-width:0}
-.logo{
-  width:70px;height:70px;object-fit:contain;
-  background:linear-gradient(145deg,#FFFFFF,#DDEAFF);
-  border-radius:20px;padding:5px;
-  border:2px solid rgba(255,255,255,.9);
-  box-shadow:0 8px 0 rgba(8,28,55,.18),
-  0 13px 20px rgba(0,0,0,.22),
-  inset 0 3px 5px rgba(255,255,255,.95);
-  transition:.25s
-}
-.logo:hover{transform:translateY(-3px) rotate(-3deg)}
-.brand h1{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:1px}
-.brand p{font-size:13px;font-weight:700;color:#DDEBFF}
-.menu-toggle{
-  width:54px;height:54px;flex-shrink:0;
-  border:2px solid rgba(255,255,255,.9);
-  border-radius:17px;
-  background:linear-gradient(145deg,#FFFFFF,#D3E4F9);
-  box-shadow:0 6px 0 #9BB7D8,0 10px 17px rgba(5,25,55,.3),inset 0 3px 5px #FFFFFF;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:6px;transition:.2s
-}
-.menu-toggle:hover{transform:translateY(-3px)}
-.menu-toggle:active{transform:translateY(3px)}
-.menu-toggle span{
-  width:23px;height:3px;border-radius:5px;
-  background:linear-gradient(90deg,#142B4A,#2878D0)
-}
-.header-decoration{position:absolute;right:5%;bottom:10px;display:flex;gap:9px;opacity:.45}
-.header-decoration span{width:10px;height:10px;border:2px solid white;transform:rotate(45deg)}
-
-/* DRAWER */
-.nav-overlay{
-  position:fixed;inset:0;background:rgba(13,30,53,.52);
-  backdrop-filter:blur(5px);z-index:1000;opacity:0;visibility:hidden;transition:.3s
-}
-.nav-overlay.active{opacity:1;visibility:visible}
-.nav-drawer{
-  position:fixed;z-index:1001;top:0;right:0;width:min(370px,88%);height:100%;
-  padding:25px 22px;overflow-y:auto;
-  background:radial-gradient(circle at top right,#DDEAFF,transparent 35%),
-  linear-gradient(145deg,#F8FBFF,#E5EDF9);
-  box-shadow:-12px 0 35px rgba(12,35,65,.2);
-  transform:translateX(110%);transition:transform .35s ease;border-radius:25px 0 0 25px
-}
-.nav-drawer.active{transform:translateX(0)}
-.drawer-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.drawer-brand{display:flex;align-items:center;gap:10px}
-.drawer-brand img{
-  width:45px;height:45px;object-fit:contain;border-radius:14px;
-  background:linear-gradient(145deg,#FFFFFF,#DDEAFF);
-  padding:3px;border:1px solid white;
-  box-shadow:0 4px 0 #B9CBE2,0 7px 12px rgba(30,55,90,.16),inset 0 2px 4px white
-}
-.drawer-brand h2{font-size:17px;font-weight:900;color:var(--navy)}
-.close-menu{
-  border:1px solid white;width:40px;height:40px;border-radius:13px;
-  font-size:25px;color:var(--navy);
-  background:linear-gradient(145deg,#FFFFFF,#D9E7F8);
-  box-shadow:0 4px 0 #B8CBE3,0 7px 12px rgba(30,55,90,.15),inset 0 2px 4px white
-}
-.drawer-caption{
-  font-size:11px;font-weight:900;letter-spacing:1.2px;padding:10px 12px;
-  border-radius:11px;margin:22px 0 13px
-}
-.drawer-caption.main{color:#2466B0;background:#DCEBFF;border-left:4px solid var(--blue)}
-.drawer-caption.about{color:#218A70;background:#DDF5EC;border-left:4px solid var(--green)}
-.nav-link{
-  display:flex;align-items:center;gap:13px;padding:12px 14px;margin-bottom:10px;
-  border-radius:16px;text-decoration:none;color:var(--text);font-size:14px;font-weight:800;
-  background:linear-gradient(145deg,#FFFFFF,#E8EFF9);
-  box-shadow:5px 5px 10px #D0D9E7,-4px -4px 10px #FFFFFF;
-  transition:.2s;border:1px solid rgba(255,255,255,.8)
-}
-.nav-link:hover{transform:translateX(-4px);color:var(--blue)}
-.nav-icon{
-  width:40px;height:40px;flex-shrink:0;border-radius:13px;
-  display:grid;place-items:center;font-size:20px;
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 4px 0 rgba(40,70,110,.13),0 6px 10px rgba(30,55,90,.12),inset 0 3px 5px rgba(255,255,255,.9)
-}
-.nav-icon.blue{background:linear-gradient(145deg,#EDF6FF,#BFD9FF)}
-.nav-icon.coral{background:linear-gradient(145deg,#FFF0ED,#FFC6BE)}
-.nav-icon.purple{background:linear-gradient(145deg,#F3EEFF,#D2C2FF)}
-.nav-icon.green{background:linear-gradient(145deg,#EDFFF5,#BCEBD4)}
-.drawer-footer{
-  margin-top:25px;padding:18px;border-radius:17px;
-  background:linear-gradient(135deg,#DCEBFF,#F0E7FF);
-  text-align:center;color:#647997;font-size:12px;font-weight:700;
-  box-shadow:inset 4px 4px 8px #D0D9E7,inset -4px -4px 8px white
-}
-
-/* BERANDA */
-.banner-section{margin:28px auto}
-.banner{
-  width:100%;display:block;object-fit:cover;border-radius:25px;
-  box-shadow:8px 8px 18px #CAD5E5,-8px -8px 18px #FFFFFF
-}
-.welcome{text-align:center;padding:22px 15px 28px}
-.welcome h2{font-size:clamp(23px,4vw,32px);color:var(--navy);font-weight:900;margin-bottom:8px}
-.welcome p{color:var(--muted);font-weight:700;font-size:15px}
-.section-title{text-align:center;margin:15px 0 25px}
-.section-title h2{color:var(--navy);font-size:25px;font-weight:900}
-.section-title p{color:var(--muted);font-size:14px;margin-top:5px}
-
-/* MENU */
-.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:45px}
-.menu-card{
-  padding:23px 16px;border-radius:23px;text-align:center;
-  transition:.25s;position:relative;overflow:hidden
-}
-.menu-card::before{
-  content:"";position:absolute;width:85px;height:85px;right:-35px;top:-35px;
-  border-radius:50%;opacity:.16;background:currentColor
-}
-.menu-card:hover{transform:translateY(-7px)}
-.account{background:linear-gradient(145deg,#FFF1EE,#FFE3DF);border:1px solid #FFD7D1;box-shadow:8px 8px 18px #E6CFCC,-7px -7px 17px #FFFFFF}
-.bank{background:linear-gradient(145deg,#EDF5FF,#DFECFF);border:1px solid #D4E5FC;box-shadow:8px 8px 18px #CFDCEB,-7px -7px 17px #FFFFFF}
-.memory{background:linear-gradient(145deg,#F3EFFF,#E9E1FF);border:1px solid #E1D7FF;box-shadow:8px 8px 18px #D9D0EC,-7px -7px 17px #FFFFFF}
-.exam{background:linear-gradient(145deg,#ECFAF3,#DDF3E8);border:1px solid #D1EBDD;box-shadow:8px 8px 18px #CFE2D8,-7px -7px 17px #FFFFFF}
-.menu-icon{
-  width:82px;height:82px;display:grid;place-items:center;
-  margin:0 auto 17px;border-radius:25px;font-size:39px;
-  position:relative;border:1px solid rgba(255,255,255,.95);
-  box-shadow:0 7px 0 rgba(45,65,100,.12),0 12px 18px rgba(35,55,90,.15),inset 0 4px 7px rgba(255,255,255,.95);
-  text-shadow:0 3px 3px rgba(30,50,80,.17);transition:.3s;isolation:isolate
-}
-.menu-icon::before{
-  content:"";position:absolute;top:7px;left:10px;width:35px;height:13px;
-  border-radius:50%;background:rgba(255,255,255,.55);filter:blur(3px);transform:rotate(-28deg);z-index:-1
-}
-.menu-icon::after{content:"";position:absolute;inset:5px;border-radius:20px;border:1px solid rgba(255,255,255,.35);pointer-events:none}
-.menu-card:hover .menu-icon{transform:translateY(-5px) rotate(-4deg) scale(1.04)}
-.account .menu-icon{background:linear-gradient(145deg,#FFECE8,#FFBEB5)}
-.bank .menu-icon{background:linear-gradient(145deg,#EAF4FF,#AFCFFF)}
-.memory .menu-icon{background:linear-gradient(145deg,#F0EAFF,#C6B5FF)}
-.exam .menu-icon{background:linear-gradient(145deg,#E8FFF1,#A9E2C4)}
-.menu-card h3{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:7px}
-.menu-card p{font-size:12px;line-height:1.6;color:var(--muted);min-height:40px;margin-bottom:15px}
-.menu-card button{
-  width:100%;border:0;border-radius:13px;padding:11px;color:white;font-size:13px;
-  font-weight:900;box-shadow:0 5px 10px rgba(0,0,0,.12);transition:.2s
-}
-.menu-card button:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.account button{background:var(--coral)}.bank button{background:var(--blue)}
-.memory button{background:var(--purple)}.exam button{background:var(--green)}
-
-/* PROFIL */
-.profile-section{display:none;padding:25px;border-radius:24px;margin-bottom:35px}
-.profile-section.show{display:block;animation:fadeIn .3s ease}
-.profile-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px}
-.profile-heading h2{color:var(--navy);font-size:22px;font-weight:900}
-.close-profile{border:0;background:#FFE2E0;color:#D94E4A;border-radius:12px;padding:9px 14px;font-weight:900}
-.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.profile-item{padding:15px;border-radius:15px;background:#EAF0F9;box-shadow:inset 4px 4px 8px #D1DCEB,inset -4px -4px 8px white}
-.profile-item label{display:block;font-size:12px;font-weight:900;color:var(--muted);margin-bottom:7px}
-.profile-item p{font-size:14px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}
-.profile-actions{display:flex;justify-content:flex-end;margin-top:20px}
-.logout-button{
-  border:0;border-radius:12px;padding:11px 20px;background:#FFE2E0;
-  color:#D94E4A;font-weight:900
-}
-
-/* LOGIN */
-.login-section{
-  display:none;position:fixed;inset:0;z-index:2000;
-  background:rgba(13,30,53,.65);backdrop-filter:blur(6px);
-  align-items:center;justify-content:center;padding:18px
-}
-.login-section.show{display:flex}
-.login-card{
-  width:min(420px,100%);padding:28px;border-radius:25px;
-  background:linear-gradient(145deg,#FFFFFF,#E7EEF8);
-  box-shadow:12px 12px 30px rgba(10,30,60,.25),inset 1px 1px 3px white;
-  animation:fadeIn .25s ease
-}
-.login-logo{
-  width:75px;height:75px;object-fit:contain;display:block;margin:0 auto 14px;
-  padding:5px;border-radius:20px;background:#EAF2FF;
-  box-shadow:0 5px 0 #C6D6EA,0 9px 15px rgba(30,55,90,.12)
-}
-.login-card h2{text-align:center;color:var(--navy);font-size:23px;font-weight:900}
-.login-subtitle{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin:6px 0 22px}
-.login-field{margin-bottom:15px}
-.login-field label{display:block;font-size:13px;font-weight:900;color:var(--navy);margin-bottom:7px}
-.login-field input{
-  width:100%;padding:13px 14px;border:1px solid #D5E0EF;border-radius:13px;
-  background:#F7FAFF;font-family:inherit;font-size:14px;font-weight:700;
-  color:var(--navy);outline:none
-}
-.login-field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(40,120,208,.12)}
-.login-submit{
-  width:100%;border:0;border-radius:13px;padding:14px;margin-top:5px;
-  background:linear-gradient(120deg,#245B91,#2878D0);color:white;
-  font-size:14px;font-weight:900;box-shadow:0 5px 12px rgba(40,100,170,.25)
-}
-.login-submit:disabled{opacity:.6;cursor:wait}
-.login-cancel{
-  width:100%;border:0;background:transparent;color:var(--muted);
-  font-size:13px;font-weight:800;padding:13px;margin-top:5px
-}
-.login-message{
-  display:none;margin:0 0 14px;padding:11px;border-radius:11px;
-  font-size:12px;font-weight:800;text-align:center
-}
-.login-message.error{display:block;background:#FFE8E6;color:#C54D48}
-.login-message.success{display:block;background:#E2F7EC;color:#218A70}
-.information{margin:35px 0;padding:30px;border-radius:25px;position:relative;overflow:hidden}
-.information::after{
-  content:"한";position:absolute;right:20px;bottom:-35px;font-size:120px;
-  font-weight:900;color:rgba(40,120,208,.07)
-}
-.information h3{color:var(--navy);font-size:23px;font-weight:900;margin-bottom:12px;position:relative;z-index:1}
-.information p{font-size:14px;line-height:1.9;text-align:justify;color:#60728B;font-weight:600;position:relative;z-index:1}
-
-/* FOOTER */
-footer{
-  margin-top:45px;padding:32px 15px;text-align:center;color:white;
-  background:linear-gradient(125deg,#142B4A,#245B91,#2878D0);
-  position:relative;overflow:hidden
-}
-footer::before,footer::after{
-  content:"";position:absolute;width:75px;height:75px;
-  border:2px solid rgba(255,255,255,.16);transform:rotate(45deg)
-}
-footer::before{left:8%;top:-45px}
-footer::after{right:8%;bottom:-45px}
-.footer-title{font-size:22px;font-weight:900;letter-spacing:1px}
-.footer-motto{font-size:13px;color:#DCEBFF;font-weight:700;margin:7px 0 15px}
-.footer-line{width:65px;height:3px;background:var(--yellow);border-radius:5px;margin:0 auto 15px}
-.footer-copy{font-size:12px;color:#C8D9EE;font-weight:700}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-/* RESPONSIVE */
-@media(max-width:850px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){
-  .container{width:92%}header{padding:16px 0}
-  .logo{width:55px;height:55px;border-radius:16px}
-  .brand{gap:10px}.brand h1{font-size:19px}.brand p{font-size:10px}
-  .menu-toggle{width:47px;height:47px;border-radius:14px}
-  .banner-section{margin:20px auto}.menu-grid{gap:14px}
-  .menu-card{padding:18px 12px;border-radius:19px}
-  .menu-icon{width:66px;height:66px;font-size:31px;border-radius:21px}
-  .menu-icon::after{border-radius:16px}
-  .menu-card h3{font-size:14px}.menu-card p{font-size:11px}
-  .menu-card button{font-size:12px;padding:10px 5px}
-  .profile-section{padding:18px}.profile-grid{grid-template-columns:1fr}
-  .information{padding:23px}.information h3{font-size:20px}
-  .login-card{padding:23px}
-}
-@media(max-width:360px){
-  .brand h1{font-size:16px}.brand p{font-size:9px}.menu-grid{gap:10px}
-}
-</style>
-</head>
-
-<body>
-
-<header id="beranda">
-  <div class="container header-inner">
-    <div class="brand">
-      <img src="logo-hafalin-korea.png" alt="Logo HAFALIN KOREA" class="logo">
-      <div>
-        <h1>HAFALIN KOREA</h1>
-        <p>Hafalan Kosa Kata Jadi Lebih Terasah!</p>
-      </div>
-    </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" onclick="openMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="header-decoration"><span></span><span></span><span></span><span></span><span></span></div>
-</header>
-
-<div class="nav-overlay" id="navOverlay" onclick="closeMenu()"></div>
-
-<nav class="nav-drawer" id="navDrawer">
-  <div class="drawer-header">
-    <div class="drawer-brand">
-      <img src="logo-hafalin-korea.png" alt="Logo">
-      <h2>MENU NAVIGASI</h2>
-    </div>
-    <button class="close-menu" onclick="closeMenu()" aria-label="Tutup menu">×</button>
-  </div>
-
-  <div class="drawer-caption main">MENU UTAMA</div>
-  <a href="#beranda" class="nav-link" onclick="closeMenu()"><span class="nav-icon blue">🏠</span>Beranda</a>
-  <a href="#profil" class="nav-link" onclick="closeMenu();showProfile();"><span class="nav-icon coral">🪪</span>Akun Pengguna</a>
-  <a href="#menu-utama" class="nav-link" onclick="closeMenu();comingSoon('Bank Kosakata');"><span class="nav-icon blue">📚</span>Bank Kosakata</a>
-  <a href="#menu-utama" class="nav-link" onclick="closeMenu();comingSoon('Hafalan Kosakata');"><span class="nav-icon purple">🧠</span>Hafalan Kosakata</a>
-  <a href="#menu-utama" class="nav-link" onclick="closeMenu();comingSoon('Ujian Kosakata');"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
-
-  <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
-  <a href="#tentang" class="nav-link" onclick="closeMenu()"><span class="nav-icon green">💡</span>Tentang HAFALIN KOREA</a>
-
-  <div class="drawer-footer">
-    Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong>
-  </div>
-</nav>
-
-<main class="container">
-
-  <section class="banner-section">
-    <img src="banner-hafalin-korea.png" alt="Banner HAFALIN KOREA" class="banner">
-  </section>
-
-  <section class="welcome">
-    <h2>안녕하세요! Selamat Datang</h2>
-    <p>Mari tingkatkan kemampuan bahasa Korea bersama HAFALIN KOREA.</p>
-  </section>
-
-  <section id="menu-utama">
-    <div class="section-title">
-      <h2>Menu Pembelajaran</h2>
-      <p>Pilih menu untuk mulai belajar bahasa Korea.</p>
-    </div>
-
-    <div class="menu-grid">
-      <div class="menu-card account">
-        <div class="menu-icon">🪪</div>
-        <h3>Akun Pengguna</h3>
-        <p>Lihat informasi dan data akun pengguna.</p>
-        <button onclick="showProfile()">Buka Profil</button>
-      </div>
-
-      <div class="menu-card bank">
-        <div class="menu-icon">📚</div>
-        <h3>Bank Kosakata</h3>
-        <p>Pelajari kumpulan kosakata bahasa Korea.</p>
-        <button onclick="comingSoon('Bank Kosakata')">Buka Kosakata</button>
-      </div>
-
-      <div class="menu-card memory">
-        <div class="menu-icon">🧠</div>
-        <h3>Hafalan Kosakata</h3>
-        <p>Latih ingatan dan kemampuan menghafal.</p>
-        <button onclick="comingSoon('Hafalan Kosakata')">Mulai Hafalan</button>
-      </div>
-
-      <div class="menu-card exam">
-        <div class="menu-icon">📝</div>
-        <h3>Ujian Kosakata</h3>
-        <p>Uji kemampuan memahami kosakata Korea.</p>
-        <button onclick="comingSoon('Ujian Kosakata')">Mulai Ujian</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="profile-section clay" id="profil">
-    <div class="profile-heading">
-      <h2>🪪 Profil Pengguna</h2>
-      <button class="close-profile" onclick="hideProfile()">Tutup ×</button>
-    </div>
-    <div class="profile-grid">
-      <div class="profile-item"><label>Nomor Pendaftaran</label><p id="profileId">-</p></div>
-      <div class="profile-item"><label>Nama Pengguna</label><p id="profileUsername">-</p></div>
-      <div class="profile-item"><label>Nomor Handphone</label><p id="profilePhone">-</p></div>
-      <div class="profile-item"><label>Tanggal Aktivasi</label><p id="profileCreated">-</p></div>
-      <div class="profile-item"><label>Tanggal Expired</label><p id="profileExpires">-</p></div>
-    </div>
-    <div class="profile-actions">
-      <button class="logout-button" onclick="logout()">Keluar dari Akun</button>
-    </div>
-  </section>
-
-  <section class="information clay" id="tentang">
-    <h3>Menghafal Lebih Terasah!</h3>
-    <p>HAFALIN KOREA hadir untuk mengingatkanmu bahwa setiap langkah kecil sangat berarti. Mulailah dari satu kata, terus tambah kosakata, dan semakin dekat dengan impianmu menguasai bahasa Korea. Belajar sedikit demi sedikit, asalkan tidak pernah berhenti melangkah!</p>
-  </section>
-
-</main>
-
-<footer>
-  <div class="footer-title">HAFALIN KOREA</div>
-  <div class="footer-motto">Hafalan Kosa Kata Jadi Lebih Terasah!</div>
-  <div class="footer-line"></div>
-  <div class="footer-copy">2026 HAFALIN KOREA</div>
-</footer>
-
-<!-- FORM LOGIN -->
-<div class="login-section" id="loginSection">
-  <div class="login-card">
-    <img src="logo-hafalin-korea.png" alt="Logo HAFALIN KOREA" class="login-logo">
-    <h2>Login Pengguna</h2>
-    <p class="login-subtitle">Masuk menggunakan username dan token akun kamu.</p>
-
-    <div id="loginMessage" class="login-message"></div>
-
-    <form id="loginForm">
-      <div class="login-field">
-        <label for="loginUsername">Username</label>
-        <input type="text" id="loginUsername" autocomplete="username" placeholder="Masukkan username" required>
-      </div>
-
-      <div class="login-field">
-        <label for="loginToken">Token Akses</label>
-        <input type="password" id="loginToken" autocomplete="current-password" placeholder="Masukkan token akses" required>
-      </div>
-
-      <button type="submit" class="login-submit" id="loginSubmit">Masuk ke Akun</button>
-    </form>
-
-    <button class="login-cancel" onclick="closeLogin()">Batal</button>
-  </div>
-</div>
-
 <script>
 /* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://ukysmqhuhuucxpqqbbrr.supabase.co";
 
-/* TEMPEL PUBLISHABLE KEY LENGKAP DI ANTARA TANDA KUTIP */
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD";
+/* PERTAHANKAN PUBLISHABLE KEY MILIKMU */
+const SUPABASE_PUBLISHABLE_KEY = "TEMPEL_PUBLISHABLE_KEY_MILIKMU_DI_SINI";
 
 /* PENYIMPANAN SESI */
 const SESSION_KEY = "hk_user_session";
-const DEVICE_KEY = "hk_device_id";
 
 let currentUser = null;
 let isCheckingSession = false;
-
-/* IDENTITAS PERANGKAT */
-function getDeviceId(){
-  let deviceId = localStorage.getItem(DEVICE_KEY);
-
-  if(!deviceId){
-    if(window.crypto && typeof crypto.randomUUID === "function"){
-      deviceId = crypto.randomUUID() + "-" + crypto.randomUUID();
-    }else{
-      deviceId = "hk-" + Date.now() + "-" +
-        Math.random().toString(36).slice(2) +
-        Math.random().toString(36).slice(2);
-    }
-
-    localStorage.setItem(DEVICE_KEY, deviceId);
-  }
-
-  return deviceId;
-}
 
 /* VALIDASI PUBLISHABLE KEY */
 function hasValidPublishableKey(){
@@ -524,7 +46,9 @@ async function callEdgeFunction(functionName, body){
   }
 
   if(!response.ok || !result.success){
-    throw new Error(result.message || `Permintaan ${functionName} gagal (${response.status}).`);
+    throw new Error(
+      result.message || `Permintaan ${functionName} gagal (${response.status}).`
+    );
   }
 
   return result;
@@ -578,12 +102,9 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   clearLoginMessage();
 
   try{
-    const deviceId = getDeviceId();
-
     const loginResult = await callEdgeFunction("hk-login",{
       username,
-      token,
-      deviceId
+      token
     });
 
     if(!loginResult.session){
@@ -591,8 +112,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     }
 
     const verifyResult = await callEdgeFunction("hk-verify",{
-      session:loginResult.session,
-      deviceId
+      session:loginResult.session
     });
 
     if(!verifyResult.user){
@@ -612,6 +132,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
     showLoginMessage(error.message || "Login gagal. Silakan coba lagi.");
+
   }finally{
     button.disabled = false;
     button.textContent = "Masuk ke Akun";
@@ -621,6 +142,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 /* VERIFIKASI SESI */
 async function verifySession(){
   if(isCheckingSession) return;
+
   isCheckingSession = true;
 
   try{
@@ -633,8 +155,7 @@ async function verifySession(){
     }
 
     const result = await callEdgeFunction("hk-verify",{
-      session,
-      deviceId:getDeviceId()
+      session
     });
 
     if(!result.user){
@@ -648,6 +169,7 @@ async function verifySession(){
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
     console.error("Verifikasi sesi gagal:",error);
+
   }finally{
     isCheckingSession = false;
   }
@@ -699,7 +221,10 @@ function showProfile(){
   profile.classList.add("show");
 
   setTimeout(()=>{
-    profile.scrollIntoView({behavior:"smooth",block:"center"});
+    profile.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
   },100);
 }
 
@@ -750,6 +275,3 @@ document.addEventListener("keydown",function(event){
 /* MULAI VERIFIKASI SAAT HALAMAN DIBUKA */
 verifySession();
 </script>
-
-</body>
-</html>
