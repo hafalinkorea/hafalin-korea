@@ -52,20 +52,38 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 }
 .brand{display:flex;align-items:center;gap:14px;min-width:0}
 .logo{
-  width:70px;height:70px;object-fit:contain;background:white;
-  border-radius:20px;padding:5px;box-shadow:0 6px 15px rgba(0,0,0,.2)
+  width:70px;height:70px;object-fit:contain;
+  background:linear-gradient(145deg,#FFFFFF,#DDEAFF);
+  border-radius:20px;padding:5px;
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 8px 0 rgba(8,28,55,.18),
+  0 13px 20px rgba(0,0,0,.22),
+  inset 0 3px 5px rgba(255,255,255,.95);
+  transition:.25s
 }
+.logo:hover{transform:translateY(-3px) rotate(-3deg)}
 .brand h1{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:1px}
 .brand p{font-size:13px;font-weight:700;color:#DDEBFF}
+
+/* TOMBOL MENU 3D */
 .menu-toggle{
-  width:54px;height:54px;flex-shrink:0;border:2px solid rgba(255,255,255,.8);
-  border-radius:17px;background:linear-gradient(145deg,#FFFFFF,#DDE9F8);
-  box-shadow:6px 6px 12px rgba(5,25,55,.25),-3px -3px 9px rgba(255,255,255,.35);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:6px;transition:.25s
+  width:54px;height:54px;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.9);
+  border-radius:17px;
+  background:linear-gradient(145deg,#FFFFFF,#D3E4F9);
+  box-shadow:0 6px 0 #9BB7D8,
+  0 10px 17px rgba(5,25,55,.3),
+  inset 0 3px 5px #FFFFFF;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;transition:.2s
 }
-.menu-toggle:hover{transform:translateY(-3px)}
-.menu-toggle span{width:23px;height:3px;border-radius:5px;background:var(--navy)}
+.menu-toggle:hover{transform:translateY(-3px);box-shadow:0 9px 0 #9BB7D8,0 13px 18px rgba(5,25,55,.25)}
+.menu-toggle:active{transform:translateY(3px);box-shadow:0 2px 0 #9BB7D8}
+.menu-toggle span{
+  width:23px;height:3px;border-radius:5px;
+  background:linear-gradient(90deg,#142B4A,#2878D0);
+  box-shadow:0 2px 2px rgba(20,43,74,.2)
+}
 .header-decoration{position:absolute;right:5%;bottom:10px;display:flex;gap:9px;opacity:.45}
 .header-decoration span{width:10px;height:10px;border:2px solid white;transform:rotate(45deg)}
 
@@ -86,34 +104,57 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .nav-drawer.active{transform:translateX(0)}
 .drawer-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
 .drawer-brand{display:flex;align-items:center;gap:10px}
-.drawer-brand img{width:45px;height:45px;object-fit:contain;border-radius:13px;background:white;padding:3px}
-.drawer-brand h2{font-size:17px;font-weight:900;color:var(--navy)}
-.close-menu{
-  border:0;width:40px;height:40px;border-radius:13px;font-size:25px;color:var(--navy);
-  background:linear-gradient(145deg,#FFFFFF,#E1EAF7);
-  box-shadow:4px 4px 8px #CCD6E5,-4px -4px 8px white
+.drawer-brand img{
+  width:45px;height:45px;object-fit:contain;border-radius:14px;
+  background:linear-gradient(145deg,#FFFFFF,#DDEAFF);
+  padding:3px;border:1px solid white;
+  box-shadow:0 4px 0 #B9CBE2,0 7px 12px rgba(30,55,90,.16),inset 0 2px 4px white
 }
+.drawer-brand h2{font-size:17px;font-weight:900;color:var(--navy)}
+
+/* TOMBOL TUTUP 3D */
+.close-menu{
+  border:1px solid white;width:40px;height:40px;border-radius:13px;
+  font-size:25px;color:var(--navy);
+  background:linear-gradient(145deg,#FFFFFF,#D9E7F8);
+  box-shadow:0 4px 0 #B8CBE3,0 7px 12px rgba(30,55,90,.15),inset 0 2px 4px white;
+  transition:.2s
+}
+.close-menu:hover{transform:translateY(-2px)}
+.close-menu:active{transform:translateY(2px);box-shadow:0 1px 0 #B8CBE3}
+
 .drawer-caption{
   font-size:11px;font-weight:900;letter-spacing:1.2px;padding:10px 12px;
   border-radius:11px;margin:22px 0 13px
 }
 .drawer-caption.main{color:#2466B0;background:#DCEBFF;border-left:4px solid var(--blue)}
 .drawer-caption.about{color:#218A70;background:#DDF5EC;border-left:4px solid var(--green)}
-.drawer-caption.admin-caption{color:#B96C22;background:#FFEBD5;border-left:4px solid var(--orange)}
 .nav-link{
   display:flex;align-items:center;gap:13px;padding:12px 14px;margin-bottom:10px;
   border-radius:16px;text-decoration:none;color:var(--text);font-size:14px;font-weight:800;
   background:linear-gradient(145deg,#FFFFFF,#E8EFF9);
-  box-shadow:5px 5px 10px #D0D9E7,-4px -4px 10px #FFFFFF;transition:.2s
+  box-shadow:5px 5px 10px #D0D9E7,-4px -4px 10px #FFFFFF;
+  transition:.2s;border:1px solid rgba(255,255,255,.8)
 }
 .nav-link:hover{transform:translateX(-4px);color:var(--blue)}
+
+/* IKON NAVIGASI 3D */
 .nav-icon{
-  width:38px;height:38px;flex-shrink:0;border-radius:12px;
-  display:grid;place-items:center;font-size:19px
+  width:40px;height:40px;flex-shrink:0;border-radius:13px;
+  display:grid;place-items:center;font-size:20px;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 4px 0 rgba(40,70,110,.13),
+  0 6px 10px rgba(30,55,90,.12),
+  inset 0 3px 5px rgba(255,255,255,.9);
+  text-shadow:0 2px 2px rgba(40,60,90,.16);
+  transition:.2s
 }
-.nav-icon.blue{background:#DCEBFF}.nav-icon.coral{background:#FFE2DF}
-.nav-icon.purple{background:#EAE3FF}.nav-icon.green{background:#DDF5EC}
-.nav-icon.orange{background:#FFEBD5}
+.nav-link:hover .nav-icon{transform:translateY(-2px) rotate(-5deg)}
+.nav-icon.blue{background:linear-gradient(145deg,#EDF6FF,#BFD9FF)}
+.nav-icon.coral{background:linear-gradient(145deg,#FFF0ED,#FFC6BE)}
+.nav-icon.purple{background:linear-gradient(145deg,#F3EEFF,#D2C2FF)}
+.nav-icon.green{background:linear-gradient(145deg,#EDFFF5,#BCEBD4)}
+
 .drawer-footer{
   margin-top:25px;padding:18px;border-radius:17px;
   background:linear-gradient(135deg,#DCEBFF,#F0E7FF);
@@ -136,7 +177,10 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 
 /* MENU UTAMA */
 .menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:45px}
-.menu-card{padding:23px 16px;border-radius:23px;text-align:center;transition:.25s;position:relative;overflow:hidden}
+.menu-card{
+  padding:23px 16px;border-radius:23px;text-align:center;
+  transition:.25s;position:relative;overflow:hidden
+}
 .menu-card::before{
   content:"";position:absolute;width:85px;height:85px;right:-35px;top:-35px;
   border-radius:50%;opacity:.16;background:currentColor
@@ -146,13 +190,44 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .bank{background:linear-gradient(145deg,#EDF5FF,#DFECFF);border:1px solid #D4E5FC;box-shadow:8px 8px 18px #CFDCEB,-7px -7px 17px #FFFFFF}
 .memory{background:linear-gradient(145deg,#F3EFFF,#E9E1FF);border:1px solid #E1D7FF;box-shadow:8px 8px 18px #D9D0EC,-7px -7px 17px #FFFFFF}
 .exam{background:linear-gradient(145deg,#ECFAF3,#DDF3E8);border:1px solid #D1EBDD;box-shadow:8px 8px 18px #CFE2D8,-7px -7px 17px #FFFFFF}
+
+/* KOTAK IKON 3D */
 .menu-icon{
-  width:75px;height:75px;display:grid;place-items:center;margin:0 auto 15px;
-  border-radius:23px;font-size:35px;
-  box-shadow:inset 3px 3px 7px rgba(255,255,255,.8),5px 5px 10px rgba(30,55,90,.12)
+  width:82px;height:82px;display:grid;place-items:center;
+  margin:0 auto 17px;border-radius:25px;font-size:39px;
+  position:relative;
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 7px 0 rgba(45,65,100,.12),
+  0 12px 18px rgba(35,55,90,.15),
+  inset 0 4px 7px rgba(255,255,255,.95),
+  inset 0 -3px 6px rgba(80,100,140,.08);
+  text-shadow:0 3px 3px rgba(30,50,80,.17);
+  transition:.3s;
+  isolation:isolate
 }
-.account .menu-icon{background:#FFDAD5}.bank .menu-icon{background:#D3E5FF}
-.memory .menu-icon{background:#DDD2FF}.exam .menu-icon{background:#CDEBDD}
+.menu-icon::before{
+  content:"";position:absolute;top:7px;left:10px;
+  width:35px;height:13px;border-radius:50%;
+  background:rgba(255,255,255,.55);
+  filter:blur(3px);transform:rotate(-28deg);
+  z-index:-1
+}
+.menu-icon::after{
+  content:"";position:absolute;inset:5px;
+  border-radius:20px;border:1px solid rgba(255,255,255,.35);
+  pointer-events:none
+}
+.menu-card:hover .menu-icon{
+  transform:translateY(-5px) rotate(-4deg) scale(1.04);
+  box-shadow:0 11px 0 rgba(45,65,100,.10),
+  0 17px 22px rgba(35,55,90,.18),
+  inset 0 4px 7px rgba(255,255,255,.95)
+}
+.account .menu-icon{background:linear-gradient(145deg,#FFECE8,#FFBEB5)}
+.bank .menu-icon{background:linear-gradient(145deg,#EAF4FF,#AFCFFF)}
+.memory .menu-icon{background:linear-gradient(145deg,#F0EAFF,#C6B5FF)}
+.exam .menu-icon{background:linear-gradient(145deg,#E8FFF1,#A9E2C4)}
+
 .menu-card h3{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:7px}
 .menu-card p{font-size:12px;line-height:1.6;color:var(--muted);min-height:40px;margin-bottom:15px}
 .menu-card button{
@@ -183,87 +258,6 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .information h3{color:var(--navy);font-size:23px;font-weight:900;margin-bottom:12px;position:relative;z-index:1}
 .information p{font-size:14px;line-height:1.9;text-align:justify;color:#60728B;font-weight:600;position:relative;z-index:1}
 
-/* DASHBOARD ADMIN */
-.admin-section{display:none;margin:35px 0 50px;animation:fadeIn .3s ease}
-.admin-section.show{display:block}
-.admin-header{
-  padding:25px;border-radius:24px;color:white;
-  background:linear-gradient(125deg,#142B4A,#245B91,#2878D0);
-  box-shadow:8px 8px 18px #C9D5E5,-7px -7px 17px white;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap
-}
-.admin-header h2{font-size:25px;font-weight:900}
-.admin-header p{font-size:13px;color:#DCEBFF;margin-top:5px}
-.admin-close{border:0;background:#FFE1DE;color:#C94F49;padding:10px 15px;border-radius:12px;font-weight:900}
-.admin-notice{
-  margin:17px 0;padding:14px 17px;border-radius:15px;
-  background:#FFF2D9;color:#986321;border:1px solid #FFE0A8;
-  font-size:12px;font-weight:800;line-height:1.6
-}
-.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
-.admin-stat{
-  padding:18px;border-radius:19px;background:linear-gradient(145deg,#fff,#E7EEF8);
-  box-shadow:6px 6px 13px #CBD5E3,-5px -5px 12px white
-}
-.admin-stat span{font-size:24px}
-.admin-stat small{display:block;color:var(--muted);font-weight:900;font-size:10px;margin:8px 0 3px}
-.admin-stat strong{font-size:25px;color:var(--navy);font-weight:900}
-.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
-.admin-tab{
-  border:0;padding:12px 18px;border-radius:13px;background:#E5ECF6;
-  color:#536982;font-weight:900;box-shadow:4px 4px 8px #CCD6E4,-4px -4px 8px white
-}
-.admin-tab.active{background:linear-gradient(135deg,#2878D0,#245B91);color:white}
-.admin-panel{
-  display:none;padding:22px;border-radius:22px;background:linear-gradient(145deg,#fff,#E8EFF8);
-  box-shadow:8px 8px 18px #CBD5E3,-7px -7px 17px white
-}
-.admin-panel.active{display:block}
-.admin-panel h3{color:var(--navy);font-size:20px;font-weight:900;margin-bottom:6px}
-.admin-panel>p{color:var(--muted);font-size:12px;margin-bottom:18px}
-.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
-.admin-input{
-  min-width:180px;flex:1;padding:12px 14px;border:1px solid #D5DFEC;
-  border-radius:12px;background:#F5F8FD;color:var(--text);font:700 13px Nunito;outline:none
-}
-.admin-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2878D020}
-.admin-btn{border:0;padding:11px 16px;border-radius:12px;color:white;background:var(--blue);font-size:12px;font-weight:900}
-.admin-btn.green{background:var(--green)}
-.admin-btn.orange{background:var(--orange)}
-.admin-btn.red{background:#E66B69}
-.admin-btn.gray{background:#73849A}
-.admin-table-wrap{width:100%;overflow-x:auto;border-radius:13px}
-.admin-table{width:100%;border-collapse:collapse;min-width:580px;font-size:12px}
-.admin-table th{padding:13px 11px;text-align:left;background:#DCEBFF;color:#285D95;font-weight:900}
-.admin-table td{padding:12px 11px;border-bottom:1px solid #E1E8F1;font-weight:700}
-.admin-table tr:last-child td{border-bottom:0}
-.admin-table .empty{text-align:center;padding:25px;color:var(--muted)}
-.admin-status{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:900}
-.admin-status.active{background:#DDF5EC;color:#218A70}
-.admin-status.inactive{background:#FFE2DF;color:#D65D58}
-.admin-actions{display:flex;gap:6px}
-.admin-actions button{border:0;padding:6px 9px;border-radius:8px;color:white;font-size:11px;font-weight:900}
-.admin-settings-card{
-  padding:16px;border-radius:15px;background:#EDF3FC;margin-bottom:12px;
-  display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap
-}
-.admin-settings-card strong{color:var(--navy);font-size:13px}
-.admin-settings-card p{color:var(--muted);font-size:11px;margin-top:4px}
-.admin-settings-card span{font-size:11px;font-weight:900;color:#B96C22}
-.admin-back{
-  margin-top:20px;border:0;padding:12px 18px;border-radius:13px;
-  color:white;background:var(--navy);font-weight:900
-}
-.admin-form{
-  display:none;padding:17px;margin:15px 0;border-radius:15px;background:#EAF1FA;
-  box-shadow:inset 3px 3px 7px #D2DCE9,inset -3px -3px 7px white
-}
-.admin-form.show{display:block}
-.admin-form h4{color:var(--navy);margin-bottom:12px}
-.admin-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.admin-form .admin-input{width:100%;min-width:0;margin-bottom:10px}
-.admin-form-buttons{display:flex;gap:8px;flex-wrap:wrap}
-
 /* FOOTER */
 footer{
   margin-top:45px;padding:32px 15px;text-align:center;color:white;
@@ -285,7 +279,6 @@ footer::after{right:8%;bottom:-45px}
 /* RESPONSIVE */
 @media(max-width:850px){
   .menu-grid{grid-template-columns:repeat(2,1fr)}
-  .admin-stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
   .container{width:92%}
@@ -298,7 +291,8 @@ footer::after{right:8%;bottom:-45px}
   .banner-section{margin:20px auto}
   .menu-grid{gap:14px}
   .menu-card{padding:18px 12px;border-radius:19px}
-  .menu-icon{width:62px;height:62px;font-size:29px}
+  .menu-icon{width:66px;height:66px;font-size:31px;border-radius:21px}
+  .menu-icon::after{border-radius:16px}
   .menu-card h3{font-size:14px}
   .menu-card p{font-size:11px}
   .menu-card button{font-size:12px;padding:10px 5px}
@@ -306,12 +300,6 @@ footer::after{right:8%;bottom:-45px}
   .profile-grid{grid-template-columns:1fr}
   .information{padding:23px}
   .information h3{font-size:20px}
-  .admin-header{padding:20px}
-  .admin-header h2{font-size:21px}
-  .admin-panel{padding:15px}
-  .admin-form-grid{grid-template-columns:1fr}
-  .admin-tabs{gap:7px}
-  .admin-tab{padding:10px 12px;font-size:11px}
 }
 @media(max-width:360px){
   .brand h1{font-size:16px}
@@ -359,12 +347,6 @@ footer::after{right:8%;bottom:-45px}
 
   <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
   <a href="#tentang" class="nav-link" onclick="closeMenu()"><span class="nav-icon green">💡</span>Tentang HAFALIN KOREA</a>
-
-  <!-- DASHBOARD ADMIN DI BAGIAN PALING BAWAH -->
-  <div class="drawer-caption admin-caption">AREA ADMINISTRATOR</div>
-  <a href="javascript:void(0)" class="nav-link" onclick="closeMenu();showAdmin()">
-    <span class="nav-icon orange">🛠️</span>Dashboard Admin
-  </a>
 
   <div class="drawer-footer">
     Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong>
@@ -438,122 +420,6 @@ footer::after{right:8%;bottom:-45px}
     <p>HAFALIN KOREA hadir untuk mengingatkanmu bahwa setiap langkah kecil sangat berarti. Mulailah dari satu kata, terus tambah kosakata, dan semakin dekat dengan impianmu menguasai bahasa Korea. Belajar sedikit demi sedikit, asalkan tidak pernah berhenti melangkah!</p>
   </section>
 
-  <!-- DASHBOARD ADMIN: TIDAK DITAMPILKAN DI HALAMAN UTAMA -->
-  <section class="admin-section" id="dashboard-admin">
-    <div class="admin-header">
-      <div>
-        <h2>🛠️ Dashboard Admin</h2>
-        <p>Pusat pengelolaan HAFALIN KOREA</p>
-      </div>
-      <button class="admin-close" onclick="hideAdmin()">Tutup Dashboard ×</button>
-    </div>
-
-    <div class="admin-notice">
-      ⚠️ MODE DEMO: Data pada dashboard ini masih berupa data contoh di browser. Belum tersimpan ke database dan belum memiliki sistem login admin.
-    </div>
-
-    <div class="admin-stats">
-      <div class="admin-stat"><span>👨‍🎓</span><small>TOTAL SISWA</small><strong id="totalSiswa">3</strong></div>
-      <div class="admin-stat"><span>🟢</span><small>AKUN AKTIF</small><strong id="akunAktif">2</strong></div>
-      <div class="admin-stat"><span>🔴</span><small>AKUN NONAKTIF</small><strong id="akunNonaktif">1</strong></div>
-      <div class="admin-stat"><span>📚</span><small>TOTAL KOSAKATA</small><strong id="totalKosakata">5</strong></div>
-    </div>
-
-    <div class="admin-tabs">
-      <button class="admin-tab active" onclick="adminTab('siswa',this)">👨‍🎓 Data Siswa</button>
-      <button class="admin-tab" onclick="adminTab('kosakata',this)">📚 Bank Kosakata</button>
-      <button class="admin-tab" onclick="adminTab('pengaturan',this)">⚙️ Pengaturan</button>
-    </div>
-
-    <!-- DATA SISWA -->
-    <div class="admin-panel active" id="panel-siswa">
-      <h3>👨‍🎓 Manajemen Data Siswa</h3>
-      <p>Kelola informasi dan status akun pengguna.</p>
-      <div class="admin-toolbar">
-        <input class="admin-input" id="cariSiswa" placeholder="Cari nama atau nomor siswa..." oninput="renderSiswa()">
-        <button class="admin-btn green" onclick="formSiswa()">+ Tambah Siswa</button>
-      </div>
-
-      <div class="admin-form" id="formSiswaBox">
-        <h4 id="judulFormSiswa">Tambah Siswa Baru</h4>
-        <div class="admin-form-grid">
-          <input class="admin-input" id="siswaNama" placeholder="Nama lengkap">
-          <input class="admin-input" id="siswaHp" placeholder="Nomor handphone">
-          <input class="admin-input" id="siswaId" placeholder="Nomor pendaftaran">
-          <select class="admin-input" id="siswaStatus">
-            <option value="Aktif">Aktif</option>
-            <option value="Nonaktif">Nonaktif</option>
-          </select>
-        </div>
-        <div class="admin-form-buttons">
-          <button class="admin-btn green" onclick="simpanSiswa()">Simpan Data</button>
-          <button class="admin-btn gray" onclick="tutupFormSiswa()">Batal</button>
-        </div>
-      </div>
-
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead><tr><th>No.</th><th>ID Siswa</th><th>Nama Siswa</th><th>Handphone</th><th>Status</th><th>Aksi</th></tr></thead>
-          <tbody id="tabelSiswa"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- BANK KOSAKATA -->
-    <div class="admin-panel" id="panel-kosakata">
-      <h3>📚 Manajemen Bank Kosakata</h3>
-      <p>Kelola daftar kosakata bahasa Korea dan terjemahannya.</p>
-      <div class="admin-toolbar">
-        <input class="admin-input" id="cariKosakata" placeholder="Cari kosakata Korea atau arti..." oninput="renderKosakata()">
-        <button class="admin-btn green" onclick="formKosakata()">+ Tambah Kosakata</button>
-      </div>
-
-      <div class="admin-form" id="formKosakataBox">
-        <h4 id="judulFormKosakata">Tambah Kosakata</h4>
-        <div class="admin-form-grid">
-          <input class="admin-input" id="kataKorea" placeholder="Kosakata Korea">
-          <input class="admin-input" id="artiKorea" placeholder="Arti bahasa Indonesia">
-          <input class="admin-input" id="romanisasi" placeholder="Romanisasi (opsional)">
-          <input class="admin-input" id="babKorea" placeholder="Bab / kategori">
-        </div>
-        <div class="admin-form-buttons">
-          <button class="admin-btn green" onclick="simpanKosakata()">Simpan Kosakata</button>
-          <button class="admin-btn gray" onclick="tutupFormKosakata()">Batal</button>
-        </div>
-      </div>
-
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead><tr><th>No.</th><th>Korea</th><th>Romanisasi</th><th>Arti</th><th>Bab</th><th>Aksi</th></tr></thead>
-          <tbody id="tabelKosakata"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- PENGATURAN -->
-    <div class="admin-panel" id="panel-pengaturan">
-      <h3>⚙️ Pengaturan Website</h3>
-      <p>Informasi konfigurasi dan status sistem HAFALIN KOREA.</p>
-      <div class="admin-settings-card">
-        <div><strong>Nama Website</strong><p>HAFALIN KOREA</p></div><span>AKTIF</span>
-      </div>
-      <div class="admin-settings-card">
-        <div><strong>Database</strong><p>Belum terhubung ke Supabase atau database lainnya.</p></div><span>BELUM TERHUBUNG</span>
-      </div>
-      <div class="admin-settings-card">
-        <div><strong>Sistem Login Admin</strong><p>Belum tersedia. Dashboard ini masih berupa tampilan demo.</p></div><span>DEMO</span>
-      </div>
-      <div class="admin-settings-card">
-        <div><strong>Penyimpanan Data</strong><p>Data contoh hanya berada sementara di memori browser.</p></div><span>SEMENTARA</span>
-      </div>
-      <div class="admin-settings-card">
-        <div><strong>Jumlah Bab Kosakata</strong><p>Target pengembangan 60 bab dengan sekitar 50–80 kosakata per bab.</p></div><span>RENCANA</span>
-      </div>
-    </div>
-
-    <button class="admin-back" onclick="hideAdmin()">← Kembali ke Halaman Utama</button>
-  </section>
-
 </main>
 
 <footer>
@@ -571,222 +437,34 @@ function openMenu(){
   document.getElementById("menuToggle").setAttribute("aria-expanded","true");
   document.body.style.overflow="hidden";
 }
+
 function closeMenu(){
   document.getElementById("navDrawer").classList.remove("active");
   document.getElementById("navOverlay").classList.remove("active");
   document.getElementById("menuToggle").setAttribute("aria-expanded","false");
   document.body.style.overflow="";
 }
+
+/* PROFIL PENGGUNA */
 function showProfile(){
   const profile=document.getElementById("profil");
   profile.classList.add("show");
   setTimeout(()=>profile.scrollIntoView({behavior:"smooth",block:"center"}),100);
 }
+
 function hideProfile(){
   document.getElementById("profil").classList.remove("show");
 }
+
+/* MENU PEMBELAJARAN */
 function comingSoon(menu){
   alert(menu+" sedang dalam tahap pengembangan.");
-}
-
-/* DASHBOARD ADMIN */
-function showAdmin(){
-  const admin=document.getElementById("dashboard-admin");
-  admin.classList.add("show");
-  admin.scrollIntoView({behavior:"smooth",block:"start"});
-  renderSiswa();
-  renderKosakata();
-}
-function hideAdmin(){
-  document.getElementById("dashboard-admin").classList.remove("show");
-  document.getElementById("beranda").scrollIntoView({behavior:"smooth"});
-}
-function adminTab(tab,button){
-  document.querySelectorAll(".admin-tab").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".admin-panel").forEach(x=>x.classList.remove("active"));
-  button.classList.add("active");
-  document.getElementById("panel-"+tab).classList.add("active");
-}
-
-/* DATA DEMO SISWA */
-let dataSiswa=[
-  {id:"HK001",nama:"Andi Pratama",hp:"081234567890",status:"Aktif"},
-  {id:"HK002",nama:"Siti Rahma",hp:"082345678901",status:"Aktif"},
-  {id:"HK003",nama:"Budi Santoso",hp:"083456789012",status:"Nonaktif"}
-];
-let editSiswaIndex=-1;
-
-function updateStatistik(){
-  document.getElementById("totalSiswa").textContent=dataSiswa.length;
-  document.getElementById("akunAktif").textContent=dataSiswa.filter(x=>x.status==="Aktif").length;
-  document.getElementById("akunNonaktif").textContent=dataSiswa.filter(x=>x.status==="Nonaktif").length;
-  document.getElementById("totalKosakata").textContent=dataKosakata.length;
-}
-function aman(teks){
-  return String(teks).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
-}
-function renderSiswa(){
-  const cari=(document.getElementById("cariSiswa").value||"").toLowerCase();
-  const hasil=dataSiswa.map((s,i)=>({...s,index:i})).filter(s=>
-    s.nama.toLowerCase().includes(cari)||s.id.toLowerCase().includes(cari)
-  );
-  const tbody=document.getElementById("tabelSiswa");
-
-  if(!hasil.length){
-    tbody.innerHTML='<tr><td colspan="6" class="empty">Data siswa tidak ditemukan.</td></tr>';
-  }else{
-    tbody.innerHTML=hasil.map((s,i)=>`
-      <tr>
-        <td>${i+1}</td><td>${aman(s.id)}</td><td>${aman(s.nama)}</td>
-        <td>${aman(s.hp)}</td>
-        <td><span class="admin-status ${s.status==="Aktif"?"active":"inactive"}">${aman(s.status)}</span></td>
-        <td><div class="admin-actions">
-          <button class="admin-btn orange" onclick="editSiswa(${s.index})">Edit</button>
-          <button class="admin-btn red" onclick="hapusSiswa(${s.index})">Hapus</button>
-        </div></td>
-      </tr>`).join("");
-  }
-  updateStatistik();
-}
-function formSiswa(){
-  editSiswaIndex=-1;
-  document.getElementById("judulFormSiswa").textContent="Tambah Siswa Baru";
-  ["siswaNama","siswaHp","siswaId"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("siswaStatus").value="Aktif";
-  document.getElementById("formSiswaBox").classList.add("show");
-}
-function editSiswa(index){
-  const s=dataSiswa[index];
-  editSiswaIndex=index;
-  document.getElementById("judulFormSiswa").textContent="Edit Data Siswa";
-  document.getElementById("siswaNama").value=s.nama;
-  document.getElementById("siswaHp").value=s.hp;
-  document.getElementById("siswaId").value=s.id;
-  document.getElementById("siswaStatus").value=s.status;
-  document.getElementById("formSiswaBox").classList.add("show");
-  document.getElementById("formSiswaBox").scrollIntoView({behavior:"smooth",block:"center"});
-}
-function simpanSiswa(){
-  const nama=document.getElementById("siswaNama").value.trim();
-  const hp=document.getElementById("siswaHp").value.trim();
-  const id=document.getElementById("siswaId").value.trim();
-  const status=document.getElementById("siswaStatus").value;
-
-  if(!nama||!id){alert("Nama dan nomor pendaftaran wajib diisi.");return}
-
-  const duplikat=dataSiswa.some((s,i)=>
-    s.id.toLowerCase()===id.toLowerCase()&&i!==editSiswaIndex
-  );
-  if(duplikat){alert("Nomor pendaftaran sudah digunakan.");return}
-
-  const data={id,nama,hp,status};
-  if(editSiswaIndex>=0)dataSiswa[editSiswaIndex]=data;
-  else dataSiswa.push(data);
-
-  tutupFormSiswa();
-  renderSiswa();
-}
-function tutupFormSiswa(){
-  document.getElementById("formSiswaBox").classList.remove("show");
-}
-function hapusSiswa(index){
-  if(confirm("Yakin ingin menghapus data siswa ini?")){
-    dataSiswa.splice(index,1);
-    renderSiswa();
-  }
-}
-
-/* DATA DEMO KOSAKATA */
-let dataKosakata=[
-  {korea:"안녕하세요",rom:"Annyeonghaseyo",arti:"Halo",bab:"Bab 1"},
-  {korea:"감사합니다",rom:"Gamsahamnida",arti:"Terima kasih",bab:"Bab 1"},
-  {korea:"사랑",rom:"Sarang",arti:"Cinta",bab:"Bab 2"},
-  {korea:"학교",rom:"Hakgyo",arti:"Sekolah",bab:"Bab 2"},
-  {korea:"음식",rom:"Eumsik",arti:"Makanan",bab:"Bab 3"}
-];
-let editKosakataIndex=-1;
-
-function renderKosakata(){
-  const cari=(document.getElementById("cariKosakata").value||"").toLowerCase();
-  const hasil=dataKosakata.map((k,i)=>({...k,index:i})).filter(k=>
-    k.korea.toLowerCase().includes(cari)||
-    k.arti.toLowerCase().includes(cari)||
-    k.rom.toLowerCase().includes(cari)
-  );
-  const tbody=document.getElementById("tabelKosakata");
-
-  if(!hasil.length){
-    tbody.innerHTML='<tr><td colspan="6" class="empty">Kosakata tidak ditemukan.</td></tr>';
-  }else{
-    tbody.innerHTML=hasil.map((k,i)=>`
-      <tr>
-        <td>${i+1}</td><td>${aman(k.korea)}</td><td>${aman(k.rom)}</td>
-        <td>${aman(k.arti)}</td><td>${aman(k.bab)}</td>
-        <td><div class="admin-actions">
-          <button class="admin-btn orange" onclick="editKosakata(${k.index})">Edit</button>
-          <button class="admin-btn red" onclick="hapusKosakata(${k.index})">Hapus</button>
-        </div></td>
-      </tr>`).join("");
-  }
-  updateStatistik();
-}
-function formKosakata(){
-  editKosakataIndex=-1;
-  document.getElementById("judulFormKosakata").textContent="Tambah Kosakata";
-  ["kataKorea","artiKorea","romanisasi","babKorea"].forEach(id=>
-    document.getElementById(id).value=""
-  );
-  document.getElementById("formKosakataBox").classList.add("show");
-}
-function editKosakata(index){
-  const k=dataKosakata[index];
-  editKosakataIndex=index;
-  document.getElementById("judulFormKosakata").textContent="Edit Kosakata";
-  document.getElementById("kataKorea").value=k.korea;
-  document.getElementById("artiKorea").value=k.arti;
-  document.getElementById("romanisasi").value=k.rom;
-  document.getElementById("babKorea").value=k.bab;
-  document.getElementById("formKosakataBox").classList.add("show");
-  document.getElementById("formKosakataBox").scrollIntoView({behavior:"smooth",block:"center"});
-}
-function simpanKosakata(){
-  const korea=document.getElementById("kataKorea").value.trim();
-  const arti=document.getElementById("artiKorea").value.trim();
-  const rom=document.getElementById("romanisasi").value.trim();
-  const bab=document.getElementById("babKorea").value.trim();
-
-  if(!korea||!arti){alert("Kosakata Korea dan artinya wajib diisi.");return}
-
-  const duplikat=dataKosakata.some((k,i)=>
-    k.korea.toLowerCase()===korea.toLowerCase()&&i!==editKosakataIndex
-  );
-  if(duplikat){alert("Kosakata tersebut sudah ada.");return}
-
-  const data={korea,arti,rom,bab};
-  if(editKosakataIndex>=0)dataKosakata[editKosakataIndex]=data;
-  else dataKosakata.push(data);
-
-  tutupFormKosakata();
-  renderKosakata();
-}
-function tutupFormKosakata(){
-  document.getElementById("formKosakataBox").classList.remove("show");
-}
-function hapusKosakata(index){
-  if(confirm("Yakin ingin menghapus kosakata ini?")){
-    dataKosakata.splice(index,1);
-    renderKosakata();
-  }
 }
 
 /* TUTUP MENU DENGAN ESCAPE */
 document.addEventListener("keydown",function(event){
   if(event.key==="Escape"){
     closeMenu();
-    tutupFormSiswa();
-    tutupFormKosakata();
   }
 });
 </script>
