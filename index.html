@@ -2,9 +2,7 @@
 <script>
 /* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://ukysmqhuhuucxpqqbbrr.supabase.co";
-
-/* PERTAHANKAN PUBLISHABLE KEY MILIKMU */
-const SUPABASE_PUBLISHABLE_KEY = "TEMPEL_PUBLISHABLE_KEY_MILIKMU_DI_SINI";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD";
 
 /* PENYIMPANAN SESI */
 const SESSION_KEY = "hk_user_session";
@@ -79,7 +77,7 @@ function closeLogin(){
   document.body.style.overflow = "";
 }
 
-/* LOGIN */
+/* LOGIN TANPA PENGIKATAN PERANGKAT */
 document.getElementById("loginForm").addEventListener("submit", async function(event){
   event.preventDefault();
 
@@ -93,7 +91,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 
   if(!hasValidPublishableKey()){
-    showLoginMessage("Publishable Key belum terpasang dengan benar. Periksa konfigurasi Supabase.");
+    showLoginMessage("Publishable Key belum terpasang dengan benar.");
     return;
   }
 
@@ -102,6 +100,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   clearLoginMessage();
 
   try{
+    /* LOGIN HANYA MENGIRIM USERNAME DAN TOKEN */
     const loginResult = await callEdgeFunction("hk-login",{
       username,
       token
@@ -111,6 +110,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
       throw new Error("Server tidak mengirimkan sesi login.");
     }
 
+    /* VERIFIKASI HANYA MENGIRIM SESSION */
     const verifyResult = await callEdgeFunction("hk-verify",{
       session:loginResult.session
     });
@@ -131,7 +131,10 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }catch(error){
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
-    showLoginMessage(error.message || "Login gagal. Silakan coba lagi.");
+
+    showLoginMessage(
+      error.message || "Login gagal. Silakan coba lagi."
+    );
 
   }finally{
     button.disabled = false;
@@ -139,7 +142,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 });
 
-/* VERIFIKASI SESI */
+/* VERIFIKASI SESI TANPA DEVICE ID */
 async function verifySession(){
   if(isCheckingSession) return;
 
@@ -168,6 +171,7 @@ async function verifySession(){
   }catch(error){
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
+
     console.error("Verifikasi sesi gagal:",error);
 
   }finally{
@@ -272,6 +276,6 @@ document.addEventListener("keydown",function(event){
   }
 });
 
-/* MULAI VERIFIKASI SAAT HALAMAN DIBUKA */
+/* VERIFIKASI SAAT HALAMAN DIBUKA */
 verifySession();
 </script>
