@@ -435,7 +435,7 @@ footer::after{right:8%;bottom:-45px}
   <div class="login-card">
     <img src="logo-hafalin-korea.png" alt="Logo HAFALIN KOREA" class="login-logo">
     <h2>Login Pengguna</h2>
-    <p class="login-subtitle">Masuk menggunakan username dan token akun kamu.</p>
+    <p class="login-subtitle">Masuk menggunakan username dan password akun kamu.</p>
 
     <div id="loginMessage" class="login-message"></div>
 
@@ -446,8 +446,8 @@ footer::after{right:8%;bottom:-45px}
       </div>
 
       <div class="login-field">
-        <label for="loginToken">Token Akses</label>
-        <input type="password" id="loginToken" autocomplete="current-password" placeholder="Masukkan token akses" required>
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Masukkan password" required>
       </div>
 
       <button type="submit" class="login-submit" id="loginSubmit">Masuk ke Akun</button>
@@ -462,8 +462,8 @@ footer::after{right:8%;bottom:-45px}
 const SUPABASE_URL = "https://ukysmqhuhuucxpqqbbrr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD";
 
-/* PENYIMPANAN SESI */
-const SESSION_KEY = "hk_user_session";
+/* PENYIMPANAN SESI SISTEM BARU */
+const SESSION_KEY = "hk_user_password_session";
 
 let currentUser = null;
 let isCheckingSession = false;
@@ -478,18 +478,18 @@ function hasValidPublishableKey(){
 /* REQUEST KE EDGE FUNCTION */
 async function callEdgeFunction(functionName, body){
   if(!hasValidPublishableKey()){
-    throw new Error("Publishable Key Supabase belum dipasang dengan benar.");
+    throw new Error("Publishable Key Supabase belum terpasang.");
   }
 
   const response = await fetch(
     `${SUPABASE_URL}/functions/v1/${functionName}`,
     {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":SUPABASE_PUBLISHABLE_KEY
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY
       },
-      body:JSON.stringify(body)
+      body: JSON.stringify(body)
     }
   );
 
@@ -535,21 +535,16 @@ function closeLogin(){
   document.body.style.overflow = "";
 }
 
-/* LOGIN TANPA DEVICE ID */
+/* LOGIN USERNAME DAN PASSWORD */
 document.getElementById("loginForm").addEventListener("submit", async function(event){
   event.preventDefault();
 
   const username = document.getElementById("loginUsername").value.trim();
-  const token = document.getElementById("loginToken").value.trim();
+  const password = document.getElementById("loginPassword").value;
   const button = document.getElementById("loginSubmit");
 
-  if(!username || !token){
-    showLoginMessage("Username dan token wajib diisi.");
-    return;
-  }
-
-  if(!hasValidPublishableKey()){
-    showLoginMessage("Publishable Key belum terpasang dengan benar.");
+  if(!username || !password){
+    showLoginMessage("Username dan password wajib diisi.");
     return;
   }
 
@@ -558,36 +553,42 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   clearLoginMessage();
 
   try{
-    const loginResult = await callEdgeFunction("hk-login",{
+    const loginResult = await callEdgeFunction("hk-user-login", {
       username,
-      token
+      password
     });
 
     if(!loginResult.session){
       throw new Error("Server tidak mengirimkan sesi login.");
     }
 
-    const verifyResult = await callEdgeFunction("hk-verify",{
-      session:loginResult.session
+    const verifyResult = await callEdgeFunction("hk-user-verify", {
+      session: loginResult.session
     });
 
     if(!verifyResult.user){
       throw new Error("Data profil tidak diterima dari server.");
     }
 
-    localStorage.setItem(SESSION_KEY,loginResult.session);
+    localStorage.setItem(SESSION_KEY, loginResult.session);
 
     currentUser = verifyResult.user;
     renderProfile(currentUser);
 
-    document.getElementById("loginToken").value = "";
+    document.getElementById("loginPassword").value = "";
+
     closeLogin();
     showProfile();
 
   }catch(error){
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
-    showLoginMessage(error.message || "Login gagal. Silakan coba lagi.");
+
+    showLoginMessage(
+      error.message || "Login gagal. Silakan coba lagi."
+    );
+
+    console.error("LOGIN ERROR:", error);
 
   }finally{
     button.disabled = false;
@@ -595,7 +596,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 });
 
-/* VERIFIKASI SESI TANPA DEVICE ID */
+/* VERIFIKASI SESI */
 async function verifySession(){
   if(isCheckingSession) return;
 
@@ -606,11 +607,7 @@ async function verifySession(){
 
     if(!session) return;
 
-    if(!hasValidPublishableKey()){
-      throw new Error("Publishable Key belum dipasang.");
-    }
-
-    const result = await callEdgeFunction("hk-verify",{
+    const result = await callEdgeFunction("hk-user-verify", {
       session
     });
 
@@ -624,7 +621,8 @@ async function verifySession(){
   }catch(error){
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
-    console.error("Verifikasi sesi gagal:",error);
+
+    console.error("VERIFIKASI SESI GAGAL:", error);
 
   }finally{
     isCheckingSession = false;
@@ -639,14 +637,14 @@ function formatDate(value){
 
   if(Number.isNaN(date.getTime())) return "-";
 
-  return new Intl.DateTimeFormat("id-ID",{
-    day:"2-digit",
-    month:"long",
-    year:"numeric"
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
   }).format(date);
 }
 
-/* TAMPILKAN DATA PROFIL */
+/* TAMPILKAN PROFIL */
 function renderProfile(user){
   document.getElementById("profileId").textContent =
     user.id || "-";
@@ -661,7 +659,7 @@ function renderProfile(user){
     formatDate(user.created_at);
 
   document.getElementById("profileExpires").textContent =
-    formatDate(user.expires_at);
+    user.expires_at ? formatDate(user.expires_at) : "Tidak dibatasi";
 }
 
 /* PROFIL PENGGUNA */
@@ -676,12 +674,12 @@ function showProfile(){
   const profile = document.getElementById("profil");
   profile.classList.add("show");
 
-  setTimeout(()=>{
+  setTimeout(() => {
     profile.scrollIntoView({
-      behavior:"smooth",
-      block:"center"
+      behavior: "smooth",
+      block: "center"
     });
-  },100);
+  }, 100);
 }
 
 function hideProfile(){
@@ -695,34 +693,34 @@ function logout(){
 
   document.getElementById("profil").classList.remove("show");
   document.getElementById("loginUsername").value = "";
-  document.getElementById("loginToken").value = "";
+  document.getElementById("loginPassword").value = "";
 
   alert("Kamu telah keluar dari akun.");
 }
 
 /* MENU PEMBELAJARAN */
 function comingSoon(menu){
-  alert(menu+" sedang dalam tahap pengembangan.");
+  alert(menu + " sedang dalam tahap pengembangan.");
 }
 
 /* NAVIGASI */
 function openMenu(){
   document.getElementById("navDrawer").classList.add("active");
   document.getElementById("navOverlay").classList.add("active");
-  document.getElementById("menuToggle").setAttribute("aria-expanded","true");
-  document.body.style.overflow="hidden";
+  document.getElementById("menuToggle").setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
 }
 
 function closeMenu(){
   document.getElementById("navDrawer").classList.remove("active");
   document.getElementById("navOverlay").classList.remove("active");
-  document.getElementById("menuToggle").setAttribute("aria-expanded","false");
-  document.body.style.overflow="";
+  document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
 }
 
 /* TUTUP DENGAN ESCAPE */
-document.addEventListener("keydown",function(event){
-  if(event.key==="Escape"){
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape"){
     closeMenu();
     closeLogin();
   }
