@@ -460,6 +460,8 @@ footer::after{right:8%;bottom:-45px}
 <script>
 /* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://ukysmqhuhuucxpqqbbrr.supabase.co";
+
+/* TEMPEL PUBLISHABLE KEY LENGKAP DI ANTARA TANDA KUTIP */
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD";
 
 /* PENYIMPANAN SESI */
@@ -488,8 +490,19 @@ function getDeviceId(){
   return deviceId;
 }
 
+/* VALIDASI PUBLISHABLE KEY */
+function hasValidPublishableKey(){
+  return typeof SUPABASE_PUBLISHABLE_KEY === "string" &&
+    SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
+    SUPABASE_PUBLISHABLE_KEY.length > 20;
+}
+
 /* REQUEST KE EDGE FUNCTION */
 async function callEdgeFunction(functionName, body){
+  if(!hasValidPublishableKey()){
+    throw new Error("Publishable Key Supabase belum dipasang dengan benar.");
+  }
+
   const response = await fetch(
     `${SUPABASE_URL}/functions/v1/${functionName}`,
     {
@@ -511,7 +524,7 @@ async function callEdgeFunction(functionName, body){
   }
 
   if(!response.ok || !result.success){
-    throw new Error(result.message || "Permintaan gagal.");
+    throw new Error(result.message || `Permintaan ${functionName} gagal (${response.status}).`);
   }
 
   return result;
@@ -555,8 +568,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     return;
   }
 
-  if(SUPABASE_PUBLISHABLE_KEY === "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD"){
-    showLoginMessage("Publishable Key Supabase belum dipasang pada kode website.");
+  if(!hasValidPublishableKey()){
+    showLoginMessage("Publishable Key belum terpasang dengan benar. Periksa konfigurasi Supabase.");
     return;
   }
 
@@ -577,12 +590,16 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
       throw new Error("Server tidak mengirimkan sesi login.");
     }
 
-    localStorage.setItem(SESSION_KEY,loginResult.session);
-
     const verifyResult = await callEdgeFunction("hk-verify",{
       session:loginResult.session,
       deviceId
     });
+
+    if(!verifyResult.user){
+      throw new Error("Data profil tidak diterima dari server.");
+    }
+
+    localStorage.setItem(SESSION_KEY,loginResult.session);
 
     currentUser = verifyResult.user;
     renderProfile(currentUser);
@@ -611,10 +628,18 @@ async function verifySession(){
 
     if(!session) return;
 
+    if(!hasValidPublishableKey()){
+      throw new Error("Publishable Key belum dipasang.");
+    }
+
     const result = await callEdgeFunction("hk-verify",{
       session,
       deviceId:getDeviceId()
     });
+
+    if(!result.user){
+      throw new Error("Data profil tidak ditemukan.");
+    }
 
     currentUser = result.user;
     renderProfile(currentUser);
@@ -622,6 +647,7 @@ async function verifySession(){
   }catch(error){
     localStorage.removeItem(SESSION_KEY);
     currentUser = null;
+    console.error("Verifikasi sesi gagal:",error);
   }finally{
     isCheckingSession = false;
   }
