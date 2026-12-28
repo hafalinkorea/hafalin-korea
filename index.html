@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -243,53 +244,24 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
   box-shadow:5px 5px 12px rgba(90,110,150,.09),
              -5px -5px 12px rgba(255,255,255,.9);
 }
-.profile-item:nth-child(1){
-  background:linear-gradient(135deg,#EAF2FF,#DCE9FF);
-}
-.profile-item:nth-child(2){
-  background:linear-gradient(135deg,#FFF0ED,#FFE2DE);
-}
-.profile-item:nth-child(3){
-  background:linear-gradient(135deg,#E9F9F2,#D9F2E8);
-}
-.profile-item:nth-child(4){
-  background:linear-gradient(135deg,#F1EDFF,#E5DEFF);
-}
-.profile-item:nth-child(5){
-  background:linear-gradient(135deg,#FFF7E5,#FFEDC7);
-}
+.profile-item:nth-child(1){background:linear-gradient(135deg,#EAF2FF,#DCE9FF)}
+.profile-item:nth-child(2){background:linear-gradient(135deg,#FFF0ED,#FFE2DE)}
+.profile-item:nth-child(3){background:linear-gradient(135deg,#E9F9F2,#D9F2E8)}
+.profile-item:nth-child(4){background:linear-gradient(135deg,#F1EDFF,#E5DEFF)}
+.profile-item:nth-child(5){background:linear-gradient(135deg,#FFF7E5,#FFEDC7)}
 .profile-item label{
-  display:block;
-  font-size:12px;
-  font-weight:900;
-  color:#71819A;
-  margin-bottom:8px;
+  display:block;font-size:12px;font-weight:900;color:#71819A;margin-bottom:8px
 }
 .profile-item p{
-  font-size:14px;
-  font-weight:900;
-  color:#263B58;
-  overflow-wrap:anywhere;
+  font-size:14px;font-weight:900;color:#263B58;overflow-wrap:anywhere
 }
-.profile-actions{
-  display:flex;
-  justify-content:flex-end;
-  margin-top:20px;
-}
+.profile-actions{display:flex;justify-content:flex-end;margin-top:20px}
 .logout-button{
-  border:1px solid #FFDAD6;
-  border-radius:12px;
-  padding:11px 20px;
+  border:1px solid #FFDAD6;border-radius:12px;padding:11px 20px;
   background:linear-gradient(135deg,#FFECE9,#FFDAD5);
-  color:#C65350;
-  font-weight:900;
-  box-shadow:0 4px 9px rgba(180,90,90,.10);
+  color:#C65350;font-weight:900;box-shadow:0 4px 9px rgba(180,90,90,.10)
 }
-.logout-button:hover,
-.close-profile:hover{
-  filter:brightness(.98);
-  transform:translateY(-2px);
-}
+.logout-button:hover,.close-profile:hover{filter:brightness(.98);transform:translateY(-2px)}
 
 /* LOGIN */
 .login-section{
@@ -542,8 +514,27 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD
 /* PENYIMPANAN SESI SISTEM BARU */
 const SESSION_KEY = "hk_user_password_session";
 
+/* IDENTITAS PERANGKAT */
+const DEVICE_KEY = "hk_device_identity";
+
 let currentUser = null;
 let isCheckingSession = false;
+
+/* MEMBUAT / MENGAMBIL IDENTITAS PERANGKAT */
+function getDeviceId(){
+  let deviceId = localStorage.getItem(DEVICE_KEY);
+
+  if(!deviceId){
+    if(!crypto.randomUUID){
+      throw new Error("Browser tidak mendukung identitas perangkat. Gunakan browser terbaru.");
+    }
+
+    deviceId = crypto.randomUUID();
+    localStorage.setItem(DEVICE_KEY, deviceId);
+  }
+
+  return deviceId;
+}
 
 /* VALIDASI PUBLISHABLE KEY */
 function hasValidPublishableKey(){
@@ -612,7 +603,7 @@ function closeLogin(){
   document.body.style.overflow = "";
 }
 
-/* LOGIN USERNAME DAN PASSWORD */
+/* LOGIN USERNAME DAN PASSWORD + IDENTITAS PERANGKAT */
 document.getElementById("loginForm").addEventListener("submit", async function(event){
   event.preventDefault();
 
@@ -630,9 +621,12 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   clearLoginMessage();
 
   try{
+    const deviceId = getDeviceId();
+
     const loginResult = await callEdgeFunction("hk-user-login", {
       username,
-      password
+      password,
+      device_id: deviceId
     });
 
     if(!loginResult.session){
@@ -640,7 +634,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     }
 
     const verifyResult = await callEdgeFunction("hk-user-verify", {
-      session: loginResult.session
+      session: loginResult.session,
+      device_id: deviceId
     });
 
     if(!verifyResult.user){
@@ -673,7 +668,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   }
 });
 
-/* VERIFIKASI SESI */
+/* VERIFIKASI SESI + IDENTITAS PERANGKAT */
 async function verifySession(){
   if(isCheckingSession) return;
 
@@ -684,8 +679,11 @@ async function verifySession(){
 
     if(!session) return;
 
+    const deviceId = getDeviceId();
+
     const result = await callEdgeFunction("hk-user-verify", {
-      session
+      session,
+      device_id: deviceId
     });
 
     if(!result.user){
@@ -763,7 +761,10 @@ function hideProfile(){
   document.getElementById("profil").classList.remove("show");
 }
 
-/* LOGOUT */
+/* LOGOUT
+   Identitas perangkat sengaja TIDAK dihapus.
+   Jadi akun tetap terikat pada perangkat yang sama.
+*/
 function logout(){
   localStorage.removeItem(SESSION_KEY);
   currentUser = null;
