@@ -453,10 +453,19 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
 
   try{
     const deviceId=getDeviceId();
-    const loginResult=await callEdgeFunction("hk-user-login",{username,password,deviceId});
+    const loginResult=await callEdgeFunction("hk-user-login",{
+      username: username,
+      password: password,
+      deviceId: deviceId,
+      device_id: deviceId
+    });
     if(!loginResult.session) throw new Error("Server tidak mengirimkan sesi login.");
 
-    const verifyResult=await callEdgeFunction("hk-user-verify",{session:loginResult.session,deviceId});
+    const verifyResult=await callEdgeFunction("hk-user-verify",{
+      session: loginResult.session,
+      deviceId: deviceId,
+      device_id: deviceId
+    });
     if(!verifyResult.user) throw new Error("Data profil tidak diterima dari server.");
 
     localStorage.setItem(SESSION_KEY,loginResult.session);
@@ -482,7 +491,12 @@ async function verifySession(){
   try{
     const session=localStorage.getItem(SESSION_KEY);
     if(!session) return;
-    const result=await callEdgeFunction("hk-user-verify",{session,deviceId:getDeviceId()});
+    const deviceId=getDeviceId();
+    const result=await callEdgeFunction("hk-user-verify",{
+      session: session,
+      deviceId: deviceId,
+      device_id: deviceId
+    });
     if(!result.user) throw new Error("Data profil tidak ditemukan.");
     currentUser=result.user;
     renderProfile(currentUser);
