@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -173,6 +172,37 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .profile-item label{display:block;font-size:12px;font-weight:900;color:#71819A;margin-bottom:8px}
 .profile-item p{font-size:14px;font-weight:900;color:#263B58;overflow-wrap:anywhere}
 .profile-actions{display:flex;justify-content:flex-end;margin-top:20px}
+
+/* IMBAUAN PROFIL */
+.profile-notice{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-top:20px;
+  padding:16px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#FFF9E9,#FFF3D6);
+  border:1px solid #F3E5BB;
+  color:#75602D;
+  box-shadow:4px 4px 10px rgba(180,150,80,.08);
+}
+.profile-notice-icon{
+  font-size:22px;
+  flex-shrink:0;
+}
+.profile-notice strong{
+  display:block;
+  font-size:14px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+.profile-notice p{
+  font-size:12px;
+  line-height:1.7;
+  font-weight:700;
+  margin:0;
+}
+
 .logout-button{border:1px solid #FFDAD6;border-radius:12px;padding:11px 20px;background:linear-gradient(135deg,#FFECE9,#FFDAD5);color:#C65350;font-weight:900;box-shadow:0 4px 9px rgba(180,90,90,.10)}
 .logout-button:hover,.close-profile:hover{filter:brightness(.98);transform:translateY(-2px)}
 
@@ -263,7 +293,6 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .bank-progress-saving{font-size:10px;color:#8292A6;font-weight:800;margin-top:4px}
 @media(max-width:600px){.bank-progress-panel{padding:14px}.bank-progress-stat span{font-size:9px}.bank-progress-select{font-size:10px;padding:7px 5px}}
 
-
 @media(max-width:850px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
   .container{width:92%}header{padding:16px 0}
@@ -344,10 +373,8 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <div class="bank-direction">
       <div class="bank-direction-label">Arah pembelajaran</div>
       <div class="bank-direction-switch">
-        <button type="button" id="directionKorean" class="direction-option active"
-          onclick="changeBankDirection('korean')">한국어 → Indonesia</button>
-        <button type="button" id="directionIndonesian" class="direction-option"
-          onclick="changeBankDirection('indonesian')">Indonesia → 한국어</button>
+        <button type="button" id="directionKorean" class="direction-option active" onclick="changeBankDirection('korean')">한국어 → Indonesia</button>
+        <button type="button" id="directionIndonesian" class="direction-option" onclick="changeBankDirection('indonesian')">Indonesia → 한국어</button>
       </div>
     </div>
     <div class="bank-status" id="bankStatus">Pilih bab untuk melihat daftar kosakata.</div>
@@ -384,7 +411,11 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
   </section>
 
   <section class="profile-section clay" id="profil">
-    <div class="profile-heading"><h2>🪪 Profil Pengguna</h2><button class="close-profile" onclick="hideProfile()">Tutup ×</button></div>
+    <div class="profile-heading">
+      <h2>🪪 Profil Pengguna</h2>
+      <button class="close-profile" onclick="hideProfile()">Tutup ×</button>
+    </div>
+
     <div class="profile-grid">
       <div class="profile-item"><label>Nomor Pendaftaran</label><p id="profileId">-</p></div>
       <div class="profile-item"><label>Nama Pengguna</label><p id="profileUsername">-</p></div>
@@ -392,7 +423,19 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="profile-item"><label>Tanggal Aktivasi</label><p id="profileCreated">-</p></div>
       <div class="profile-item"><label>Tanggal Expired</label><p id="profileExpires">-</p></div>
     </div>
-    <div class="profile-actions"><button class="logout-button" onclick="logout()">Keluar dari Akun</button></div>
+
+    <!-- IMBAUAN -->
+    <div class="profile-notice">
+      <div class="profile-notice-icon">📢</div>
+      <div>
+        <strong>Imbauan</strong>
+        <p>Untuk keamanan dan kenyamanan bersama, satu akun hanya dapat digunakan pada satu perangkat saja (HP, tablet, atau laptop). Terima kasih atas pengertian dan kerja samanya.</p>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <button class="logout-button" onclick="logout()">Keluar dari Akun</button>
+    </div>
   </section>
 
   <section class="information clay" id="tentang">
@@ -727,6 +770,10 @@ function updateBankProgressSummary(){
 async function saveBankWordProgress(vocabularyId,selectElement){
   const newStatus=selectElement.value;
   const previousStatus=bankProgressMap.get(String(vocabularyId))||"belum_hafal";
+
+  /* Hindari permintaan jika status tidak berubah */
+  if(newStatus===previousStatus) return;
+
   selectElement.disabled=true;
 
   try{
