@@ -242,6 +242,28 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .direction-option.active{background:#FFFFFF;color:#4779AA;box-shadow:0 2px 8px rgba(70,100,140,.09)}
 .direction-option:active{transform:scale(.98)}
 
+/* PROGRES HAFALAN */
+.bank-progress-panel{margin:15px 0 16px;padding:17px;border-radius:17px;background:linear-gradient(135deg,#F1FAF4,#E7F5EC,#F8FCF8);border:1px solid #DCEEE1;box-shadow:5px 5px 12px #DCE9DF,-5px -5px 12px #FFFFFF}
+.bank-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bank-progress-heading strong{font-size:14px;color:#315B45}
+.bank-progress-percent{font-size:18px;font-weight:900;color:#579B78}
+.bank-progress-track{height:9px;border-radius:20px;background:#DCEBE0;overflow:hidden;margin-bottom:13px}
+.bank-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#91C9A5,#62AB80);border-radius:20px;transition:width .25s ease}
+.bank-progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bank-progress-stat{padding:9px 7px;border-radius:12px;text-align:center;background:rgba(255,255,255,.72)}
+.bank-progress-stat strong{display:block;font-size:17px;font-weight:900}
+.bank-progress-stat span{display:block;font-size:10px;font-weight:800;color:#71819A;margin-top:2px}
+.bank-progress-stat.pending strong{color:#829AB8}
+.bank-progress-stat.learning strong{color:#D6A85D}
+.bank-progress-stat.learned strong{color:#579B78}
+.bank-table{min-width:540px}
+.bank-progress-select{width:100%;max-width:175px;padding:8px 9px;border:1px solid #DCE8DF;border-radius:10px;background:#F8FCF9;color:#52715D;font:800 11px 'Nunito',sans-serif;outline:none}
+.bank-progress-select:focus{border-color:#8FC5A0;box-shadow:0 0 0 3px rgba(110,170,125,.12)}
+.bank-progress-select:disabled{opacity:.55;cursor:wait}
+.bank-progress-saving{font-size:10px;color:#8292A6;font-weight:800;margin-top:4px}
+@media(max-width:600px){.bank-progress-panel{padding:14px}.bank-progress-stat span{font-size:9px}.bank-progress-select{font-size:10px;padding:7px 5px}}
+
+
 @media(max-width:850px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
   .container{width:92%}header{padding:16px 0}
@@ -329,6 +351,18 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </div>
     </div>
     <div class="bank-status" id="bankStatus">Pilih bab untuk melihat daftar kosakata.</div>
+    <div class="bank-progress-panel" id="bankProgressPanel" style="display:none">
+      <div class="bank-progress-heading">
+        <strong>🌱 Progres Hafalan Bab Ini</strong>
+        <span class="bank-progress-percent" id="bankProgressPercent">0%</span>
+      </div>
+      <div class="bank-progress-track"><div class="bank-progress-fill" id="bankProgressFill"></div></div>
+      <div class="bank-progress-stats">
+        <div class="bank-progress-stat pending"><strong id="bankProgressPending">0</strong><span>Belum hafal</span></div>
+        <div class="bank-progress-stat learning"><strong id="bankProgressLearning">0</strong><span>Dip pelajari</span></div>
+        <div class="bank-progress-stat learned"><strong id="bankProgressLearned">0</strong><span>Sudah hafal</span></div>
+      </div>
+    </div>
     <div class="bank-table-wrap">
       <table class="bank-table">
         <thead>
@@ -336,9 +370,10 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
             <th>No.</th>
             <th id="bankFirstHeader">Bahasa Korea</th>
             <th id="bankSecondHeader">Bahasa Indonesia</th>
+            <th>Status Hafalan</th>
           </tr>
         </thead>
-        <tbody id="bankVocabularyRows"><tr><td colspan="3">Pilih bab terlebih dahulu.</td></tr></tbody>
+        <tbody id="bankVocabularyRows"><tr><td colspan="4">Pilih bab terlebih dahulu.</td></tr></tbody>
       </table>
     </div>
     <div class="bank-pagination">
@@ -393,24 +428,8 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 const SUPABASE_URL = "https://ukysmqhuhuucxpqqbbrr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3z9mxuwoV0SgtZhOuYOQ8g_MA5SYMnD";
 
-/* PENYIMPANAN SESI DAN IDENTITAS PERANGKAT */
+/* PENYIMPANAN SESI LOGIN */
 const SESSION_KEY = "hk_user_password_session";
-const DEVICE_KEY = "hk_user_device_id";
-
-function getDeviceId(){
-  let deviceId = localStorage.getItem(DEVICE_KEY);
-  if(deviceId) return deviceId;
-
-  if(window.crypto && typeof crypto.randomUUID === "function"){
-    deviceId = crypto.randomUUID();
-  }else{
-    const bytes = new Uint8Array(32);
-    crypto.getRandomValues(bytes);
-    deviceId = Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
-  }
-  localStorage.setItem(DEVICE_KEY,deviceId);
-  return deviceId;
-}
 
 let currentUser = null;
 let isCheckingSession = false;
@@ -476,19 +495,14 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
   clearLoginMessage();
 
   try{
-    const deviceId=getDeviceId();
     const loginResult=await callEdgeFunction("hk-user-login",{
       username: username,
-      password: password,
-      deviceId: deviceId,
-      device_id: deviceId
+      password: password
     });
     if(!loginResult.session) throw new Error("Server tidak mengirimkan sesi login.");
 
     const verifyResult=await callEdgeFunction("hk-user-verify",{
-      session: loginResult.session,
-      deviceId: deviceId,
-      device_id: deviceId
+      session: loginResult.session
     });
     if(!verifyResult.user) throw new Error("Data profil tidak diterima dari server.");
 
@@ -515,11 +529,8 @@ async function verifySession(){
   try{
     const session=localStorage.getItem(SESSION_KEY);
     if(!session) return;
-    const deviceId=getDeviceId();
     const result=await callEdgeFunction("hk-user-verify",{
-      session: session,
-      deviceId: deviceId,
-      device_id: deviceId
+      session: session
     });
     if(!result.user) throw new Error("Data profil tidak ditemukan.");
     currentUser=result.user;
@@ -574,6 +585,14 @@ let bankTotalPages=0;
 const BANK_PAGE_SIZE=50;
 let bankDirection="korean";
 let bankCurrentVocabulary=[];
+let bankProgressMap=new Map();
+let bankChapterVocabularyTotal=0;
+
+async function callProgressFunction(body){
+  const session=localStorage.getItem(SESSION_KEY);
+  if(!session) throw new Error("Silakan login terlebih dahulu.");
+  return await callEdgeFunction("hk-progress",{...body,session});
+}
 
 async function callVocabularyFunction(body){
   const session=localStorage.getItem(SESSION_KEY);
@@ -622,7 +641,10 @@ async function changeBankChapter(){
 
   if(!bankCurrentChapter){
     bankCurrentVocabulary=[];
-    document.getElementById("bankVocabularyRows").innerHTML='<tr><td colspan="3">Pilih bab terlebih dahulu.</td></tr>';
+    bankProgressMap=new Map();
+    bankChapterVocabularyTotal=0;
+    document.getElementById("bankProgressPanel").style.display="none";
+    document.getElementById("bankVocabularyRows").innerHTML='<tr><td colspan="4">Pilih bab terlebih dahulu.</td></tr>';
     document.getElementById("bankStatus").textContent="Silakan pilih bab untuk melihat kosakata.";
     document.getElementById("bankCount").textContent="Pilih bab kosakata";
     updateBankPagination(0);
@@ -634,8 +656,9 @@ async function changeBankChapter(){
 async function loadBankVocabulary(){
   const status=document.getElementById("bankStatus");
   const rows=document.getElementById("bankVocabularyRows");
-  rows.innerHTML='<tr><td colspan="3">Memuat kosakata...</td></tr>';
+  rows.innerHTML='<tr><td colspan="4">Memuat kosakata...</td></tr>';
   status.textContent="Sedang mengambil kosakata dari Supabase...";
+  document.getElementById("bankProgressPanel").style.display="none";
 
   try{
     const result=await callVocabularyFunction({
@@ -646,16 +669,87 @@ async function loadBankVocabulary(){
     });
 
     bankCurrentVocabulary=result.vocabulary||[];
-    renderBankVocabulary();
-
     bankTotalPages=result.total_pages||0;
     document.getElementById("bankCount").textContent=`${result.total||0} kosakata`;
-    status.textContent=`Menampilkan ${(result.vocabulary||[]).length} kosakata pada halaman ini.`;
+
+    try{
+      const progressResult=await callProgressFunction({
+        action:"get",
+        chapter_id:bankCurrentChapter
+      });
+      bankProgressMap=new Map(
+        (progressResult.progress||[]).map(item=>[
+          String(item.vocabulary_id),
+          item.status
+        ])
+      );
+      bankChapterVocabularyTotal=progressResult.total||result.total||0;
+      renderBankVocabulary();
+      updateBankProgressSummary();
+      status.textContent=`Menampilkan ${bankCurrentVocabulary.length} kosakata pada halaman ini. Progres tersimpan otomatis.`;
+    }catch(progressError){
+      bankProgressMap=new Map();
+      bankChapterVocabularyTotal=result.total||0;
+      renderBankVocabulary();
+      document.getElementById("bankProgressPanel").style.display="none";
+      status.textContent="Kosakata tampil, tetapi progres belum dapat dimuat: "+(progressError.message||"Kesalahan koneksi.");
+    }
+
     updateBankPagination(bankTotalPages);
   }catch(error){
-    rows.innerHTML='<tr><td colspan="3">Gagal memuat kosakata.</td></tr>';
+    rows.innerHTML='<tr><td colspan="4">Gagal memuat kosakata.</td></tr>';
     status.textContent=error.message||"Terjadi kesalahan saat mengambil kosakata.";
     updateBankPagination(0);
+  }
+}
+
+function updateBankProgressSummary(){
+  const total=bankChapterVocabularyTotal||0;
+  let learned=0;
+  let learning=0;
+
+  bankProgressMap.forEach(status=>{
+    if(status==="sudah_hafal") learned++;
+    else if(status==="sedang_dipelajari") learning++;
+  });
+
+  const pending=Math.max(0,total-learned-learning);
+  const percentage=total>0?Math.round((learned/total)*100):0;
+
+  document.getElementById("bankProgressPanel").style.display="block";
+  document.getElementById("bankProgressPercent").textContent=percentage+"%";
+  document.getElementById("bankProgressFill").style.width=percentage+"%";
+  document.getElementById("bankProgressPending").textContent=pending;
+  document.getElementById("bankProgressLearning").textContent=learning;
+  document.getElementById("bankProgressLearned").textContent=learned;
+}
+
+async function saveBankWordProgress(vocabularyId,selectElement){
+  const newStatus=selectElement.value;
+  const previousStatus=bankProgressMap.get(String(vocabularyId))||"belum_hafal";
+  selectElement.disabled=true;
+
+  try{
+    await callProgressFunction({
+      action:"save",
+      vocabulary_id:vocabularyId,
+      status:newStatus
+    });
+
+    if(newStatus==="belum_hafal"){
+      bankProgressMap.delete(String(vocabularyId));
+    }else{
+      bankProgressMap.set(String(vocabularyId),newStatus);
+    }
+
+    updateBankProgressSummary();
+    const note=selectElement.parentElement.querySelector(".bank-progress-saving");
+    if(note) note.textContent="Tersimpan ✓";
+  }catch(error){
+    selectElement.value=previousStatus;
+    alert(error.message||"Progres gagal disimpan.");
+  }finally{
+    selectElement.disabled=false;
   }
 }
 
@@ -688,6 +782,7 @@ function renderBankVocabulary(){
     const number=document.createElement("td");
     const first=document.createElement("td");
     const second=document.createElement("td");
+    const progressCell=document.createElement("td");
 
     number.textContent=String(
       (bankCurrentPage-1)*BANK_PAGE_SIZE+index+1
@@ -701,12 +796,39 @@ function renderBankVocabulary(){
       ? (word.indonesian||"-")
       : (word.korean||"-");
 
-    tr.append(number,first,second);
+    const select=document.createElement("select");
+    select.className="bank-progress-select";
+    select.setAttribute("aria-label","Status hafalan");
+
+    const options=[
+      ["belum_hafal","Belum hafal"],
+      ["sedang_dipelajari","Sedang dipelajari"],
+      ["sudah_hafal","Sudah hafal"]
+    ];
+
+    const currentStatus=bankProgressMap.get(String(word.id))||"belum_hafal";
+
+    options.forEach(([value,label])=>{
+      const option=document.createElement("option");
+      option.value=value;
+      option.textContent=label;
+      select.appendChild(option);
+    });
+
+    select.value=currentStatus;
+    select.addEventListener("change",()=>saveBankWordProgress(word.id,select));
+
+    const note=document.createElement("div");
+    note.className="bank-progress-saving";
+    note.textContent="";
+
+    progressCell.append(select,note);
+    tr.append(number,first,second,progressCell);
     rows.appendChild(tr);
   });
 
   if(!bankCurrentVocabulary.length){
-    rows.innerHTML='<tr><td colspan="3">Belum ada kosakata pada bab ini.</td></tr>';
+    rows.innerHTML='<tr><td colspan="4">Belum ada kosakata pada bab ini.</td></tr>';
   }
 }
 
