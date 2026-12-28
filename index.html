@@ -577,7 +577,7 @@ async function loadBankChapters(){
     (result.chapters||[]).forEach(chapter=>{
       const option=document.createElement("option");
       option.value=chapter.id;
-      option.textContent=`Bab ${chapter.chapter_number} — ${chapter.chapter_name}`;
+      option.textContent=`Bab ${chapter.chapter_number}`;
       select.appendChild(option);
     });
 
