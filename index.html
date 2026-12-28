@@ -234,6 +234,14 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .bank-pagination button:disabled{opacity:.4;cursor:not-allowed}
 .bank-page-label{font-size:12px;color:var(--muted);font-weight:900}
 
+/* ARAH PEMBELAJARAN KOSAKATA */
+.bank-direction{margin:16px 0}
+.bank-direction-label{font-size:12px;font-weight:800;color:#8292A6;margin-bottom:9px}
+.bank-direction-switch{display:flex;gap:5px;padding:5px;border-radius:15px;background:#EEF3F9;border:1px solid #E5ECF4}
+.direction-option{flex:1;border:0;border-radius:11px;padding:12px 8px;background:transparent;color:#8493A6;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:all .2s ease}
+.direction-option.active{background:#FFFFFF;color:#4779AA;box-shadow:0 2px 8px rgba(70,100,140,.09)}
+.direction-option:active{transform:scale(.98)}
+
 @media(max-width:850px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
   .container{width:92%}header{padding:16px 0}
@@ -251,6 +259,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
   .login-card{padding:23px}.bank-section{padding:17px}
   .bank-controls{grid-template-columns:1fr}
   .bank-count{min-height:38px;justify-content:center}
+  .direction-option{font-size:11px;padding:11px 5px}
 }
 @media(max-width:360px){.brand h1{font-size:16px}.brand p{font-size:9px}.menu-grid{gap:10px}}
 </style>
@@ -310,10 +319,25 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <select id="bankChapterSelect" aria-label="Pilih bab" onchange="changeBankChapter()"><option value="">Memuat daftar bab...</option></select>
       <div class="bank-count" id="bankCount">Pilih bab kosakata</div>
     </div>
+    <div class="bank-direction">
+      <div class="bank-direction-label">Arah pembelajaran</div>
+      <div class="bank-direction-switch">
+        <button type="button" id="directionKorean" class="direction-option active"
+          onclick="changeBankDirection('korean')">한국어 → Indonesia</button>
+        <button type="button" id="directionIndonesian" class="direction-option"
+          onclick="changeBankDirection('indonesian')">Indonesia → 한국어</button>
+      </div>
+    </div>
     <div class="bank-status" id="bankStatus">Pilih bab untuk melihat daftar kosakata.</div>
     <div class="bank-table-wrap">
       <table class="bank-table">
-        <thead><tr><th>No.</th><th>Bahasa Korea</th><th>Bahasa Indonesia</th></tr></thead>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th id="bankFirstHeader">Bahasa Korea</th>
+            <th id="bankSecondHeader">Bahasa Indonesia</th>
+          </tr>
+        </thead>
         <tbody id="bankVocabularyRows"><tr><td colspan="3">Pilih bab terlebih dahulu.</td></tr></tbody>
       </table>
     </div>
@@ -548,6 +572,8 @@ let bankCurrentChapter="";
 let bankCurrentPage=1;
 let bankTotalPages=0;
 const BANK_PAGE_SIZE=50;
+let bankDirection="korean";
+let bankCurrentVocabulary=[];
 
 async function callVocabularyFunction(body){
   const session=localStorage.getItem(SESSION_KEY);
@@ -595,6 +621,7 @@ async function changeBankChapter(){
   bankCurrentPage=1;
 
   if(!bankCurrentChapter){
+    bankCurrentVocabulary=[];
     document.getElementById("bankVocabularyRows").innerHTML='<tr><td colspan="3">Pilih bab terlebih dahulu.</td></tr>';
     document.getElementById("bankStatus").textContent="Silakan pilih bab untuk melihat kosakata.";
     document.getElementById("bankCount").textContent="Pilih bab kosakata";
@@ -618,23 +645,8 @@ async function loadBankVocabulary(){
       limit:BANK_PAGE_SIZE
     });
 
-    rows.innerHTML="";
-    (result.vocabulary||[]).forEach((word,index)=>{
-      const tr=document.createElement("tr");
-      const number=document.createElement("td");
-      const korean=document.createElement("td");
-      const indonesian=document.createElement("td");
-
-      number.textContent=String((bankCurrentPage-1)*BANK_PAGE_SIZE+index+1);
-      korean.textContent=word.korean||"-";
-      indonesian.textContent=word.indonesian||"-";
-      tr.append(number,korean,indonesian);
-      rows.appendChild(tr);
-    });
-
-    if(!(result.vocabulary||[]).length){
-      rows.innerHTML='<tr><td colspan="3">Belum ada kosakata pada bab ini.</td></tr>';
-    }
+    bankCurrentVocabulary=result.vocabulary||[];
+    renderBankVocabulary();
 
     bankTotalPages=result.total_pages||0;
     document.getElementById("bankCount").textContent=`${result.total||0} kosakata`;
@@ -644,6 +656,57 @@ async function loadBankVocabulary(){
     rows.innerHTML='<tr><td colspan="3">Gagal memuat kosakata.</td></tr>';
     status.textContent=error.message||"Terjadi kesalahan saat mengambil kosakata.";
     updateBankPagination(0);
+  }
+}
+
+function changeBankDirection(direction){
+  if(direction!=="korean" && direction!=="indonesian") return;
+
+  bankDirection=direction;
+
+  document.getElementById("directionKorean")
+    .classList.toggle("active",direction==="korean");
+
+  document.getElementById("directionIndonesian")
+    .classList.toggle("active",direction==="indonesian");
+
+  document.getElementById("bankFirstHeader").textContent=
+    direction==="korean" ? "Bahasa Korea" : "Bahasa Indonesia";
+
+  document.getElementById("bankSecondHeader").textContent=
+    direction==="korean" ? "Bahasa Indonesia" : "Bahasa Korea";
+
+  renderBankVocabulary();
+}
+
+function renderBankVocabulary(){
+  const rows=document.getElementById("bankVocabularyRows");
+  rows.innerHTML="";
+
+  bankCurrentVocabulary.forEach((word,index)=>{
+    const tr=document.createElement("tr");
+    const number=document.createElement("td");
+    const first=document.createElement("td");
+    const second=document.createElement("td");
+
+    number.textContent=String(
+      (bankCurrentPage-1)*BANK_PAGE_SIZE+index+1
+    );
+
+    first.textContent=bankDirection==="korean"
+      ? (word.korean||"-")
+      : (word.indonesian||"-");
+
+    second.textContent=bankDirection==="korean"
+      ? (word.indonesian||"-")
+      : (word.korean||"-");
+
+    tr.append(number,first,second);
+    rows.appendChild(tr);
+  });
+
+  if(!bankCurrentVocabulary.length){
+    rows.innerHTML='<tr><td colspan="3">Belum ada kosakata pada bab ini.</td></tr>';
   }
 }
 
