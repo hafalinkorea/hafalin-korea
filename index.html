@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -172,38 +173,6 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .profile-item label{display:block;font-size:12px;font-weight:900;color:#71819A;margin-bottom:8px}
 .profile-item p{font-size:14px;font-weight:900;color:#263B58;overflow-wrap:anywhere}
 .profile-actions{display:flex;justify-content:flex-end;margin-top:20px}
-
-/* IMBAUAN PROFIL */
-.profile-notice{
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  margin-top:20px;
-  padding:16px;
-  border-radius:16px;
-  background:linear-gradient(135deg,#FFF9E9,#FFF3D6);
-  border:1px solid #F3E5BB;
-  color:#75602D;
-  box-shadow:4px 4px 10px rgba(180,150,80,.08);
-}
-.profile-notice-icon{
-  font-size:22px;
-  flex-shrink:0;
-}
-.profile-notice strong{
-  display:block;
-  font-size:14px;
-  font-weight:900;
-  margin-bottom:5px;
-}
-.profile-notice p{
-  font-size:12px;
-  line-height:1.7;
-  font-weight:700;
-  margin:0;
-  text-align:justify;
-}
-
 .logout-button{border:1px solid #FFDAD6;border-radius:12px;padding:11px 20px;background:linear-gradient(135deg,#FFECE9,#FFDAD5);color:#C65350;font-weight:900;box-shadow:0 4px 9px rgba(180,90,90,.10)}
 .logout-button:hover,.close-profile:hover{filter:brightness(.98);transform:translateY(-2px)}
 
@@ -265,6 +234,37 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .bank-pagination button:disabled{opacity:.4;cursor:not-allowed}
 .bank-page-label{font-size:12px;color:var(--muted);font-weight:900}
 
+
+
+/* HAFALAN KOSAKATA - PROGRES SEMENTARA DI BROWSER */
+.memory-section{display:none;margin:10px 0 35px;padding:24px;border-radius:24px}
+.memory-section.show{display:block;animation:fadeIn .3s ease}
+.memory-intro,.memory-note,.memory-status{padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.7;font-weight:800;margin-bottom:15px}
+.memory-intro{background:#F0EAFF;color:#66558E}
+.memory-note{background:#F1FAF4;border:1px solid #DCEEE1;color:#54765E}
+.memory-status{display:none;background:#FFF3E3;color:#946A32;margin-top:12px;margin-bottom:0}
+.memory-status.show{display:block}
+.memory-field{margin:16px 0}
+.memory-field>label{display:block;color:var(--navy);font-size:13px;font-weight:900;margin-bottom:9px}
+.memory-field select{width:100%;padding:13px;border:1px solid #D5E0EF;border-radius:13px;background:#F7FAFF;color:var(--navy);font:800 14px 'Nunito',sans-serif}
+.memory-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.memory-mode-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:17px;border:1px solid #E1E7F1;border-radius:17px;background:linear-gradient(145deg,#FFFFFF,#F2F4FF);color:#4C5875;box-shadow:4px 4px 10px rgba(80,90,130,.07);font-family:inherit}
+.memory-mode-card>span{font-size:25px}.memory-mode-card strong{font-size:13px;font-weight:900}.memory-mode-card small{font-size:11px;line-height:1.5;color:#8490A4;font-weight:700}
+.memory-mode-card.active{border-color:#BEB0F0;background:linear-gradient(145deg,#F5F1FF,#EAE4FF);box-shadow:inset 0 0 0 1px #D8CEF8}
+.memory-primary{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(120deg,#6653B5,#927DE0);color:#fff;font-size:14px;font-weight:900;box-shadow:0 5px 12px rgba(100,80,170,.2)}
+.memory-progress-panel{padding:16px;border-radius:17px;background:linear-gradient(135deg,#F1FAF4,#E7F5EC,#F8FCF8);border:1px solid #DCEEE1;margin-bottom:16px}
+.memory-progress-heading{display:flex;justify-content:space-between;align-items:center;color:#315B45;font-size:13px;margin-bottom:10px}.memory-progress-heading span{font-size:17px;font-weight:900;color:#579B78}
+.memory-progress-track{height:9px;border-radius:20px;background:#DCEBE0;overflow:hidden;margin-bottom:12px}.memory-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#91C9A5,#62AB80);border-radius:20px;transition:width .2s}
+.memory-progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.memory-progress-stats>div{padding:9px 5px;border-radius:12px;background:rgba(255,255,255,.75);text-align:center}.memory-progress-stats strong{display:block;font-size:17px;color:#579B78}.memory-progress-stats span{display:block;font-size:10px;color:#71819A;font-weight:800;margin-top:2px}
+.memory-card-count{text-align:center;color:#7D8BA0;font-size:12px;font-weight:900;margin:12px 0}
+.memory-study-card{width:100%;min-height:220px;border:1px solid #DCE5F2;border-radius:22px;padding:26px 18px;background:linear-gradient(145deg,#FFFFFF,#EDF3FF);box-shadow:7px 7px 16px #D5DEEC,-7px -7px 16px #FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy)}
+.memory-card-label{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#8998AE;margin-bottom:16px}.memory-card-word{font-size:clamp(25px,6vw,36px);font-weight:900;overflow-wrap:anywhere}.memory-card-answer{display:block;margin-top:14px;padding-top:13px;border-top:1px solid #DFE7F2;width:100%;font-size:20px;font-weight:900;color:#4D8A68;overflow-wrap:anywhere}
+.memory-reveal-button{margin-top:22px;border:0;border-radius:12px;padding:11px 20px;background:#E6EDFF;color:#456CA5;font-weight:900}
+.memory-flashcard{cursor:pointer;min-height:235px}.memory-rating{margin:16px 0}.memory-rating-label{text-align:center;font-size:12px;color:#75849A;font-weight:900;margin-bottom:10px}.memory-rating-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.memory-rating-buttons button{border:0;border-radius:12px;padding:13px 8px;font:900 13px 'Nunito',sans-serif}.memory-not-known{background:#FFF0DE;color:#A66C2B}.memory-known{background:#E5F5E9;color:#347A4D}.memory-rating-buttons button.selected{outline:2px solid currentColor;outline-offset:2px;filter:saturate(1.15)}
+.memory-navigation{display:flex;gap:10px;margin-top:14px}.memory-navigation button{flex:1;border:0;border-radius:12px;padding:12px;background:#E8EEF8;color:#49627F;font-weight:900}.memory-navigation button:disabled{opacity:.4;cursor:not-allowed}
+.memory-finish{margin-top:15px;padding:17px;border-radius:16px;background:#F0FAF2;text-align:center;color:#477957}.memory-finish p{font-size:12px;margin:7px 0 13px}.memory-reset{display:block;margin:14px auto 0;border:0;background:transparent;color:#7F8CA0;font-size:12px;font-weight:900;padding:8px}
+@media(max-width:600px){.memory-section{padding:17px}.memory-mode-grid{grid-template-columns:1fr}.memory-study-card{min-height:190px}.memory-progress-stats span{font-size:9px}}
+
 /* ARAH PEMBELAJARAN KOSAKATA */
 .bank-direction{margin:16px 0}
 .bank-direction-label{font-size:12px;font-weight:800;color:#8292A6;margin-bottom:9px}
@@ -293,6 +293,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .bank-progress-select:disabled{opacity:.55;cursor:wait}
 .bank-progress-saving{font-size:10px;color:#8292A6;font-weight:800;margin-top:4px}
 @media(max-width:600px){.bank-progress-panel{padding:14px}.bank-progress-stat span{font-size:9px}.bank-progress-select{font-size:10px;padding:7px 5px}}
+
 
 @media(max-width:850px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
@@ -338,13 +339,13 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <button class="close-menu" onclick="closeMenu()" aria-label="Tutup menu">×</button>
   </div>
   <div class="drawer-caption main">MENU UTAMA</div>
-  <a href="#beranda" class="nav-link" onclick="closeMenu()"><span class="nav-icon blue">🏠</span>Beranda</a>
+  <a href="#beranda" class="nav-link" onclick="closeMenu();closeMemoryVocabulary()"><span class="nav-icon blue">🏠</span>Beranda</a>
   <a href="#profil" class="nav-link" onclick="closeMenu();showProfile();"><span class="nav-icon coral">🪪</span>Akun Pengguna</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openBankVocabulary();"><span class="nav-icon blue">📚</span>Bank Kosakata</a>
-  <a href="#menu-utama" class="nav-link" onclick="closeMenu();comingSoon('Hafalan Kosakata');"><span class="nav-icon purple">💡</span>Hafalan Kosakata</a>
-  <a href="#menu-utama" class="nav-link" onclick="closeMenu();comingSoon('Ujian Kosakata');"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
+  <a href="#menu-utama" class="nav-link" onclick="closeMenu();openMemoryVocabulary();"><span class="nav-icon purple">💡</span>Hafalan Kosakata</a>
+  <a href="#menu-utama" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();comingSoon('Ujian Kosakata');"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
   <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
-  <a href="#tentang" class="nav-link" onclick="closeMenu()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
+  <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
   <div class="drawer-footer">Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong></div>
 </nav>
 
@@ -360,7 +361,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <div class="menu-grid">
       <div class="menu-card account"><div class="menu-icon">🪪</div><h3>Akun Pengguna</h3><p>Lihat informasi dan data akun pengguna.</p><button onclick="showProfile()">Buka Profil</button></div>
       <div class="menu-card bank"><div class="menu-icon">📚</div><h3>Bank Kosakata</h3><p>Pelajari kumpulan kosakata bahasa Korea.</p><button onclick="openBankVocabulary()">Buka Kosakata</button></div>
-      <div class="menu-card memory"><div class="menu-icon">💡</div><h3>Hafalan Kosakata</h3><p>Latih ingatan dan kemampuan menghafal.</p><button onclick="comingSoon('Hafalan Kosakata')">Mulai Hafalan</button></div>
+      <div class="menu-card memory"><div class="menu-icon">💡</div><h3>Hafalan Kosakata</h3><p>Latih ingatan dan kemampuan menghafal.</p><button onclick="openMemoryVocabulary()">Mulai Hafalan</button></div>
       <div class="menu-card exam"><div class="menu-icon">📝</div><h3>Ujian Kosakata</h3><p>Uji kemampuan memahami kosakata Korea.</p><button onclick="comingSoon('Ujian Kosakata')">Mulai Ujian</button></div>
     </div>
   </section>
@@ -374,8 +375,10 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <div class="bank-direction">
       <div class="bank-direction-label">Arah pembelajaran</div>
       <div class="bank-direction-switch">
-        <button type="button" id="directionKorean" class="direction-option active" onclick="changeBankDirection('korean')">한국어 → Indonesia</button>
-        <button type="button" id="directionIndonesian" class="direction-option" onclick="changeBankDirection('indonesian')">Indonesia → 한국어</button>
+        <button type="button" id="directionKorean" class="direction-option active"
+          onclick="changeBankDirection('korean')">한국어 → Indonesia</button>
+        <button type="button" id="directionIndonesian" class="direction-option"
+          onclick="changeBankDirection('indonesian')">Indonesia → 한국어</button>
       </div>
     </div>
     <div class="bank-status" id="bankStatus">Pilih bab untuk melihat daftar kosakata.</div>
@@ -387,7 +390,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="bank-progress-track"><div class="bank-progress-fill" id="bankProgressFill"></div></div>
       <div class="bank-progress-stats">
         <div class="bank-progress-stat pending"><strong id="bankProgressPending">0</strong><span>Belum hafal</span></div>
-        <div class="bank-progress-stat learning"><strong id="bankProgressLearning">0</strong><span>Dipelajari</span></div>
+        <div class="bank-progress-stat learning"><strong id="bankProgressLearning">0</strong><span>Dip pelajari</span></div>
         <div class="bank-progress-stat learned"><strong id="bankProgressLearned">0</strong><span>Sudah hafal</span></div>
       </div>
     </div>
@@ -411,12 +414,87 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     </div>
   </section>
 
-  <section class="profile-section clay" id="profil">
-    <div class="profile-heading">
-      <h2>🪪 Profil Pengguna</h2>
-      <button class="close-profile" onclick="hideProfile()">Tutup ×</button>
+
+
+  <section class="memory-section clay" id="memoryKosakata">
+    <div class="bank-top">
+      <h2>💡 Hafalan Kosakata</h2>
+      <button class="bank-back" onclick="closeMemoryVocabulary()">Kembali</button>
     </div>
 
+    <div id="memorySetup">
+      <div class="memory-intro">Pilih bab, arah pembelajaran, dan metode hafalan untuk mulai berlatih.</div>
+      <div class="memory-field">
+        <label for="memoryChapterSelect">Pilih Bab Kosakata</label>
+        <select id="memoryChapterSelect"><option value="">Memuat daftar bab...</option></select>
+      </div>
+      <div class="memory-field">
+        <label>Arah Pembelajaran</label>
+        <div class="bank-direction-switch">
+          <button type="button" id="memoryDirectionKorean" class="direction-option active" onclick="changeMemoryDirection('korean')">한국어 → Indonesia</button>
+          <button type="button" id="memoryDirectionIndonesian" class="direction-option" onclick="changeMemoryDirection('indonesian')">Indonesia → 한국어</button>
+        </div>
+      </div>
+      <div class="memory-field">
+        <label>Metode Hafalan</label>
+        <div class="memory-mode-grid">
+          <button type="button" class="memory-mode-card active" id="memoryModeSequence" onclick="chooseMemoryMode('sequence')">
+            <span>🔀</span><strong>Hafalan Urutan Acak</strong><small>Kosakata tampil satu per satu.</small>
+          </button>
+          <button type="button" class="memory-mode-card" id="memoryModeFlashcard" onclick="chooseMemoryMode('flashcard')">
+            <span>🃏</span><strong>Flashcard Acak</strong><small>Tekan kartu untuk melihat jawaban.</small>
+          </button>
+        </div>
+      </div>
+      <div class="memory-note">Progres di menu ini hanya sementara. Saat keluar dari menu, progres latihan akan dihapus dan tidak mengubah progres Bank Kosakata.</div>
+      <button type="button" class="memory-primary" id="memoryStartButton" onclick="startMemorySession()">Mulai Menghafal</button>
+      <div class="memory-status" id="memorySetupStatus" aria-live="polite"></div>
+    </div>
+
+    <div id="memoryPractice" style="display:none">
+      <div class="memory-progress-panel">
+        <div class="memory-progress-heading"><strong id="memoryProgressTitle">Progres Sesi</strong><span id="memoryProgressPercent">0%</span></div>
+        <div class="memory-progress-track"><div class="memory-progress-fill" id="memoryProgressFill"></div></div>
+        <div class="memory-progress-stats">
+          <div><strong id="memoryLearnedCount">0</strong><span>Sudah Hafal</span></div>
+          <div><strong id="memoryPendingCount">0</strong><span>Belum Hafal</span></div>
+          <div><strong id="memoryWordCount">0/0</strong><span>Kosakata</span></div>
+        </div>
+      </div>
+      <div class="memory-card-count" id="memoryCardCount">Kosakata 1 dari 1</div>
+      <div id="memorySequenceCard" class="memory-study-card">
+        <div class="memory-card-label" id="memorySequenceLabel">KOSAKATA</div>
+        <div class="memory-card-word" id="memorySequenceWord">안녕하세요</div>
+        <div class="memory-card-answer" id="memorySequenceAnswer" style="display:none"></div>
+        <button type="button" class="memory-reveal-button" id="memoryRevealButton" onclick="revealMemoryAnswer()">Tampilkan Jawaban</button>
+      </div>
+      <button type="button" id="memoryFlashcard" class="memory-study-card memory-flashcard" onclick="flipMemoryFlashcard()" style="display:none" aria-label="Balik flashcard">
+        <span class="memory-card-label" id="memoryFlashcardLabel">TEKAN UNTUK MEMBALIK KARTU</span>
+        <span class="memory-card-word" id="memoryFlashcardWord">안녕하세요</span>
+        <span class="memory-card-answer" id="memoryFlashcardAnswer" style="display:none"></span>
+      </button>
+      <div class="memory-rating" id="memoryRating" style="display:none">
+        <div class="memory-rating-label">Bagaimana hasil hafalanmu?</div>
+        <div class="memory-rating-buttons">
+          <button type="button" class="memory-not-known" onclick="rateMemoryWord('belum_hafal')">Belum Hafal</button>
+          <button type="button" class="memory-known" onclick="rateMemoryWord('sudah_hafal')">Sudah Hafal</button>
+        </div>
+      </div>
+      <div class="memory-navigation">
+        <button type="button" id="memoryPrevious" onclick="moveMemoryWord(-1)">Sebelumnya</button>
+        <button type="button" id="memoryNext" onclick="moveMemoryWord(1)">Berikutnya</button>
+      </div>
+      <div class="memory-finish" id="memoryFinish" style="display:none">
+        <strong>🎉 Satu putaran selesai!</strong>
+        <p>Urutan kosakata dapat diacak kembali untuk sesi berikutnya.</p>
+        <button type="button" class="memory-primary" onclick="restartMemoryShuffle()">Acak Ulang</button>
+      </div>
+      <button type="button" class="memory-reset" onclick="backToMemorySetup()">Ganti Bab / Metode</button>
+    </div>
+  </section>
+
+  <section class="profile-section clay" id="profil">
+    <div class="profile-heading"><h2>🪪 Profil Pengguna</h2><button class="close-profile" onclick="hideProfile()">Tutup ×</button></div>
     <div class="profile-grid">
       <div class="profile-item"><label>Nomor Pendaftaran</label><p id="profileId">-</p></div>
       <div class="profile-item"><label>Nama Pengguna</label><p id="profileUsername">-</p></div>
@@ -424,19 +502,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="profile-item"><label>Tanggal Aktivasi</label><p id="profileCreated">-</p></div>
       <div class="profile-item"><label>Tanggal Expired</label><p id="profileExpires">-</p></div>
     </div>
-
-    <!-- IMBAUAN -->
-    <div class="profile-notice">
-      <div class="profile-notice-icon">📢</div>
-      <div>
-        <strong>Imbauan</strong>
-        <p>Untuk keamanan dan kenyamanan bersama, satu akun hanya dapat digunakan pada satu perangkat saja (HP, tablet, atau laptop). Terima kasih atas pengertiannya.</p>
-      </div>
-    </div>
-
-    <div class="profile-actions">
-      <button class="logout-button" onclick="logout()">Keluar dari Akun</button>
-    </div>
+    <div class="profile-actions"><button class="logout-button" onclick="logout()">Keluar dari Akun</button></div>
   </section>
 
   <section class="information clay" id="tentang">
@@ -605,6 +671,7 @@ function renderProfile(user){
 
 function showProfile(){
   if(!currentUser){openLogin();return;}
+  closeMemoryVocabulary();
   renderProfile(currentUser);
   const profile=document.getElementById("profil");
   profile.classList.add("show");
@@ -613,6 +680,7 @@ function showProfile(){
 function hideProfile(){document.getElementById("profil").classList.remove("show");}
 
 function logout(){
+  closeMemoryVocabulary();
   localStorage.removeItem(SESSION_KEY);
   currentUser=null;
   document.getElementById("profil").classList.remove("show");
@@ -646,6 +714,7 @@ async function callVocabularyFunction(body){
 
 async function openBankVocabulary(){
   if(!currentUser){openLogin();return;}
+  closeMemoryVocabulary();
   document.getElementById("profil").classList.remove("show");
   document.getElementById("bankKosakata").classList.add("show");
   document.getElementById("bankKosakata").scrollIntoView({behavior:"smooth",block:"start"});
@@ -771,10 +840,6 @@ function updateBankProgressSummary(){
 async function saveBankWordProgress(vocabularyId,selectElement){
   const newStatus=selectElement.value;
   const previousStatus=bankProgressMap.get(String(vocabularyId))||"belum_hafal";
-
-  /* Hindari permintaan jika status tidak berubah */
-  if(newStatus===previousStatus) return;
-
   selectElement.disabled=true;
 
   try{
@@ -891,6 +956,211 @@ async function changeBankPage(direction){
   if(nextPage<1||nextPage>bankTotalPages) return;
   bankCurrentPage=nextPage;
   await loadBankVocabulary();
+}
+
+
+
+/* HAFALAN KOSAKATA - SELURUH PROGRES HANYA DI MEMORI BROWSER */
+let memoryChaptersReady=false;
+let memoryDirection="korean";
+let memoryMode="sequence";
+let memoryWords=[];
+let memoryIndex=0;
+let memoryStatuses=new Map();
+let memoryAnswerVisible=false;
+let memoryCardFlipped=false;
+let memoryChapterName="";
+
+async function openMemoryVocabulary(){
+  if(!currentUser){openLogin();return;}
+  closeBankVocabulary();
+  hideProfile();
+  document.getElementById("memoryKosakata").classList.add("show");
+  document.getElementById("memoryKosakata").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!memoryChaptersReady){
+    const status=document.getElementById("memorySetupStatus");
+    status.textContent="Memuat daftar bab...";
+    status.classList.add("show");
+    try{
+      if(!bankChaptersLoaded) await loadBankChapters();
+      const bankSelect=document.getElementById("bankChapterSelect");
+      const memorySelect=document.getElementById("memoryChapterSelect");
+      memorySelect.innerHTML='<option value="">Pilih bab kosakata</option>';
+      Array.from(bankSelect.options).forEach(option=>{
+        if(option.value){
+          const copy=document.createElement("option");
+          copy.value=option.value;
+          copy.textContent=option.textContent;
+          memorySelect.appendChild(copy);
+        }
+      });
+      if(!memorySelect.options.length || memorySelect.options.length===1) throw new Error("Daftar bab belum tersedia. Silakan coba lagi.");
+      memoryChaptersReady=true;
+      status.textContent="Pilih bab dan metode hafalan untuk memulai.";
+    }catch(error){status.textContent=error.message||"Gagal memuat daftar bab.";}
+  }
+}
+
+function clearTemporaryMemoryProgress(){
+  memoryWords=[];
+  memoryIndex=0;
+  memoryStatuses.clear();
+  memoryAnswerVisible=false;
+  memoryCardFlipped=false;
+  memoryChapterName="";
+}
+
+function closeMemoryVocabulary(){
+  document.getElementById("memoryKosakata").classList.remove("show");
+  clearTemporaryMemoryProgress();
+  document.getElementById("memoryPractice").style.display="none";
+  document.getElementById("memorySetup").style.display="block";
+  document.getElementById("memorySetupStatus").textContent="Progres sesi sebelumnya telah dihapus.";
+  document.getElementById("memorySetupStatus").classList.remove("show");
+}
+
+function chooseMemoryMode(mode){
+  if(mode!=="sequence" && mode!=="flashcard") return;
+  memoryMode=mode;
+  document.getElementById("memoryModeSequence").classList.toggle("active",mode==="sequence");
+  document.getElementById("memoryModeFlashcard").classList.toggle("active",mode==="flashcard");
+}
+
+function changeMemoryDirection(direction){
+  if(direction!=="korean" && direction!=="indonesian") return;
+  memoryDirection=direction;
+  document.getElementById("memoryDirectionKorean").classList.toggle("active",direction==="korean");
+  document.getElementById("memoryDirectionIndonesian").classList.toggle("active",direction==="indonesian");
+  if(memoryWords.length) renderMemoryWord();
+}
+
+function shuffleMemoryWords(words){
+  const shuffled=words.slice();
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+
+async function startMemorySession(){
+  const chapterId=document.getElementById("memoryChapterSelect").value;
+  const status=document.getElementById("memorySetupStatus");
+  const button=document.getElementById("memoryStartButton");
+  if(!chapterId){status.textContent="Silakan pilih bab terlebih dahulu.";status.classList.add("show");return;}
+  button.disabled=true;button.textContent="Mengambil kosakata...";
+  status.textContent="Mengambil kosakata bab yang dipilih...";status.classList.add("show");
+  try{
+    const result=await callVocabularyFunction({action:"vocabulary",chapter_id:chapterId,page:1,limit:100});
+    const words=result.vocabulary||[];
+    if(!words.length) throw new Error("Belum ada kosakata pada bab ini.");
+    if(words.length<(result.total||0)) throw new Error("Kosakata bab melebihi batas pengambilan. Silakan hubungi pengelola.");
+    memoryWords=shuffleMemoryWords(words);
+    memoryStatuses=new Map();
+    memoryIndex=0;
+    memoryAnswerVisible=false;
+    memoryCardFlipped=false;
+    const selected=document.getElementById("memoryChapterSelect");
+    memoryChapterName=selected.options[selected.selectedIndex]?.textContent||"Bab";
+    document.getElementById("memorySetup").style.display="none";
+    document.getElementById("memoryPractice").style.display="block";
+    document.getElementById("memoryProgressTitle").textContent=`Progres ${memoryChapterName}`;
+    renderMemoryWord();
+  }catch(error){status.textContent=error.message||"Gagal memuat kosakata.";status.classList.add("show");}
+  finally{button.disabled=false;button.textContent="Mulai Menghafal";}
+}
+
+function renderMemoryWord(){
+  if(!memoryWords.length) return;
+  const word=memoryWords[memoryIndex];
+  const prompt=memoryDirection==="korean"?(word.korean||"-"):(word.indonesian||"-");
+  const answer=memoryDirection==="korean"?(word.indonesian||"-"):(word.korean||"-");
+  document.getElementById("memoryCardCount").textContent=`Kosakata ${memoryIndex+1} dari ${memoryWords.length}`;
+  document.getElementById("memoryPrevious").disabled=memoryIndex===0;
+  document.getElementById("memoryNext").textContent=memoryIndex===memoryWords.length-1?"Selesai":"Berikutnya";
+  document.getElementById("memorySequenceCard").style.display=memoryMode==="sequence"?"flex":"none";
+  document.getElementById("memoryFlashcard").style.display=memoryMode==="flashcard"?"flex":"none";
+  document.getElementById("memoryRating").style.display="none";
+  document.getElementById("memoryFinish").style.display="none";
+  if(memoryMode==="sequence"){
+    document.getElementById("memorySequenceLabel").textContent=memoryDirection==="korean"?"BAHASA KOREA":"BAHASA INDONESIA";
+    document.getElementById("memorySequenceWord").textContent=prompt;
+    document.getElementById("memorySequenceAnswer").textContent=answer;
+    document.getElementById("memorySequenceAnswer").style.display=memoryAnswerVisible?"block":"none";
+    document.getElementById("memoryRevealButton").style.display=memoryAnswerVisible?"none":"inline-block";
+  }else{
+    document.getElementById("memoryFlashcardLabel").textContent=memoryCardFlipped?(memoryDirection==="korean"?"BAHASA INDONESIA":"BAHASA KOREA"):"TEKAN UNTUK MEMBALIK KARTU";
+    document.getElementById("memoryFlashcardWord").textContent=prompt;
+    document.getElementById("memoryFlashcardAnswer").textContent=answer;
+    document.getElementById("memoryFlashcardAnswer").style.display=memoryCardFlipped?"block":"none";
+  }
+  if(memoryMode==="sequence"?memoryAnswerVisible:memoryCardFlipped){
+    document.getElementById("memoryRating").style.display="block";
+  }
+  const currentStatus=memoryStatuses.get(String(word.id));
+  document.querySelectorAll(".memory-rating-buttons button").forEach(button=>button.classList.remove("selected"));
+  if(currentStatus){
+    const selectedButton=currentStatus==="sudah_hafal"?document.querySelector(".memory-known"):document.querySelector(".memory-not-known");
+    if(selectedButton) selectedButton.classList.add("selected");
+  }
+  updateMemoryProgress();
+}
+
+function revealMemoryAnswer(){
+  memoryAnswerVisible=true;
+  renderMemoryWord();
+}
+function flipMemoryFlashcard(){
+  memoryCardFlipped=!memoryCardFlipped;
+  renderMemoryWord();
+}
+function rateMemoryWord(status){
+  const word=memoryWords[memoryIndex];
+  if(!word) return;
+  memoryStatuses.set(String(word.id),status);
+  updateMemoryProgress();
+  document.querySelectorAll(".memory-rating-buttons button").forEach(button=>button.classList.remove("selected"));
+  const selectedButton=status==="sudah_hafal"?document.querySelector(".memory-known"):document.querySelector(".memory-not-known");
+  if(selectedButton) selectedButton.classList.add("selected");
+}
+function updateMemoryProgress(){
+  const total=memoryWords.length;
+  let learned=0;
+  memoryStatuses.forEach(status=>{if(status==="sudah_hafal") learned++;});
+  const pending=total-learned;
+  const percent=total?Math.round((learned/total)*100):0;
+  document.getElementById("memoryProgressPercent").textContent=percent+"%";
+  document.getElementById("memoryProgressFill").style.width=percent+"%";
+  document.getElementById("memoryLearnedCount").textContent=learned;
+  document.getElementById("memoryPendingCount").textContent=pending;
+  document.getElementById("memoryWordCount").textContent=`${memoryIndex+1}/${total}`;
+}
+function moveMemoryWord(direction){
+  if(!memoryWords.length) return;
+  const next=memoryIndex+direction;
+  if(next<0) return;
+  if(next>=memoryWords.length){
+    document.getElementById("memoryFinish").style.display="block";
+    document.getElementById("memoryRating").style.display="none";
+    document.getElementById("memoryNext").disabled=true;
+    return;
+  }
+  memoryIndex=next;memoryAnswerVisible=false;memoryCardFlipped=false;
+  document.getElementById("memoryNext").disabled=false;
+  renderMemoryWord();
+}
+function restartMemoryShuffle(){
+  memoryWords=shuffleMemoryWords(memoryWords);
+  memoryIndex=0;memoryStatuses.clear();memoryAnswerVisible=false;memoryCardFlipped=false;
+  document.getElementById("memoryNext").disabled=false;
+  renderMemoryWord();
+}
+function backToMemorySetup(){
+  clearTemporaryMemoryProgress();
+  document.getElementById("memoryPractice").style.display="none";
+  document.getElementById("memorySetup").style.display="block";
+  document.getElementById("memorySetupStatus").textContent="Pilih pengaturan untuk memulai sesi baru.";
+  document.getElementById("memorySetupStatus").classList.add("show");
 }
 
 function comingSoon(menu){alert(menu+" sedang dalam tahap pengembangan.");}
