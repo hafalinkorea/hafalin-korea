@@ -260,7 +260,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .memory-study-card{width:100%;min-height:220px;border:1px solid #DCE5F2;border-radius:22px;padding:26px 18px;background:linear-gradient(145deg,#FFFFFF,#EDF3FF);box-shadow:7px 7px 16px #D5DEEC,-7px -7px 16px #FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--navy)}
 .memory-card-label{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#8998AE;margin-bottom:16px}.memory-card-word{font-size:clamp(25px,6vw,36px);font-weight:900;overflow-wrap:anywhere}.memory-card-answer{display:block;margin-top:14px;padding-top:13px;border-top:1px solid #DFE7F2;width:100%;font-size:20px;font-weight:900;color:#4D8A68;overflow-wrap:anywhere}
 .memory-reveal-button{margin-top:22px;border:0;border-radius:12px;padding:11px 20px;background:#E6EDFF;color:#456CA5;font-weight:900}
-.memory-flashcard{cursor:pointer;min-height:235px}.memory-rating{margin:16px 0}.memory-rating-label{text-align:center;font-size:12px;color:#75849A;font-weight:900;margin-bottom:10px}.memory-rating-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.memory-rating-buttons button{border:0;border-radius:12px;padding:13px 8px;font:900 13px 'Nunito',sans-serif}.memory-not-known{background:#FFF0DE;color:#A66C2B}.memory-known{background:#E5F5E9;color:#347A4D}.memory-rating-buttons button.selected{outline:2px solid currentColor;outline-offset:2px;filter:saturate(1.15)}
+.memory-flashcard{cursor:pointer;min-height:235px}.memory-truefalse{width:100%;margin-top:14px;padding:20px;border:1px solid #DCE5F2;border-radius:20px;background:linear-gradient(145deg,#FFFFFF,#F2F8F3);text-align:center;box-shadow:5px 5px 13px rgba(90,120,100,.08)}.memory-tf-question{font-size:10px;letter-spacing:1.2px;font-weight:900;color:#8292A6}.memory-tf-prompt{font-size:clamp(22px,5vw,30px);font-weight:900;color:var(--navy);margin:14px 0 7px;overflow-wrap:anywhere}.memory-tf-answer{font-size:18px;font-weight:900;color:#4D8A68;overflow-wrap:anywhere}.memory-tf-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.memory-tf-buttons button{border:0;border-radius:13px;padding:14px 8px;font:900 14px 'Nunito',sans-serif}.memory-tf-true{background:#E5F5E9;color:#347A4D}.memory-tf-false{background:#FFF0DE;color:#A66C2B}.memory-tf-buttons button:disabled{opacity:.55}.memory-tf-feedback{display:none;margin-top:13px;padding:11px;border-radius:12px;font-size:12px;font-weight:900;line-height:1.6}.memory-tf-feedback.show{display:block}.memory-tf-feedback.correct{background:#E7F5E9;color:#347A4D}.memory-tf-feedback.wrong{background:#FFF0DE;color:#A66C2B}.memory-rating{margin:16px 0}.memory-rating-label{text-align:center;font-size:12px;color:#75849A;font-weight:900;margin-bottom:10px}.memory-rating-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.memory-rating-buttons button{border:0;border-radius:12px;padding:13px 8px;font:900 13px 'Nunito',sans-serif}.memory-not-known{background:#FFF0DE;color:#A66C2B}.memory-known{background:#E5F5E9;color:#347A4D}.memory-rating-buttons button.selected{outline:2px solid currentColor;outline-offset:2px;filter:saturate(1.15)}
 .memory-navigation{display:flex;gap:10px;margin-top:14px}.memory-navigation button{flex:1;border:0;border-radius:12px;padding:12px;background:#E8EEF8;color:#49627F;font-weight:900}.memory-navigation button:disabled{opacity:.4;cursor:not-allowed}
 .memory-finish{margin-top:15px;padding:17px;border-radius:16px;background:#F0FAF2;text-align:center;color:#477957}.memory-finish p{font-size:12px;margin:7px 0 13px}.memory-reset{display:block;margin:14px auto 0;border:0;background:transparent;color:#7F8CA0;font-size:12px;font-weight:900;padding:8px}
 @media(max-width:600px){.memory-section{padding:17px}.memory-mode-grid{grid-template-columns:1fr}.memory-study-card{min-height:190px}.memory-progress-stats span{font-size:9px}}
@@ -438,8 +438,8 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="memory-field">
         <label>Metode Hafalan</label>
         <div class="memory-mode-grid">
-          <button type="button" class="memory-mode-card active" id="memoryModeSequence" onclick="chooseMemoryMode('sequence')">
-            <span>🔀</span><strong>Hafalan Urutan Acak</strong><small>Kosakata tampil satu per satu.</small>
+          <button type="button" class="memory-mode-card active" id="memoryModeTrueFalse" onclick="chooseMemoryMode('truefalse')">
+            <span>✓ / ✕</span><strong>True or False</strong><small>Tentukan apakah arti kosakata sudah benar atau salah.</small>
           </button>
           <button type="button" class="memory-mode-card" id="memoryModeFlashcard" onclick="chooseMemoryMode('flashcard')">
             <span>🃏</span><strong>Flashcard Acak</strong><small>Tekan kartu untuk melihat jawaban.</small>
@@ -462,7 +462,17 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
         </div>
       </div>
       <div class="memory-card-count" id="memoryCardCount">Kosakata 1 dari 1</div>
-      <div id="memorySequenceCard" class="memory-study-card">
+      <div id="memoryTrueFalse" class="memory-truefalse" style="display:none">
+        <div class="memory-tf-question">APAKAH PASANGAN KOSAKATA INI BENAR?</div>
+        <div class="memory-tf-prompt" id="memoryTFPrompt">학교</div>
+        <div class="memory-tf-answer" id="memoryTFAnswer">Sekolah</div>
+        <div class="memory-tf-buttons">
+          <button type="button" class="memory-tf-true" id="memoryTFTrue" onclick="answerMemoryTrueFalse(true)">✓ BENAR</button>
+          <button type="button" class="memory-tf-false" id="memoryTFFalse" onclick="answerMemoryTrueFalse(false)">✕ SALAH</button>
+        </div>
+        <div class="memory-tf-feedback" id="memoryTFFeedback" aria-live="polite"></div>
+      </div>
+      <div id="memorySequenceCard" class="memory-study-card" style="display:none">
         <div class="memory-card-label" id="memorySequenceLabel">KOSAKATA</div>
         <div class="memory-card-word" id="memorySequenceWord">안녕하세요</div>
         <div class="memory-card-answer" id="memorySequenceAnswer" style="display:none"></div>
@@ -486,8 +496,8 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </div>
       <div class="memory-finish" id="memoryFinish" style="display:none">
         <strong>🎉 Satu putaran selesai!</strong>
-        <p>Urutan kosakata dapat diacak kembali untuk sesi berikutnya.</p>
-        <button type="button" class="memory-primary" onclick="restartMemoryShuffle()">Acak Ulang</button>
+        <p>Pertanyaan akan diacak kembali untuk sesi berikutnya.</p>
+        <button type="button" class="memory-primary" onclick="restartMemoryShuffle()">Mulai Acak Ulang</button>
       </div>
       <button type="button" class="memory-reset" onclick="backToMemorySetup()">Ganti Bab / Metode</button>
     </div>
@@ -963,13 +973,15 @@ async function changeBankPage(direction){
 /* HAFALAN KOSAKATA - SELURUH PROGRES HANYA DI MEMORI BROWSER */
 let memoryChaptersReady=false;
 let memoryDirection="korean";
-let memoryMode="sequence";
+let memoryMode="truefalse";
 let memoryWords=[];
 let memoryIndex=0;
 let memoryStatuses=new Map();
 let memoryAnswerVisible=false;
 let memoryCardFlipped=false;
 let memoryChapterName="";
+let memoryTFQuestion=null;
+let memoryTFAnswered=false;
 
 async function openMemoryVocabulary(){
   if(!currentUser){openLogin();return;}
@@ -1008,6 +1020,8 @@ function clearTemporaryMemoryProgress(){
   memoryAnswerVisible=false;
   memoryCardFlipped=false;
   memoryChapterName="";
+  memoryTFQuestion=null;
+  memoryTFAnswered=false;
 }
 
 function closeMemoryVocabulary(){
@@ -1020,15 +1034,17 @@ function closeMemoryVocabulary(){
 }
 
 function chooseMemoryMode(mode){
-  if(mode!=="sequence" && mode!=="flashcard") return;
+  if(mode!=="truefalse" && mode!=="flashcard") return;
   memoryMode=mode;
-  document.getElementById("memoryModeSequence").classList.toggle("active",mode==="sequence");
+  document.getElementById("memoryModeTrueFalse").classList.toggle("active",mode==="truefalse");
   document.getElementById("memoryModeFlashcard").classList.toggle("active",mode==="flashcard");
 }
 
 function changeMemoryDirection(direction){
   if(direction!=="korean" && direction!=="indonesian") return;
   memoryDirection=direction;
+  memoryTFQuestion=null;
+  memoryTFAnswered=false;
   document.getElementById("memoryDirectionKorean").classList.toggle("active",direction==="korean");
   document.getElementById("memoryDirectionIndonesian").classList.toggle("active",direction==="indonesian");
   if(memoryWords.length) renderMemoryWord();
@@ -1060,6 +1076,8 @@ async function startMemorySession(){
     memoryIndex=0;
     memoryAnswerVisible=false;
     memoryCardFlipped=false;
+    memoryTFQuestion=null;
+    memoryTFAnswered=false;
     const selected=document.getElementById("memoryChapterSelect");
     memoryChapterName=selected.options[selected.selectedIndex]?.textContent||"Bab";
     document.getElementById("memorySetup").style.display="none";
@@ -1070,6 +1088,21 @@ async function startMemorySession(){
   finally{button.disabled=false;button.textContent="Mulai Menghafal";}
 }
 
+function createMemoryTrueFalseQuestion(){
+  const word=memoryWords[memoryIndex];
+  const isTrue=Math.random()<0.5;
+  let candidate=word;
+  if(!isTrue && memoryWords.length>1){
+    const alternatives=memoryWords.filter(item=>String(item.id)!==String(word.id));
+    candidate=alternatives[Math.floor(Math.random()*alternatives.length)];
+  }
+  const prompt=memoryDirection==="korean"?(word.korean||"-"):(word.indonesian||"-");
+  const correctAnswer=memoryDirection==="korean"?(word.indonesian||"-"):(word.korean||"-");
+  const shownAnswer=isTrue?correctAnswer:(memoryDirection==="korean"?(candidate.indonesian||correctAnswer):(candidate.korean||correctAnswer));
+  memoryTFQuestion={isTrue,correctAnswer,shownAnswer};
+  memoryTFAnswered=false;
+}
+
 function renderMemoryWord(){
   if(!memoryWords.length) return;
   const word=memoryWords[memoryIndex];
@@ -1078,24 +1111,31 @@ function renderMemoryWord(){
   document.getElementById("memoryCardCount").textContent=`Kosakata ${memoryIndex+1} dari ${memoryWords.length}`;
   document.getElementById("memoryPrevious").disabled=memoryIndex===0;
   document.getElementById("memoryNext").textContent=memoryIndex===memoryWords.length-1?"Selesai":"Berikutnya";
-  document.getElementById("memorySequenceCard").style.display=memoryMode==="sequence"?"flex":"none";
+  document.getElementById("memorySequenceCard").style.display="none";
   document.getElementById("memoryFlashcard").style.display=memoryMode==="flashcard"?"flex":"none";
+  document.getElementById("memoryTrueFalse").style.display=memoryMode==="truefalse"?"block":"none";
   document.getElementById("memoryRating").style.display="none";
   document.getElementById("memoryFinish").style.display="none";
-  if(memoryMode==="sequence"){
-    document.getElementById("memorySequenceLabel").textContent=memoryDirection==="korean"?"BAHASA KOREA":"BAHASA INDONESIA";
-    document.getElementById("memorySequenceWord").textContent=prompt;
-    document.getElementById("memorySequenceAnswer").textContent=answer;
-    document.getElementById("memorySequenceAnswer").style.display=memoryAnswerVisible?"block":"none";
-    document.getElementById("memoryRevealButton").style.display=memoryAnswerVisible?"none":"inline-block";
+  if(memoryMode==="truefalse"){
+    if(!memoryTFQuestion) createMemoryTrueFalseQuestion();
+    document.getElementById("memoryTFPrompt").textContent=prompt;
+    document.getElementById("memoryTFAnswer").textContent=memoryTFQuestion.shownAnswer;
+    document.getElementById("memoryTFTrue").disabled=memoryTFAnswered;
+    document.getElementById("memoryTFFalse").disabled=memoryTFAnswered;
+    const feedback=document.getElementById("memoryTFFeedback");
+    feedback.className="memory-tf-feedback";
+    if(memoryTFAnswered){
+      const correctChoice=memoryTFQuestion.isTrue?"BENAR":"SALAH";
+      feedback.textContent=`${memoryTFQuestion.userChoice===memoryTFQuestion.isTrue?"Tepat!":"Belum tepat."} Jawaban yang benar: ${correctChoice}. Arti sebenarnya: ${memoryTFQuestion.correctAnswer}.`;
+      feedback.classList.add("show",memoryTFQuestion.userChoice===memoryTFQuestion.isTrue?"correct":"wrong");
+      document.getElementById("memoryRating").style.display="block";
+    }
   }else{
     document.getElementById("memoryFlashcardLabel").textContent=memoryCardFlipped?(memoryDirection==="korean"?"BAHASA INDONESIA":"BAHASA KOREA"):"TEKAN UNTUK MEMBALIK KARTU";
     document.getElementById("memoryFlashcardWord").textContent=prompt;
     document.getElementById("memoryFlashcardAnswer").textContent=answer;
     document.getElementById("memoryFlashcardAnswer").style.display=memoryCardFlipped?"block":"none";
-  }
-  if(memoryMode==="sequence"?memoryAnswerVisible:memoryCardFlipped){
-    document.getElementById("memoryRating").style.display="block";
+    if(memoryCardFlipped) document.getElementById("memoryRating").style.display="block";
   }
   const currentStatus=memoryStatuses.get(String(word.id));
   document.querySelectorAll(".memory-rating-buttons button").forEach(button=>button.classList.remove("selected"));
@@ -1106,6 +1146,12 @@ function renderMemoryWord(){
   updateMemoryProgress();
 }
 
+function answerMemoryTrueFalse(choice){
+  if(memoryMode!=="truefalse" || !memoryTFQuestion || memoryTFAnswered) return;
+  memoryTFQuestion.userChoice=choice;
+  memoryTFAnswered=true;
+  renderMemoryWord();
+}
 function revealMemoryAnswer(){
   memoryAnswerVisible=true;
   renderMemoryWord();
@@ -1145,13 +1191,13 @@ function moveMemoryWord(direction){
     document.getElementById("memoryNext").disabled=true;
     return;
   }
-  memoryIndex=next;memoryAnswerVisible=false;memoryCardFlipped=false;
+  memoryIndex=next;memoryAnswerVisible=false;memoryCardFlipped=false;memoryTFQuestion=null;memoryTFAnswered=false;
   document.getElementById("memoryNext").disabled=false;
   renderMemoryWord();
 }
 function restartMemoryShuffle(){
   memoryWords=shuffleMemoryWords(memoryWords);
-  memoryIndex=0;memoryStatuses.clear();memoryAnswerVisible=false;memoryCardFlipped=false;
+  memoryIndex=0;memoryStatuses.clear();memoryAnswerVisible=false;memoryCardFlipped=false;memoryTFQuestion=null;memoryTFAnswered=false;
   document.getElementById("memoryNext").disabled=false;
   renderMemoryWord();
 }
