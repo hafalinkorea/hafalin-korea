@@ -294,6 +294,53 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
 .bank-progress-saving{font-size:10px;color:#8292A6;font-weight:800;margin-top:4px}
 @media(max-width:600px){.bank-progress-panel{padding:14px}.bank-progress-stat span{font-size:9px}.bank-progress-select{font-size:10px;padding:7px 5px}}
 
+/* UJIAN KOSAKATA - HASIL HANYA DI MEMORI BROWSER */
+.exam-section{display:none;margin:10px 0 35px;padding:24px;border-radius:24px}
+.exam-section.show{display:block;animation:fadeIn .3s ease}
+.exam-intro,.exam-status,.exam-feedback{padding:13px 15px;border-radius:13px;font-size:12px;line-height:1.7;font-weight:800;margin-bottom:15px}
+.exam-intro{background:#EAF6EF;color:#527A61}
+.exam-status{display:none;background:#FFF3E3;color:#946A32}
+.exam-status.show{display:block}
+.exam-field{margin:16px 0}
+.exam-field>label{display:block;color:var(--navy);font-size:13px;font-weight:900;margin-bottom:9px}
+.exam-field select{width:100%;padding:13px;border:1px solid #D5E0EF;border-radius:13px;background:#F7FAFF;color:var(--navy);font:800 14px 'Nunito',sans-serif}
+.exam-primary{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(120deg,#438B68,#72B78D);color:#fff;font-size:14px;font-weight:900;box-shadow:0 5px 12px rgba(70,140,95,.18)}
+.exam-primary:disabled{opacity:.55;cursor:wait}
+.exam-direction{margin:16px 0}
+.exam-question-card{padding:22px 18px;border:1px solid #DCE8E0;border-radius:20px;background:linear-gradient(145deg,#FFFFFF,#F0F8F2);text-align:center;box-shadow:5px 5px 13px rgba(90,120,100,.07)}
+.exam-question-number{font-size:11px;letter-spacing:1px;font-weight:900;color:#8292A6}
+.exam-question-prompt{font-size:clamp(24px,5vw,34px);font-weight:900;color:var(--navy);margin:14px 0 6px;overflow-wrap:anywhere}
+.exam-question-hint{font-size:12px;color:#8292A6;font-weight:800}
+.exam-options{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:17px}
+.exam-option{min-height:58px;padding:13px 12px;border:1px solid #DCE5EF;border-radius:14px;background:linear-gradient(145deg,#FFFFFF,#F2F6FC);color:#425875;font:900 13px 'Nunito',sans-serif;overflow-wrap:anywhere;transition:.18s}
+.exam-option:not(:disabled):hover{transform:translateY(-2px);border-color:#A9C6E8;background:#EDF5FF}
+.exam-option:disabled{cursor:default;opacity:1}
+.exam-option.correct{background:#E5F5E9;border-color:#A9D7B5;color:#347A4D}
+.exam-option.incorrect{background:#FFF0E8;border-color:#F0C3B1;color:#A85B43}
+.exam-feedback{display:none;margin:14px 0 0;background:#EAF6EF;color:#477957;text-align:center}
+.exam-feedback.show{display:block}
+.exam-feedback.wrong{background:#FFF0E8;color:#A85B43}
+.exam-actions{display:flex;gap:10px;margin-top:15px}
+.exam-actions button{flex:1;border:0;border-radius:12px;padding:12px;font:900 13px 'Nunito',sans-serif}
+.exam-exit{background:#EEF2F7;color:#63758C}
+.exam-next{background:linear-gradient(135deg,#EAF6EE,#DDF0E3);color:#477A59}
+.exam-next:disabled{opacity:.45;cursor:not-allowed}
+.exam-result{padding:22px;border:1px solid #DCEEE1;border-radius:20px;background:linear-gradient(135deg,#F1FAF4,#E7F5EC,#F8FCF8);text-align:center;color:#315B45}
+.exam-result-icon{font-size:42px;margin-bottom:8px}
+.exam-result h3{font-size:22px;font-weight:900;margin-bottom:6px}
+.exam-result-score{font-size:42px;line-height:1.2;font-weight:900;color:#579B78;margin:13px 0}
+.exam-result-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:17px 0}
+.exam-result-stats>div{padding:13px;border-radius:13px;background:rgba(255,255,255,.8)}
+.exam-result-stats strong{display:block;font-size:22px;font-weight:900}
+.exam-result-stats span{font-size:11px;color:#71819A;font-weight:800}
+.exam-result-note{font-size:11px;line-height:1.6;color:#718B79;margin:12px 0 16px}
+.exam-result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exam-result-actions button{border:0;border-radius:12px;padding:12px;font:900 12px 'Nunito',sans-serif}
+.exam-result-retry{background:#DDF0E3;color:#477A59}
+.exam-result-back{background:#EEF2F7;color:#63758C}
+@media(max-width:600px){.exam-section{padding:17px}.exam-options{grid-template-columns:1fr}.exam-question-card{padding:19px 14px}.exam-result{padding:18px}}
+
+
 
 @media(max-width:850px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
@@ -343,7 +390,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
   <a href="#profil" class="nav-link" onclick="closeMenu();showProfile();"><span class="nav-icon coral">🪪</span>Akun Pengguna</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openBankVocabulary();"><span class="nav-icon blue">📚</span>Bank Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openMemoryVocabulary();"><span class="nav-icon purple">💡</span>Hafalan Kosakata</a>
-  <a href="#menu-utama" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();comingSoon('Ujian Kosakata');"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
+  <a href="#menu-utama" class="nav-link" onclick="closeMenu();openExamVocabulary();"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
   <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
   <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
   <div class="drawer-footer">Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong></div>
@@ -362,7 +409,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="menu-card account"><div class="menu-icon">🪪</div><h3>Akun Pengguna</h3><p>Lihat informasi dan data akun pengguna.</p><button onclick="showProfile()">Buka Profil</button></div>
       <div class="menu-card bank"><div class="menu-icon">📚</div><h3>Bank Kosakata</h3><p>Pelajari kumpulan kosakata bahasa Korea.</p><button onclick="openBankVocabulary()">Buka Kosakata</button></div>
       <div class="menu-card memory"><div class="menu-icon">💡</div><h3>Hafalan Kosakata</h3><p>Latih ingatan dan kemampuan menghafal.</p><button onclick="openMemoryVocabulary()">Mulai Hafalan</button></div>
-      <div class="menu-card exam"><div class="menu-icon">📝</div><h3>Ujian Kosakata</h3><p>Uji kemampuan memahami kosakata Korea.</p><button onclick="comingSoon('Ujian Kosakata')">Mulai Ujian</button></div>
+      <div class="menu-card exam"><div class="menu-icon">📝</div><h3>Ujian Kosakata</h3><p>Uji kemampuan memahami kosakata Korea.</p><button onclick="openExamVocabulary()">Mulai Ujian</button></div>
     </div>
   </section>
 
@@ -411,6 +458,64 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <button id="bankPrev" onclick="changeBankPage(-1)" disabled>Sebelumnya</button>
       <span class="bank-page-label" id="bankPageLabel">Halaman 0</span>
       <button id="bankNext" onclick="changeBankPage(1)" disabled>Berikutnya</button>
+    </div>
+  </section>
+
+
+  <section class="exam-section clay" id="examKosakata">
+    <div class="bank-top">
+      <h2>📝 Ujian Kosakata</h2>
+      <button class="bank-back" onclick="closeExamVocabulary()">Kembali</button>
+    </div>
+
+    <div id="examSetup">
+      <div class="exam-intro">Pilih bab dan arah soal. Setiap ujian terdiri dari tepat 20 soal pilihan ganda.</div>
+      <div class="exam-field">
+        <label for="examChapterSelect">Pilih Bab Kosakata</label>
+        <select id="examChapterSelect"><option value="">Memuat daftar bab...</option></select>
+      </div>
+      <div class="exam-field exam-direction">
+        <label>Arah Soal</label>
+        <div class="bank-direction-switch">
+          <button type="button" id="examDirectionKorean" class="direction-option active" onclick="changeExamDirection('korean')">한국어 → Indonesia</button>
+          <button type="button" id="examDirectionIndonesian" class="direction-option" onclick="changeExamDirection('indonesian')">Indonesia → 한국어</button>
+        </div>
+      </div>
+      <div class="exam-intro">Hasil ujian hanya ditampilkan setelah selesai. Nilai dan jawaban tidak disimpan ke database maupun riwayat akun.</div>
+      <button type="button" class="exam-primary" id="examStartButton" onclick="startVocabularyExam()">Mulai Ujian</button>
+      <div class="exam-status" id="examSetupStatus" aria-live="polite"></div>
+    </div>
+
+    <div id="examPractice" style="display:none">
+      <div class="exam-question-card">
+        <div class="exam-question-number" id="examQuestionNumber">SOAL 1</div>
+        <div class="exam-question-prompt" id="examQuestionPrompt">학교</div>
+        <div class="exam-question-hint" id="examQuestionHint">Pilih arti yang tepat</div>
+      </div>
+      <div class="exam-options" id="examOptions"></div>
+      <div class="exam-feedback" id="examFeedback" aria-live="polite"></div>
+      <div class="exam-actions">
+        <button type="button" class="exam-exit" onclick="closeExamVocabulary()">Akhiri Ujian</button>
+        <button type="button" class="exam-next" id="examNextButton" onclick="nextExamQuestion()" disabled>Soal Berikutnya</button>
+      </div>
+    </div>
+
+    <div id="examResult" style="display:none">
+      <div class="exam-result">
+        <div class="exam-result-icon">🎉</div>
+        <h3>Ujian Selesai!</h3>
+        <p id="examResultChapter">Hasil ujian kosakata</p>
+        <div class="exam-result-score" id="examResultScore">0</div>
+        <div class="exam-result-stats">
+          <div><strong id="examCorrectCount">0</strong><span>Jawaban Benar</span></div>
+          <div><strong id="examWrongCount">0</strong><span>Jawaban Salah</span></div>
+        </div>
+        <p class="exam-result-note">Hasil ini hanya ditampilkan pada sesi ini dan tidak disimpan ke database atau riwayat ujian.</p>
+        <div class="exam-result-actions">
+          <button type="button" class="exam-result-retry" onclick="retryVocabularyExam()">Ulangi Ujian</button>
+          <button type="button" class="exam-result-back" onclick="closeExamVocabulary()">Kembali</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -681,6 +786,7 @@ function renderProfile(user){
 
 function showProfile(){
   if(!currentUser){openLogin();return;}
+  closeExamVocabulary();
   closeMemoryVocabulary();
   renderProfile(currentUser);
   const profile=document.getElementById("profil");
@@ -690,6 +796,7 @@ function showProfile(){
 function hideProfile(){document.getElementById("profil").classList.remove("show");}
 
 function logout(){
+  closeExamVocabulary();
   closeMemoryVocabulary();
   localStorage.removeItem(SESSION_KEY);
   currentUser=null;
@@ -724,6 +831,7 @@ async function callVocabularyFunction(body){
 
 async function openBankVocabulary(){
   if(!currentUser){openLogin();return;}
+  closeExamVocabulary();
   closeMemoryVocabulary();
   document.getElementById("profil").classList.remove("show");
   document.getElementById("bankKosakata").classList.add("show");
@@ -1207,6 +1315,218 @@ function backToMemorySetup(){
   document.getElementById("memorySetup").style.display="block";
   document.getElementById("memorySetupStatus").textContent="Pilih pengaturan untuk memulai sesi baru.";
   document.getElementById("memorySetupStatus").classList.add("show");
+}
+
+
+/* UJIAN KOSAKATA - TIDAK MENYIMPAN NILAI / RIWAYAT KE DATABASE */
+const EXAM_QUESTION_COUNT=20;
+let examChaptersReady=false;
+let examDirection="korean";
+let examChapterName="";
+let examQuestionList=[];
+let examQuestionIndex=0;
+let examCorrectAnswers=0;
+let examAnswered=false;
+
+function shuffleExamItems(items){
+  const shuffled=items.slice();
+  for(let i=shuffled.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];
+  }
+  return shuffled;
+}
+
+async function openExamVocabulary(){
+  if(!currentUser){openLogin();return;}
+  closeBankVocabulary();
+  closeMemoryVocabulary();
+  hideProfile();
+  document.getElementById("examKosakata").classList.add("show");
+  document.getElementById("examKosakata").scrollIntoView({behavior:"smooth",block:"start"});
+  if(!examChaptersReady){
+    const status=document.getElementById("examSetupStatus");
+    status.textContent="Memuat daftar bab...";
+    status.classList.add("show");
+    try{
+      if(!bankChaptersLoaded) await loadBankChapters();
+      const bankSelect=document.getElementById("bankChapterSelect");
+      const examSelect=document.getElementById("examChapterSelect");
+      examSelect.innerHTML='<option value="">Pilih bab kosakata</option>';
+      Array.from(bankSelect.options).forEach(option=>{
+        if(option.value){
+          const copy=document.createElement("option");
+          copy.value=option.value;
+          copy.textContent=option.textContent;
+          examSelect.appendChild(copy);
+        }
+      });
+      if(examSelect.options.length<=1) throw new Error("Daftar bab belum tersedia. Silakan coba lagi.");
+      examChaptersReady=true;
+      status.textContent="Pilih bab dan arah soal untuk memulai ujian.";
+      status.classList.remove("show");
+    }catch(error){
+      status.textContent=error.message||"Gagal memuat daftar bab.";
+      status.classList.add("show");
+    }
+  }
+}
+
+function clearVocabularyExam(){
+  examChapterName="";
+  examQuestionList=[];
+  examQuestionIndex=0;
+  examCorrectAnswers=0;
+  examAnswered=false;
+  document.getElementById("examPractice").style.display="none";
+  document.getElementById("examResult").style.display="none";
+  document.getElementById("examSetup").style.display="block";
+}
+
+function closeExamVocabulary(){
+  document.getElementById("examKosakata").classList.remove("show");
+  clearVocabularyExam();
+  const status=document.getElementById("examSetupStatus");
+  status.textContent="";
+  status.classList.remove("show");
+}
+
+function changeExamDirection(direction){
+  if(direction!=="korean" && direction!=="indonesian") return;
+  examDirection=direction;
+  document.getElementById("examDirectionKorean").classList.toggle("active",direction==="korean");
+  document.getElementById("examDirectionIndonesian").classList.toggle("active",direction==="indonesian");
+}
+
+function makeExamQuestion(word,allWords){
+  const getAnswer=item=>examDirection==="korean"?(item.indonesian||""):(item.korean||"");
+  const getPrompt=item=>examDirection==="korean"?(item.korean||""):(item.indonesian||"");
+  const correctAnswer=getAnswer(word).trim();
+  const distractorPool=[];
+  const seen=new Set([correctAnswer.toLocaleLowerCase()]);
+  for(const candidate of allWords){
+    if(String(candidate.id)===String(word.id)) continue;
+    const answer=getAnswer(candidate).trim();
+    const normalized=answer.toLocaleLowerCase();
+    if(!answer || seen.has(normalized)) continue;
+    seen.add(normalized);
+    distractorPool.push(answer);
+  }
+  if(!getPrompt(word).trim() || !correctAnswer || distractorPool.length<3){
+    throw new Error("Data kosakata pada bab ini belum cukup untuk membuat pilihan ganda. Silakan pilih bab lain.");
+  }
+  const options=shuffleExamItems([correctAnswer,...shuffleExamItems(distractorPool).slice(0,3)]);
+  return {prompt:getPrompt(word),correctAnswer,options};
+}
+
+async function startVocabularyExam(){
+  const chapterId=document.getElementById("examChapterSelect").value;
+  const status=document.getElementById("examSetupStatus");
+  const button=document.getElementById("examStartButton");
+  if(!chapterId){
+    status.textContent="Silakan pilih bab terlebih dahulu.";
+    status.classList.add("show");
+    return;
+  }
+  button.disabled=true;
+  button.textContent="Menyiapkan soal...";
+  status.textContent="Mengambil kosakata dari bab yang dipilih...";
+  status.classList.add("show");
+  try{
+    const result=await callVocabularyFunction({action:"vocabulary",chapter_id:chapterId,page:1,limit:100});
+    const words=result.vocabulary||[];
+    if(words.length<EXAM_QUESTION_COUNT || words.length<(result.total||0)){
+      throw new Error("Bab ini harus memiliki sedikitnya 20 kosakata dan seluruh kosakata harus dapat dimuat.");
+    }
+    const selectedWords=shuffleExamItems(words).slice(0,EXAM_QUESTION_COUNT);
+    examQuestionList=selectedWords.map(word=>makeExamQuestion(word,words));
+    examQuestionIndex=0;
+    examCorrectAnswers=0;
+    examAnswered=false;
+    const select=document.getElementById("examChapterSelect");
+    examChapterName=select.options[select.selectedIndex]?.textContent||"Bab";
+    document.getElementById("examSetup").style.display="none";
+    document.getElementById("examResult").style.display="none";
+    document.getElementById("examPractice").style.display="block";
+    renderExamQuestion();
+  }catch(error){
+    status.textContent=error.message||"Gagal menyiapkan ujian. Silakan coba lagi.";
+    status.classList.add("show");
+  }finally{
+    button.disabled=false;
+    button.textContent="Mulai Ujian";
+  }
+}
+
+function renderExamQuestion(){
+  const question=examQuestionList[examQuestionIndex];
+  if(!question) return;
+  examAnswered=false;
+  document.getElementById("examQuestionNumber").textContent=`SOAL ${examQuestionIndex+1}`;
+  document.getElementById("examQuestionPrompt").textContent=question.prompt;
+  document.getElementById("examQuestionHint").textContent=examDirection==="korean"?"Pilih arti dalam Bahasa Indonesia":"Pilih kosakata dalam Bahasa Korea";
+  const options=document.getElementById("examOptions");
+  options.innerHTML="";
+  question.options.forEach(optionText=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="exam-option";
+    button.textContent=optionText;
+    button.addEventListener("click",()=>answerExamQuestion(optionText,button));
+    options.appendChild(button);
+  });
+  const feedback=document.getElementById("examFeedback");
+  feedback.textContent="";
+  feedback.className="exam-feedback";
+  const next=document.getElementById("examNextButton");
+  next.disabled=true;
+  next.textContent=examQuestionIndex===EXAM_QUESTION_COUNT-1?"Lihat Hasil":"Soal Berikutnya";
+}
+
+function answerExamQuestion(selectedAnswer,selectedButton){
+  if(examAnswered) return;
+  const question=examQuestionList[examQuestionIndex];
+  if(!question) return;
+  examAnswered=true;
+  const isCorrect=selectedAnswer===question.correctAnswer;
+  if(isCorrect) examCorrectAnswers++;
+  document.querySelectorAll(".exam-option").forEach(button=>{
+    button.disabled=true;
+    if(button.textContent===question.correctAnswer) button.classList.add("correct");
+  });
+  if(!isCorrect) selectedButton.classList.add("incorrect");
+  const feedback=document.getElementById("examFeedback");
+  feedback.textContent=isCorrect?"Benar! Jawaban kamu tepat.":`Belum tepat. Jawaban yang benar: ${question.correctAnswer}.`;
+  feedback.classList.add("show");
+  if(!isCorrect) feedback.classList.add("wrong");
+  document.getElementById("examNextButton").disabled=false;
+}
+
+function nextExamQuestion(){
+  if(!examAnswered) return;
+  if(examQuestionIndex<EXAM_QUESTION_COUNT-1){
+    examQuestionIndex++;
+    renderExamQuestion();
+    return;
+  }
+  showVocabularyExamResult();
+}
+
+function showVocabularyExamResult(){
+  const wrong=EXAM_QUESTION_COUNT-examCorrectAnswers;
+  const score=Math.round((examCorrectAnswers/EXAM_QUESTION_COUNT)*100);
+  document.getElementById("examPractice").style.display="none";
+  document.getElementById("examResult").style.display="block";
+  document.getElementById("examResultChapter").textContent=`${examChapterName} · 20 soal`;
+  document.getElementById("examResultScore").textContent=`${score}`;
+  document.getElementById("examCorrectCount").textContent=examCorrectAnswers;
+  document.getElementById("examWrongCount").textContent=wrong;
+  document.getElementById("examResult").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function retryVocabularyExam(){
+  clearVocabularyExam();
+  startVocabularyExam();
 }
 
 function comingSoon(menu){alert(menu+" sedang dalam tahap pengembangan.");}
