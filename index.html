@@ -170,6 +170,9 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .offer-category:nth-of-type(3) .offer-photo{background:linear-gradient(145deg,#EAF8F0,#D7F0E1)}
 .offer-category:nth-of-type(4) .offer-photo{background:linear-gradient(145deg,#F3EEFF,#E4DBFF)}
 .offer-details{min-width:0;flex:1}
+.offer-description{font-size:11px;line-height:1.6;color:#687789;margin:0 0 8px}
+.offer-photo svg{width:100%;height:100%;display:block;border-radius:12px}
+.offer-photo{overflow:hidden;padding:0}
 .offer-name{font-size:15px;color:#202B38;font-weight:900;margin:0 0 7px}
 .offer-manager{font-size:12px;color:#7B8794;margin:0 0 7px}
 .offer-price{font-size:14px;color:#202B38;font-weight:900;margin:0 0 7px}
@@ -416,7 +419,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openBankVocabulary();"><span class="nav-icon blue">📚</span>Bank Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openMemoryVocabulary();"><span class="nav-icon purple">💡</span>Hafalan Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openExamVocabulary();"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
-  <a href="#penawaran" class="nav-link" onclick="closeMenu();openOfferPage();"><span class="nav-icon green">🤝</span>Penawaran HAFALIN KOREA</a>
+  <a href="#penawaran" class="nav-link" onclick="closeMenu();openOfferPage();"><span class="nav-icon green">🏷️</span>Penawaran HAFALIN KOREA</a>
   <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
   <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
   <div class="drawer-footer">Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong></div>
@@ -436,13 +439,13 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="menu-card bank"><div class="menu-icon">📚</div><h3>Bank Kosakata</h3><p>Pelajari kumpulan kosakata bahasa Korea.</p><button onclick="openBankVocabulary()">Buka Kosakata</button></div>
       <div class="menu-card memory"><div class="menu-icon">💡</div><h3>Hafalan Kosakata</h3><p>Latih ingatan dan kemampuan menghafal.</p><button onclick="openMemoryVocabulary()">Mulai Hafalan</button></div>
       <div class="menu-card exam"><div class="menu-icon">📝</div><h3>Ujian Kosakata</h3><p>Uji kemampuan memahami kosakata Korea.</p><button onclick="openExamVocabulary()">Mulai Ujian</button></div>
-      <div class="menu-card offer-menu"><div class="menu-icon">🤝</div><h3>Penawaran HAFALIN KOREA</h3><p>Informasi akses website, kelas, dan produk pembelajaran.</p><button onclick="openOfferPage()">Lihat Penawaran</button></div>
+      <div class="menu-card offer-menu"><div class="menu-icon">🏷️</div><h3>Penawaran HAFALIN KOREA</h3><p>Informasi akses website, kelas, dan produk pembelajaran.</p><button onclick="openOfferPage()">Lihat Penawaran</button></div>
     </div>
   </section>
 
   <section class="offers-section clay" id="penawaran">
     <div class="bank-top">
-      <h2>🤝 Penawaran HAFALIN KOREA</h2>
+      <h2>🏷️ Penawaran HAFALIN KOREA</h2>
       <button class="bank-back" onclick="closeOfferPage()">Kembali</button>
     </div>
     <div class="offers-heading">
@@ -452,10 +455,20 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <section class="offer-category" aria-labelledby="offer-access-title">
       <h3 class="offer-category-title" id="offer-access-title">Penawaran Akses Website</h3>
       <article class="offer-listing">
-        <div class="offer-photo" aria-label="Ilustrasi akses website">🌐</div>
+        <div class="offer-photo" role="img" aria-label="Ilustrasi akses website HAFALIN KOREA">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="110" fill="#EAF4FF"/><circle cx="96" cy="19" r="11" fill="#FFE3A6"/>
+            <rect x="13" y="17" width="94" height="68" rx="8" fill="#fff" stroke="#A8C6D9" stroke-width="2"/>
+            <path d="M13 29h94" stroke="#A8C6D9" stroke-width="2"/><circle cx="22" cy="23" r="2" fill="#F28B82"/><circle cx="29" cy="23" r="2" fill="#F6C66A"/><circle cx="36" cy="23" r="2" fill="#7FC9A4"/>
+            <rect x="22" y="38" width="34" height="37" rx="5" fill="#DDF2E5"/><text x="39" y="61" text-anchor="middle" font-size="16" font-weight="bold" fill="#237B57">한글</text>
+            <rect x="63" y="39" width="34" height="6" rx="3" fill="#A9C6E8"/><rect x="63" y="51" width="27" height="5" rx="2.5" fill="#C5D8E9"/><rect x="63" y="62" width="31" height="5" rx="2.5" fill="#C5D8E9"/>
+            <path d="M45 87h30l6 8H39z" fill="#8BAFC8"/><rect x="32" y="95" width="56" height="5" rx="2.5" fill="#6F91AA"/>
+          </svg>
+        </div>
         <div class="offer-details">
           <h4 class="offer-name">Informasi Akses HAFALIN KOREA</h4>
           <p class="offer-manager">Pengelola: Tim HAFALIN KOREA / Mitra</p>
+          <p class="offer-description">Dapatkan kesempatan belajar bahasa Korea secara mandiri melalui Bank Kosakata, fitur Hafalan Kosakata, dan Ujian Kosakata. Pengguna dapat mempelajari arti kosakata, melatih daya ingat, serta menguji pemahaman kosakata berdasarkan materi yang tersedia. Informasi paket, masa akses, dan ketentuan penggunaan dapat ditanyakan langsung kepada pengelola.</p>
           <p class="offer-price">Harga: Hubungi pengelola</p>
           <span class="offer-tag">Contoh penawaran</span><br>
           <button type="button" class="offer-whatsapp" onclick="contactOfferWhatsapp('access')">Pesan via WhatsApp ↗</button>
@@ -466,10 +479,21 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <section class="offer-category" aria-labelledby="offer-classes-title">
       <h3 class="offer-category-title" id="offer-classes-title">Penawaran Kelas</h3>
       <article class="offer-listing">
-        <div class="offer-photo" aria-label="Ilustrasi kelas bahasa Korea">🎓</div>
+        <div class="offer-photo" role="img" aria-label="Ilustrasi kelas bahasa Korea">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="110" fill="#EAF8F0"/><rect x="12" y="12" width="96" height="48" rx="5" fill="#D8EAF5"/><rect x="18" y="18" width="84" height="36" rx="3" fill="#fff"/>
+            <text x="60" y="42" text-anchor="middle" font-size="19" font-weight="bold" fill="#287A59">안녕하세요</text>
+            <path d="M8 85h104" stroke="#B88B62" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="29" cy="70" r="9" fill="#E7B58E"/><path d="M17 91q2-15 12-15t12 15" fill="#6F9DC6"/>
+            <circle cx="60" cy="70" r="9" fill="#DDA77F"/><path d="M48 91q2-15 12-15t12 15" fill="#E5B85F"/>
+            <circle cx="91" cy="70" r="9" fill="#F0C39D"/><path d="M79 91q2-15 12-15t12 15" fill="#9B8ACB"/>
+            <rect x="20" y="95" width="80" height="7" rx="3" fill="#B88B62"/>
+          </svg>
+        </div>
         <div class="offer-details">
-          <h4 class="offer-name">Kelas Bahasa Korea</h4>
-          <p class="offer-manager">Pengelola: Mitra kolaborasi</p>
+          <h4 class="offer-name">Informasi Kelas Bahasa Korea</h4>
+          <p class="offer-manager">Pengelola: Mitra pengajar</p>
+          <p class="offer-description">Program pembelajaran untuk membantu peserta mempelajari bahasa Korea secara bertahap. Materi dapat mencakup pengenalan Hangeul, cara membaca dan pengucapan, kosakata sehari-hari, ungkapan dasar, serta latihan percakapan. Informasi tingkat kelas, metode pembelajaran, jadwal, dan biaya dapat ditanyakan langsung kepada pengajar atau pengelola kelas.</p>
           <p class="offer-price">Harga: Hubungi pengelola</p>
           <span class="offer-tag">Contoh penawaran</span><br>
           <button type="button" class="offer-whatsapp" onclick="contactOfferWhatsapp('classes')">Pesan via WhatsApp ↗</button>
@@ -480,17 +504,26 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <section class="offer-category" aria-labelledby="offer-products-title">
       <h3 class="offer-category-title" id="offer-products-title">Penawaran Produk</h3>
       <article class="offer-listing">
-        <div class="offer-photo" aria-label="Ilustrasi produk belajar">📚</div>
+        <div class="offer-photo" role="img" aria-label="Ilustrasi produk kartu kosakata bahasa Korea">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="110" fill="#F3EEFF"/><rect x="17" y="22" width="47" height="65" rx="6" transform="rotate(-10 17 22)" fill="#fff" stroke="#B7A7DE" stroke-width="2"/>
+            <rect x="57" y="18" width="47" height="65" rx="6" transform="rotate(8 57 18)" fill="#fff" stroke="#B7A7DE" stroke-width="2"/>
+            <text x="39" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#6E58A6">책</text><path d="M28 62h22M28 69h18" stroke="#C5B9E4" stroke-width="3" stroke-linecap="round"/>
+            <text x="81" y="48" text-anchor="middle" font-size="17" font-weight="bold" fill="#6E58A6">단어</text><path d="M70 59h23M70 66h18" stroke="#C5B9E4" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 94l9-10 8 10" fill="#E5B85F"/><circle cx="57" cy="91" r="4" fill="#E5B85F"/>
+          </svg>
+        </div>
         <div class="offer-details">
-          <h4 class="offer-name">Produk Pendukung Belajar Bahasa Korea</h4>
-          <p class="offer-manager">Pengelola: Mitra kolaborasi</p>
+          <h4 class="offer-name">Informasi Produk Pembelajaran</h4>
+          <p class="offer-manager">Pengelola: Mitra produk</p>
+          <p class="offer-description">Temukan produk pendukung belajar bahasa Korea, seperti kartu kosakata dan media latihan lainnya. Produk dapat digunakan untuk membantu mengenali, mengingat, dan mengulang kosakata bahasa Korea beserta artinya dalam bahasa Indonesia. Informasi jenis produk, isi paket, harga, ketersediaan, dan cara pemesanan dapat ditanyakan kepada pengelola produk.</p>
           <p class="offer-price">Harga: Hubungi pengelola</p>
           <span class="offer-tag">Contoh penawaran</span><br>
           <button type="button" class="offer-whatsapp" onclick="contactOfferWhatsapp('products')">Pesan via WhatsApp ↗</button>
         </div>
       </article>
     </section>
-    <div class="offer-footnote">Setiap kategori penawaran memiliki kontak WhatsApp tersendiri. Informasi penawaran dan kontak akan dilengkapi setelah tersedia.</div>
+    <div class="offer-footnote">Seluruh nama, deskripsi, pengelola, dan gambar di atas merupakan contoh tampilan. Detail resmi, harga, serta nomor WhatsApp akan diperbarui setelah penawaran dan mitra dikonfirmasi.</div>
   </section>
 
   <section class="bank-section clay" id="bankKosakata">
@@ -1614,10 +1647,12 @@ function retryVocabularyExam(){
 }
 
 /* PENAWARAN PUBLIK - TIDAK MEMERLUKAN LOGIN */
+// Isi nomor WhatsApp pengelola masing-masing kategori.
+// Format boleh 08xxxxxxxxxx atau 628xxxxxxxxxx; tanpa perlu tanda + atau spasi.
 const OFFER_WHATSAPP_NUMBERS={
-  access:"",
-  classes:"",
-  products:""
+  access:"62895610811616",   // Penawaran Akses Website
+  classes:"62895610811616",  // Penawaran Kelas
+  products:"62895610811616"  // Penawaran Produk
 };
 
 function openOfferPage(){
@@ -1634,17 +1669,23 @@ function closeOfferPage(){
 }
 
 function contactOfferWhatsapp(category){
-  const phone=String(OFFER_WHATSAPP_NUMBERS[category]||"").replace(/\\D/g,"");
+  let phone=String(OFFER_WHATSAPP_NUMBERS[category]||"").replace(/\D/g,"");
+  // Ubah nomor lokal Indonesia yang diawali 0 menjadi format internasional 62.
+  if(phone.startsWith("0")) phone="62"+phone.slice(1);
   if(!phone){
     alert("Nomor WhatsApp untuk kategori ini belum diatur oleh pengelola HAFALIN KOREA.");
     return;
   }
   const messages={
-    access:"Halo, saya ingin bertanya mengenai penawaran akses website HAFALIN KOREA.",
-    classes:"Halo, saya ingin bertanya mengenai penawaran kelas bahasa Korea.",
-    products:"Halo, saya ingin bertanya mengenai penawaran produk HAFALIN KOREA."
+    access:"Halo, saya tertarik dengan penawaran akses website HAFALIN KOREA. Saya ingin mengetahui informasi mengenai harga, fasilitas, dan cara mendapatkan aksesnya.",
+    classes:"Halo, saya tertarik dengan penawaran kelas bahasa Korea. Saya ingin mengetahui informasi mengenai materi pembelajaran, jadwal kelas, biaya, dan cara pendaftarannya.",
+    products:"Halo, saya tertarik dengan penawaran produk Paket Kartu Kosakata Korea. Saya ingin mengetahui informasi mengenai detail produk, harga, ketersediaan, dan cara pemesanannya."
   };
-  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(messages[category]||"Halo, saya ingin bertanya mengenai penawaran HAFALIN KOREA."),"_blank","noopener");
+  if(!messages[category]){
+    alert("Kategori penawaran tidak dikenali.");
+    return;
+  }
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(messages[category]),"_blank","noopener");
 }
 
 function comingSoon(menu){alert(menu+" sedang dalam tahap pengembangan.");}
