@@ -395,6 +395,45 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
   .direction-option{font-size:11px;padding:11px 5px}
 }
 @media(max-width:360px){.brand h1{font-size:16px}.brand p{font-size:9px}.menu-grid{gap:10px}}
+
+/* PENAWARAN: WARNA PASTEL PER KATEGORI + INTERAKSI HALUS */
+.offer-category{
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  transform:translateY(0);
+  -webkit-tap-highlight-color:transparent;
+}
+.offer-access{background:linear-gradient(135deg,#E8F6EC,#F5FBF6)!important;border-color:#CFE8D6!important}
+.offer-classes{background:linear-gradient(135deg,#EAF2FF,#F5F8FF)!important;border-color:#D3E1F7!important}
+.offer-products{background:linear-gradient(135deg,#FFF6DF,#FFFBF0)!important;border-color:#F2E3B8!important}
+.offer-access .offer-photo{background:#E0F1E5}
+.offer-classes .offer-photo{background:#E1ECFF}
+.offer-products .offer-photo{background:#FFF0C7}
+.offer-access .offer-tag{background:#DDF1E3;color:#26764A}
+.offer-classes .offer-tag{background:#DFEAFE;color:#3769A8}
+.offer-products .offer-tag{background:#FFF0C6;color:#936B16}
+.offer-photo img{width:100%;height:100%;display:block;object-fit:contain;padding:3px;border-radius:12px}
+@media (hover:hover) and (pointer:fine){
+  .offer-category:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(44,68,96,.09)}
+}
+.offer-category:active{transform:scale(.992);box-shadow:0 4px 12px rgba(44,68,96,.08)}
+.offer-category:focus-within{outline:2px solid rgba(62,130,190,.18);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  .offer-category{transition:none}
+}
+/* IMBAUAN PENGGUNAAN AKUN */
+.profile-notice{
+  display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:15px 16px;
+  border-radius:16px;background:linear-gradient(135deg,#FFF9E9,#FFF3D6);
+  border:1px solid #F0E2B8;color:#725D2D;
+  box-shadow:4px 4px 10px rgba(180,150,80,.08)
+}
+.profile-notice-icon{font-size:21px;line-height:1.4;flex-shrink:0}
+.profile-notice strong{display:block;font-size:13px;font-weight:900;margin-bottom:5px}
+.profile-notice p{font-size:12px;line-height:1.7;font-weight:700;margin:0;text-align:justify}
+@media(max-width:600px){
+  .profile-notice{padding:13px;gap:10px}
+  .profile-notice p{font-size:11px}
+}
 </style>
 </head>
 
@@ -457,19 +496,10 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <h2>Temukan Penawaran Kami</h2>
       <p>Tingkatkan kemampuan bahasa Korea bersama HAFALIN KOREA dan teman-teman kolaborasi kami.</p>
     </div>
-    <section class="offer-category" aria-labelledby="offer-access-title">
+    <section class="offer-category offer-access" aria-labelledby="offer-access-title">
       <h3 class="offer-category-title" id="offer-access-title">Penawaran Akses Website</h3>
       <article class="offer-listing">
-        <div class="offer-photo" role="img" aria-label="Ilustrasi akses website HAFALIN KOREA">
-          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="120" height="110" fill="#EAF4FF"/><circle cx="96" cy="19" r="11" fill="#FFE3A6"/>
-            <rect x="13" y="17" width="94" height="68" rx="8" fill="#fff" stroke="#A8C6D9" stroke-width="2"/>
-            <path d="M13 29h94" stroke="#A8C6D9" stroke-width="2"/><circle cx="22" cy="23" r="2" fill="#F28B82"/><circle cx="29" cy="23" r="2" fill="#F6C66A"/><circle cx="36" cy="23" r="2" fill="#7FC9A4"/>
-            <rect x="22" y="38" width="34" height="37" rx="5" fill="#DDF2E5"/><text x="39" y="61" text-anchor="middle" font-size="16" font-weight="bold" fill="#237B57">한글</text>
-            <rect x="63" y="39" width="34" height="6" rx="3" fill="#A9C6E8"/><rect x="63" y="51" width="27" height="5" rx="2.5" fill="#C5D8E9"/><rect x="63" y="62" width="31" height="5" rx="2.5" fill="#C5D8E9"/>
-            <path d="M45 87h30l6 8H39z" fill="#8BAFC8"/><rect x="32" y="95" width="56" height="5" rx="2.5" fill="#6F91AA"/>
-          </svg>
-        </div>
+        <div class="offer-photo"><img src="penawaran/hafalin-akses-website.png" alt="Ilustrasi akses website HAFALIN KOREA" loading="lazy"></div>
         <div class="offer-details">
           <h4 class="offer-name">Paket Akses Belajar HAFALIN KOREA</h4>
           <p class="offer-manager">Pengelola: Tim HAFALIN KOREA</p>
@@ -481,20 +511,10 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </article>
     </section>
 
-    <section class="offer-category" aria-labelledby="offer-classes-title">
+    <section class="offer-category offer-classes" aria-labelledby="offer-classes-title">
       <h3 class="offer-category-title" id="offer-classes-title">Penawaran Kelas</h3>
       <article class="offer-listing">
-        <div class="offer-photo" role="img" aria-label="Ilustrasi kelas bahasa Korea">
-          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="120" height="110" fill="#EAF8F0"/><rect x="12" y="12" width="96" height="48" rx="5" fill="#D8EAF5"/><rect x="18" y="18" width="84" height="36" rx="3" fill="#fff"/>
-            <text x="60" y="42" text-anchor="middle" font-size="19" font-weight="bold" fill="#287A59">안녕하세요</text>
-            <path d="M8 85h104" stroke="#B88B62" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="29" cy="70" r="9" fill="#E7B58E"/><path d="M17 91q2-15 12-15t12 15" fill="#6F9DC6"/>
-            <circle cx="60" cy="70" r="9" fill="#DDA77F"/><path d="M48 91q2-15 12-15t12 15" fill="#E5B85F"/>
-            <circle cx="91" cy="70" r="9" fill="#F0C39D"/><path d="M79 91q2-15 12-15t12 15" fill="#9B8ACB"/>
-            <rect x="20" y="95" width="80" height="7" rx="3" fill="#B88B62"/>
-          </svg>
-        </div>
+        <div class="offer-photo"><img src="penawaran/hafalin-kelas-bahasa-korea.png" alt="Ilustrasi kelas bahasa Korea" loading="lazy"></div>
         <div class="offer-details">
           <h4 class="offer-name">Kelas Bahasa Korea Pemula</h4>
           <p class="offer-manager">Pengelola: Mitra pengajar</p>
@@ -506,18 +526,10 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </article>
     </section>
 
-    <section class="offer-category" aria-labelledby="offer-products-title">
+    <section class="offer-category offer-products" aria-labelledby="offer-products-title">
       <h3 class="offer-category-title" id="offer-products-title">Penawaran Produk</h3>
       <article class="offer-listing">
-        <div class="offer-photo" role="img" aria-label="Ilustrasi produk kartu kosakata bahasa Korea">
-          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="120" height="110" fill="#F3EEFF"/><rect x="17" y="22" width="47" height="65" rx="6" transform="rotate(-10 17 22)" fill="#fff" stroke="#B7A7DE" stroke-width="2"/>
-            <rect x="57" y="18" width="47" height="65" rx="6" transform="rotate(8 57 18)" fill="#fff" stroke="#B7A7DE" stroke-width="2"/>
-            <text x="39" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#6E58A6">책</text><path d="M28 62h22M28 69h18" stroke="#C5B9E4" stroke-width="3" stroke-linecap="round"/>
-            <text x="81" y="48" text-anchor="middle" font-size="17" font-weight="bold" fill="#6E58A6">단어</text><path d="M70 59h23M70 66h18" stroke="#C5B9E4" stroke-width="3" stroke-linecap="round"/>
-            <path d="M48 94l9-10 8 10" fill="#E5B85F"/><circle cx="57" cy="91" r="4" fill="#E5B85F"/>
-          </svg>
-        </div>
+        <div class="offer-photo"><img src="penawaran/hafalin-produk-kosakata.png" alt="Ilustrasi produk kartu kosakata bahasa Korea" loading="lazy"></div>
         <div class="offer-details">
           <h4 class="offer-name">Paket Kartu Kosakata Korea</h4>
           <p class="offer-manager">Pengelola: Mitra produk</p>
@@ -734,6 +746,13 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="profile-item"><label>Nomor Handphone</label><p id="profilePhone">-</p></div>
       <div class="profile-item"><label>Tanggal Aktivasi</label><p id="profileCreated">-</p></div>
       <div class="profile-item"><label>Tanggal Expired</label><p id="profileExpires">-</p></div>
+    </div>
+    <div class="profile-notice" role="note" aria-label="Imbauan penggunaan akun">
+      <div class="profile-notice-icon" aria-hidden="true">📢</div>
+      <div>
+        <strong>Imbauan</strong>
+        <p>Untuk keamanan dan kenyamanan bersama, mohon gunakan satu akun hanya pada satu perangkat. Terima kasih atas pengertiannya.</p>
+      </div>
     </div>
     <div class="profile-actions"><button class="logout-button" onclick="logout()">Keluar dari Akun</button></div>
   </section>
