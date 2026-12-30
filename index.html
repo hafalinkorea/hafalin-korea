@@ -126,7 +126,7 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .section-title h2{color:var(--navy);font-size:25px;font-weight:900}
 .section-title p{color:var(--muted);font-size:14px;margin-top:5px}
 
-.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:45px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:45px}
 .menu-card{padding:23px 16px;border-radius:23px;text-align:center;transition:.25s;position:relative;overflow:hidden}
 .menu-card::before{content:"";position:absolute;width:85px;height:85px;right:-35px;top:-35px;border-radius:50%;opacity:.16;background:currentColor}
 .menu-card:hover{transform:translateY(-7px)}
@@ -134,6 +134,7 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .bank{background:linear-gradient(145deg,#EDF5FF,#DFECFF);border:1px solid #D4E5FC;box-shadow:8px 8px 18px #CFDCEB,-7px -7px 17px #FFFFFF}
 .memory{background:linear-gradient(145deg,#F3EFFF,#E9E1FF);border:1px solid #E1D7FF;box-shadow:8px 8px 18px #D9D0EC,-7px -7px 17px #FFFFFF}
 .exam{background:linear-gradient(145deg,#ECFAF3,#DDF3E8);border:1px solid #D1EBDD;box-shadow:8px 8px 18px #CFE2D8,-7px -7px 17px #FFFFFF}
+.offer-menu{background:linear-gradient(145deg,#FFF8E9,#FFEDCC);border:1px solid #F3E2B9;box-shadow:8px 8px 18px #E8DDC7,-7px -7px 17px #FFFFFF}
 .menu-icon{
   width:82px;height:82px;display:grid;place-items:center;margin:0 auto 17px;border-radius:25px;font-size:39px;
   position:relative;border:1px solid rgba(255,255,255,.95);
@@ -147,12 +148,36 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .bank .menu-icon{background:linear-gradient(145deg,#EAF4FF,#AFCFFF)}
 .memory .menu-icon{background:linear-gradient(145deg,#F0EAFF,#C6B5FF)}
 .exam .menu-icon{background:linear-gradient(145deg,#E8FFF1,#A9E2C4)}
+.offer-menu .menu-icon{background:linear-gradient(145deg,#FFF5D9,#FFDFA0)}
 .menu-card h3{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:7px}
 .menu-card p{font-size:12px;line-height:1.6;color:var(--muted);min-height:40px;margin-bottom:15px}
 .menu-card button{width:100%;border:0;border-radius:13px;padding:11px;color:white;font-size:13px;font-weight:900;box-shadow:0 5px 10px rgba(0,0,0,.12);transition:.2s}
 .menu-card button:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .account button{background:var(--coral)}.bank button{background:var(--blue)}
-.memory button{background:var(--purple)}.exam button{background:var(--green)}
+.memory button{background:var(--purple)}.exam button{background:var(--green)}.offer-menu button{background:#D99A32}
+
+
+/* PENAWARAN HAFALIN KOREA */
+.offers-section{display:none;margin:10px 0 35px;padding:24px;border-radius:24px}
+.offers-section.show{display:block;animation:fadeIn .3s ease}
+.offers-heading{text-align:center;margin:5px auto 26px;max-width:720px}
+.offers-heading h2{color:var(--navy);font-size:25px;font-weight:900;margin-bottom:8px}
+.offers-heading p{color:var(--muted);font-size:13px;line-height:1.8;font-weight:700}
+.offer-category{margin:0 0 25px;padding:18px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid #E5EAF0}
+.offer-category-title{font-size:17px;color:var(--navy);font-weight:900;margin:0 0 15px}
+.offer-listing{display:flex;align-items:center;gap:15px;max-width:760px;padding:12px;border-radius:15px;background:#fff;border:1px solid #E6EBF0;box-shadow:3px 4px 10px rgba(40,65,90,.06)}
+.offer-photo{width:108px;height:104px;flex:0 0 108px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#EAF4FF,#DCEFE5);font-size:39px;color:#527A70}
+.offer-category:nth-of-type(3) .offer-photo{background:linear-gradient(145deg,#EAF8F0,#D7F0E1)}
+.offer-category:nth-of-type(4) .offer-photo{background:linear-gradient(145deg,#F3EEFF,#E4DBFF)}
+.offer-details{min-width:0;flex:1}
+.offer-name{font-size:15px;color:#202B38;font-weight:900;margin:0 0 7px}
+.offer-manager{font-size:12px;color:#7B8794;margin:0 0 7px}
+.offer-price{font-size:14px;color:#202B38;font-weight:900;margin:0 0 7px}
+.offer-tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#E5F5EA;color:#218653;font-size:11px;font-weight:800;margin-bottom:7px}
+.offer-whatsapp{display:inline-flex;align-items:center;gap:5px;border:0;padding:0;background:transparent;color:#087A45;font-size:12px;font-weight:900;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.offer-whatsapp:hover{color:#045C33}
+.offer-footnote{margin-top:18px;padding:13px 15px;border-radius:13px;background:#F1F6FC;color:#71819A;font-size:11px;line-height:1.7;font-weight:700;text-align:center}
+@media(max-width:600px){.offers-section{padding:17px}.offer-category{padding:13px}.offer-listing{align-items:flex-start;gap:11px}.offer-photo{width:86px;height:90px;flex-basis:86px;font-size:32px}.offer-name{font-size:14px}.offer-price{font-size:13px}}
 
 .profile-section{
   display:none;padding:25px;border-radius:24px;margin-bottom:35px;
@@ -386,13 +411,14 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <button class="close-menu" onclick="closeMenu()" aria-label="Tutup menu">×</button>
   </div>
   <div class="drawer-caption main">MENU UTAMA</div>
-  <a href="#beranda" class="nav-link" onclick="closeMenu();closeMemoryVocabulary()"><span class="nav-icon blue">🏠</span>Beranda</a>
+  <a href="#beranda" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage()"><span class="nav-icon blue">🏠</span>Beranda</a>
   <a href="#profil" class="nav-link" onclick="closeMenu();showProfile();"><span class="nav-icon coral">🪪</span>Akun Pengguna</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openBankVocabulary();"><span class="nav-icon blue">📚</span>Bank Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openMemoryVocabulary();"><span class="nav-icon purple">💡</span>Hafalan Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openExamVocabulary();"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
+  <a href="#penawaran" class="nav-link" onclick="closeMenu();openOfferPage();"><span class="nav-icon green">🤝</span>Penawaran HAFALIN KOREA</a>
   <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
-  <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
+  <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
   <div class="drawer-footer">Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong></div>
 </nav>
 
@@ -410,7 +436,61 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="menu-card bank"><div class="menu-icon">📚</div><h3>Bank Kosakata</h3><p>Pelajari kumpulan kosakata bahasa Korea.</p><button onclick="openBankVocabulary()">Buka Kosakata</button></div>
       <div class="menu-card memory"><div class="menu-icon">💡</div><h3>Hafalan Kosakata</h3><p>Latih ingatan dan kemampuan menghafal.</p><button onclick="openMemoryVocabulary()">Mulai Hafalan</button></div>
       <div class="menu-card exam"><div class="menu-icon">📝</div><h3>Ujian Kosakata</h3><p>Uji kemampuan memahami kosakata Korea.</p><button onclick="openExamVocabulary()">Mulai Ujian</button></div>
+      <div class="menu-card offer-menu"><div class="menu-icon">🤝</div><h3>Penawaran HAFALIN KOREA</h3><p>Informasi akses website, kelas, dan produk pembelajaran.</p><button onclick="openOfferPage()">Lihat Penawaran</button></div>
     </div>
+  </section>
+
+  <section class="offers-section clay" id="penawaran">
+    <div class="bank-top">
+      <h2>🤝 Penawaran HAFALIN KOREA</h2>
+      <button class="bank-back" onclick="closeOfferPage()">Kembali</button>
+    </div>
+    <div class="offers-heading">
+      <h2>Temukan Penawaran Kami</h2>
+      <p>Tingkatkan kemampuan bahasa Korea bersama HAFALIN KOREA dan teman-teman kolaborasi kami.</p>
+    </div>
+    <section class="offer-category" aria-labelledby="offer-access-title">
+      <h3 class="offer-category-title" id="offer-access-title">Penawaran Akses Website</h3>
+      <article class="offer-listing">
+        <div class="offer-photo" aria-label="Ilustrasi akses website">🌐</div>
+        <div class="offer-details">
+          <h4 class="offer-name">Informasi Akses HAFALIN KOREA</h4>
+          <p class="offer-manager">Pengelola: Tim HAFALIN KOREA / Mitra</p>
+          <p class="offer-price">Harga: Hubungi pengelola</p>
+          <span class="offer-tag">Contoh penawaran</span><br>
+          <button type="button" class="offer-whatsapp" onclick="contactOfferWhatsapp('access')">Pesan via WhatsApp ↗</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="offer-category" aria-labelledby="offer-classes-title">
+      <h3 class="offer-category-title" id="offer-classes-title">Penawaran Kelas</h3>
+      <article class="offer-listing">
+        <div class="offer-photo" aria-label="Ilustrasi kelas bahasa Korea">🎓</div>
+        <div class="offer-details">
+          <h4 class="offer-name">Kelas Bahasa Korea</h4>
+          <p class="offer-manager">Pengelola: Mitra kolaborasi</p>
+          <p class="offer-price">Harga: Hubungi pengelola</p>
+          <span class="offer-tag">Contoh penawaran</span><br>
+          <button type="button" class="offer-whatsapp" onclick="contactOfferWhatsapp('classes')">Pesan via WhatsApp ↗</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="offer-category" aria-labelledby="offer-products-title">
+      <h3 class="offer-category-title" id="offer-products-title">Penawaran Produk</h3>
+      <article class="offer-listing">
+        <div class="offer-photo" aria-label="Ilustrasi produk belajar">📚</div>
+        <div class="offer-details">
+          <h4 class="offer-name">Produk Pendukung Belajar Bahasa Korea</h4>
+          <p class="offer-manager">Pengelola: Mitra kolaborasi</p>
+          <p class="offer-price">Harga: Hubungi pengelola</p>
+          <span class="offer-tag">Contoh penawaran</span><br>
+          <button type="button" class="offer-whatsapp" onclick="contactOfferWhatsapp('products')">Pesan via WhatsApp ↗</button>
+        </div>
+      </article>
+    </section>
+    <div class="offer-footnote">Setiap kategori penawaran memiliki kontak WhatsApp tersendiri. Informasi penawaran dan kontak akan dilengkapi setelah tersedia.</div>
   </section>
 
   <section class="bank-section clay" id="bankKosakata">
@@ -785,6 +865,7 @@ function renderProfile(user){
 }
 
 function showProfile(){
+  closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeExamVocabulary();
   closeMemoryVocabulary();
@@ -830,6 +911,7 @@ async function callVocabularyFunction(body){
 }
 
 async function openBankVocabulary(){
+  closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeExamVocabulary();
   closeMemoryVocabulary();
@@ -1092,6 +1174,7 @@ let memoryTFQuestion=null;
 let memoryTFAnswered=false;
 
 async function openMemoryVocabulary(){
+  closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeBankVocabulary();
   hideProfile();
@@ -1338,6 +1421,7 @@ function shuffleExamItems(items){
 }
 
 async function openExamVocabulary(){
+  closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeBankVocabulary();
   closeMemoryVocabulary();
@@ -1527,6 +1611,40 @@ function showVocabularyExamResult(){
 function retryVocabularyExam(){
   clearVocabularyExam();
   startVocabularyExam();
+}
+
+/* PENAWARAN PUBLIK - TIDAK MEMERLUKAN LOGIN */
+const OFFER_WHATSAPP_NUMBERS={
+  access:"",
+  classes:"",
+  products:""
+};
+
+function openOfferPage(){
+  closeBankVocabulary();
+  closeMemoryVocabulary();
+  closeExamVocabulary();
+  hideProfile();
+  document.getElementById("penawaran").classList.add("show");
+  document.getElementById("penawaran").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeOfferPage(){
+  document.getElementById("penawaran").classList.remove("show");
+}
+
+function contactOfferWhatsapp(category){
+  const phone=String(OFFER_WHATSAPP_NUMBERS[category]||"").replace(/\\D/g,"");
+  if(!phone){
+    alert("Nomor WhatsApp untuk kategori ini belum diatur oleh pengelola HAFALIN KOREA.");
+    return;
+  }
+  const messages={
+    access:"Halo, saya ingin bertanya mengenai penawaran akses website HAFALIN KOREA.",
+    classes:"Halo, saya ingin bertanya mengenai penawaran kelas bahasa Korea.",
+    products:"Halo, saya ingin bertanya mengenai penawaran produk HAFALIN KOREA."
+  };
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(messages[category]||"Halo, saya ingin bertanya mengenai penawaran HAFALIN KOREA."),"_blank","noopener");
 }
 
 function comingSoon(menu){alert(menu+" sedang dalam tahap pengembangan.");}
