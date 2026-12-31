@@ -155,6 +155,12 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .menu-card button:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .account button{background:var(--coral)}.bank button{background:var(--blue)}
 .memory button{background:var(--purple)}.exam button{background:var(--green)}.offer-menu button{background:#D99A32}
+ /* AFILIASI: HITAM ELEGAN */
+.affiliate-menu{background:linear-gradient(145deg,#383838,#171717);border:1px solid #454545;box-shadow:8px 8px 18px rgba(0,0,0,.13),-7px -7px 17px #FFFFFF;color:#FFFFFF}
+.affiliate-menu h3,.affiliate-menu p{color:#FFFFFF}
+.affiliate-menu .menu-icon{background:linear-gradient(145deg,#626262,#292929);color:#FFFFFF}
+.affiliate-menu button{background:linear-gradient(135deg,#292929,#080808);color:#FFFFFF;border:1px solid #555555}
+.affiliate-menu button:hover{background:#000000}
 
 
 /* PENAWARAN HAFALIN KOREA */
@@ -185,6 +191,48 @@ header::after{width:100px;height:100px;right:25%;bottom:-75px}
 .offer-tiktok{display:inline-flex;align-items:center;gap:5px;color:#245A85;font-size:12px;font-weight:900;text-decoration:underline;text-underline-offset:2px}
 .offer-tiktok:hover{color:#173F62}
 .offer-footnote{margin-top:18px;padding:13px 15px;border-radius:13px;background:#F1F6FC;color:#71819A;font-size:11px;line-height:1.7;font-weight:700;text-align:center}
+
+/* AFILIASI HAFALIN KOREA */
+.affiliate-section{display:none;margin:10px 0 35px;padding:24px;border-radius:24px}
+.affiliate-section.show{display:block;animation:fadeIn .3s ease}
+.affiliate-intro{text-align:center;max-width:720px;margin:6px auto 22px}
+.affiliate-intro h2{font-size:25px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.affiliate-intro p{font-size:13px;line-height:1.8;color:var(--muted);font-weight:700}
+.affiliate-category-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:0 auto 22px}
+.affiliate-category-btn{border:1px solid #DCE5F0;border-radius:999px;padding:10px 15px;background:#F7FAFF;color:#45617F;font-size:12px;font-weight:900;transition:transform .2s,box-shadow .2s,background .2s}
+.affiliate-category-btn:hover,.affiliate-category-btn:focus-visible{transform:translateY(-2px);box-shadow:0 5px 12px rgba(40,70,110,.12);outline:none}
+.affiliate-category-btn.active{background:#DCEBFF;border-color:#BFD7F6;color:#245B91}
+/* Setiap kategori submenu memiliki warna soft yang berbeda */
+.affiliate-category-btn[data-affiliate-category="topi"]{background:#FCE9E4;border-color:#F3D0C6;color:#9A5949}
+.affiliate-category-btn[data-affiliate-category="topi"].active{background:#F5D6CD;border-color:#EAB9AC;color:#824637}
+.affiliate-category-btn[data-affiliate-category="baju"]{background:#E5F0FF;border-color:#CADDF7;color:#416B9B}
+.affiliate-category-btn[data-affiliate-category="baju"].active{background:#D2E4FC;border-color:#B5D0F2;color:#315982}
+.affiliate-category-btn[data-affiliate-category="buku"]{background:#E8F4E8;border-color:#CDE3CE;color:#4D7950}
+.affiliate-category-btn[data-affiliate-category="buku"].active{background:#D6EBD7;border-color:#B8D8BA;color:#3D6841}
+.affiliate-category-btn[data-affiliate-category="kartu"]{background:#FFF3D9;border-color:#F0E0B8;color:#92702D}
+.affiliate-category-btn[data-affiliate-category="kartu"].active{background:#F8E7B9;border-color:#E9D393;color:#795B20}
+.affiliate-category-btn[data-affiliate-category="alat-tulis"]{background:#F1EAFE;border-color:#DED2F5;color:#7256A0}
+.affiliate-category-btn[data-affiliate-category="alat-tulis"].active{background:#E4D9F8;border-color:#CCB9EC;color:#5D438B}
+.affiliate-category-btn[data-affiliate-category="aksesoris"]{background:#FCEAF2;border-color:#F1D2E0;color:#9B5D7A}
+.affiliate-category-btn[data-affiliate-category="aksesoris"].active{background:#F5D7E5;border-color:#E8BBD0;color:#824764}
+.affiliate-panel{display:none;padding:19px;border-radius:19px;border:1px solid #E1EAF5;background:linear-gradient(145deg,#F7FAFF,#EDF4FC)}
+.affiliate-panel.active{display:block;animation:fadeIn .22s ease}
+.affiliate-panel h3{font-size:18px;color:var(--navy);font-weight:900;margin-bottom:7px}
+.affiliate-panel>p{font-size:12px;line-height:1.7;color:#71819A;margin-bottom:14px}
+.affiliate-empty{padding:22px 15px;border-radius:15px;background:rgba(255,255,255,.82);border:1px dashed #C9D9EA;text-align:center;color:#71819A;font-size:12px;line-height:1.8;font-weight:700}
+.affiliate-empty strong{display:block;color:#385779;font-size:14px;margin-bottom:4px}
+.affiliate-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px}
+.affiliate-product-card{min-width:0;padding:12px;border-radius:16px;background:#FFFFFF;border:1px solid #E5E7EB;box-shadow:0 4px 12px rgba(0,0,0,.055);display:flex;flex-direction:column}
+.affiliate-product-image{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;background:#F1F1F1}
+.affiliate-product-image-placeholder{width:100%;aspect-ratio:1/1;border-radius:11px;background:linear-gradient(135deg,#F0F0F0,#E3E3E3);display:flex;align-items:center;justify-content:center;color:#777;font-size:32px}
+.affiliate-product-card h4{font-size:14px;line-height:1.45;margin:10px 0 5px;color:#252525}
+.affiliate-product-card p{font-size:12px;line-height:1.6;color:#707070;margin:0 0 9px}
+.affiliate-product-price{font-size:14px;font-weight:900;color:#222;margin-top:auto}
+.affiliate-product-link{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#333333,#111111);color:#FFFFFF!important;padding:10px;border-radius:10px;font-size:12px;font-weight:900;margin-top:10px}
+.affiliate-product-link:hover{background:#000000}
+@media(max-width:600px){.affiliate-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.affiliate-product-card{padding:9px}.affiliate-product-card h4{font-size:12px}.affiliate-product-card p{font-size:11px}}
+.affiliate-disclosure{margin-top:18px;padding:13px 15px;border-radius:13px;background:#FFF8E8;border:1px solid #F2E5C6;color:#8A744B;font-size:11px;line-height:1.7;text-align:center;font-weight:700}
+@media(max-width:600px){.affiliate-section{padding:17px}.affiliate-panel{padding:14px}.affiliate-category-nav{gap:7px}.affiliate-category-btn{padding:9px 12px;font-size:11px}}
 @media(max-width:600px){.offers-section{padding:17px}.offer-category{padding:13px}.offer-listing{align-items:flex-start;gap:11px}.offer-photo{width:86px;height:90px;flex-basis:86px;font-size:32px}.offer-name{font-size:14px}.offer-price{font-size:13px}}
 
 .profile-section{
@@ -395,45 +443,6 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
   .direction-option{font-size:11px;padding:11px 5px}
 }
 @media(max-width:360px){.brand h1{font-size:16px}.brand p{font-size:9px}.menu-grid{gap:10px}}
-
-/* PENAWARAN: WARNA PASTEL PER KATEGORI + INTERAKSI HALUS */
-.offer-category{
-  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-  transform:translateY(0);
-  -webkit-tap-highlight-color:transparent;
-}
-.offer-access{background:linear-gradient(135deg,#E8F6EC,#F5FBF6)!important;border-color:#CFE8D6!important}
-.offer-classes{background:linear-gradient(135deg,#EAF2FF,#F5F8FF)!important;border-color:#D3E1F7!important}
-.offer-products{background:linear-gradient(135deg,#FFF6DF,#FFFBF0)!important;border-color:#F2E3B8!important}
-.offer-access .offer-photo{background:#E0F1E5}
-.offer-classes .offer-photo{background:#E1ECFF}
-.offer-products .offer-photo{background:#FFF0C7}
-.offer-access .offer-tag{background:#DDF1E3;color:#26764A}
-.offer-classes .offer-tag{background:#DFEAFE;color:#3769A8}
-.offer-products .offer-tag{background:#FFF0C6;color:#936B16}
-.offer-photo img{width:100%;height:100%;display:block;object-fit:contain;padding:3px;border-radius:12px}
-@media (hover:hover) and (pointer:fine){
-  .offer-category:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(44,68,96,.09)}
-}
-.offer-category:active{transform:scale(.992);box-shadow:0 4px 12px rgba(44,68,96,.08)}
-.offer-category:focus-within{outline:2px solid rgba(62,130,190,.18);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){
-  .offer-category{transition:none}
-}
-/* IMBAUAN PENGGUNAAN AKUN */
-.profile-notice{
-  display:flex;align-items:flex-start;gap:12px;margin-top:20px;padding:15px 16px;
-  border-radius:16px;background:linear-gradient(135deg,#FFF9E9,#FFF3D6);
-  border:1px solid #F0E2B8;color:#725D2D;
-  box-shadow:4px 4px 10px rgba(180,150,80,.08)
-}
-.profile-notice-icon{font-size:21px;line-height:1.4;flex-shrink:0}
-.profile-notice strong{display:block;font-size:13px;font-weight:900;margin-bottom:5px}
-.profile-notice p{font-size:12px;line-height:1.7;font-weight:700;margin:0;text-align:justify}
-@media(max-width:600px){
-  .profile-notice{padding:13px;gap:10px}
-  .profile-notice p{font-size:11px}
-}
 </style>
 </head>
 
@@ -458,14 +467,15 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
     <button class="close-menu" onclick="closeMenu()" aria-label="Tutup menu">×</button>
   </div>
   <div class="drawer-caption main">MENU UTAMA</div>
-  <a href="#beranda" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage()"><span class="nav-icon blue">🏠</span>Beranda</a>
+  <a href="#beranda" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage();closeAffiliatePage()"><span class="nav-icon blue">🏠</span>Beranda</a>
   <a href="#profil" class="nav-link" onclick="closeMenu();showProfile();"><span class="nav-icon coral">🪪</span>Akun Pengguna</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openBankVocabulary();"><span class="nav-icon blue">📚</span>Bank Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openMemoryVocabulary();"><span class="nav-icon purple">💡</span>Hafalan Kosakata</a>
   <a href="#menu-utama" class="nav-link" onclick="closeMenu();openExamVocabulary();"><span class="nav-icon green">📝</span>Ujian Kosakata</a>
   <a href="#penawaran" class="nav-link" onclick="closeMenu();openOfferPage();"><span class="nav-icon green">🔍</span>Jelajahi</a>
+  <a href="#afiliasi" class="nav-link" onclick="closeMenu();openAffiliatePage();"><span class="nav-icon purple">🛍️</span>Afiliasi</a>
   <div class="drawer-caption about">TENTANG HAFALIN KOREA</div>
-  <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
+  <a href="#tentang" class="nav-link" onclick="closeMenu();closeMemoryVocabulary();closeOfferPage();closeAffiliatePage()"><span class="nav-icon green">📜</span>Tentang HAFALIN KOREA</a>
   <div class="drawer-footer">Hafalan Kosa Kata Jadi Lebih Terasah!<br><strong>HAFALIN KOREA</strong></div>
 </nav>
 
@@ -484,6 +494,7 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="menu-card memory"><div class="menu-icon">💡</div><h3>Hafalan Kosakata</h3><p>Latih ingatan dan kemampuan menghafal.</p><button onclick="openMemoryVocabulary()">Mulai Hafalan</button></div>
       <div class="menu-card exam"><div class="menu-icon">📝</div><h3>Ujian Kosakata</h3><p>Uji kemampuan memahami kosakata Korea.</p><button onclick="openExamVocabulary()">Mulai Ujian</button></div>
       <div class="menu-card offer-menu"><div class="menu-icon">🔍</div><h3>Jelajahi</h3><p>Informasi akses website, kelas, dan produk pembelajaran.</p><button onclick="openOfferPage()">Lihat Penawaran</button></div>
+      <div class="menu-card affiliate-menu"><div class="menu-icon">🛍️</div><h3>Afiliasi</h3><p>Temukan merchandise dan produk pendukung belajar bahasa Korea.</p><button onclick="openAffiliatePage()">Lihat Produk</button></div>
     </div>
   </section>
 
@@ -496,10 +507,19 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <h2>Temukan Penawaran Kami</h2>
       <p>Tingkatkan kemampuan bahasa Korea bersama HAFALIN KOREA dan teman-teman kolaborasi kami.</p>
     </div>
-    <section class="offer-category offer-access" aria-labelledby="offer-access-title">
+    <section class="offer-category" aria-labelledby="offer-access-title">
       <h3 class="offer-category-title" id="offer-access-title">Penawaran Akses Website</h3>
       <article class="offer-listing">
-        <div class="offer-photo"><img src="penawaran/hafalin-akses-website.png" alt="Ilustrasi akses website HAFALIN KOREA" loading="lazy"></div>
+        <div class="offer-photo" role="img" aria-label="Ilustrasi akses website HAFALIN KOREA">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="110" fill="#EAF4FF"/><circle cx="96" cy="19" r="11" fill="#FFE3A6"/>
+            <rect x="13" y="17" width="94" height="68" rx="8" fill="#fff" stroke="#A8C6D9" stroke-width="2"/>
+            <path d="M13 29h94" stroke="#A8C6D9" stroke-width="2"/><circle cx="22" cy="23" r="2" fill="#F28B82"/><circle cx="29" cy="23" r="2" fill="#F6C66A"/><circle cx="36" cy="23" r="2" fill="#7FC9A4"/>
+            <rect x="22" y="38" width="34" height="37" rx="5" fill="#DDF2E5"/><text x="39" y="61" text-anchor="middle" font-size="16" font-weight="bold" fill="#237B57">한글</text>
+            <rect x="63" y="39" width="34" height="6" rx="3" fill="#A9C6E8"/><rect x="63" y="51" width="27" height="5" rx="2.5" fill="#C5D8E9"/><rect x="63" y="62" width="31" height="5" rx="2.5" fill="#C5D8E9"/>
+            <path d="M45 87h30l6 8H39z" fill="#8BAFC8"/><rect x="32" y="95" width="56" height="5" rx="2.5" fill="#6F91AA"/>
+          </svg>
+        </div>
         <div class="offer-details">
           <h4 class="offer-name">Paket Akses Belajar HAFALIN KOREA</h4>
           <p class="offer-manager">Pengelola: Tim HAFALIN KOREA</p>
@@ -511,10 +531,20 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </article>
     </section>
 
-    <section class="offer-category offer-classes" aria-labelledby="offer-classes-title">
+    <section class="offer-category" aria-labelledby="offer-classes-title">
       <h3 class="offer-category-title" id="offer-classes-title">Penawaran Kelas</h3>
       <article class="offer-listing">
-        <div class="offer-photo"><img src="penawaran/hafalin-kelas-bahasa-korea.png" alt="Ilustrasi kelas bahasa Korea" loading="lazy"></div>
+        <div class="offer-photo" role="img" aria-label="Ilustrasi kelas bahasa Korea">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="110" fill="#EAF8F0"/><rect x="12" y="12" width="96" height="48" rx="5" fill="#D8EAF5"/><rect x="18" y="18" width="84" height="36" rx="3" fill="#fff"/>
+            <text x="60" y="42" text-anchor="middle" font-size="19" font-weight="bold" fill="#287A59">안녕하세요</text>
+            <path d="M8 85h104" stroke="#B88B62" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="29" cy="70" r="9" fill="#E7B58E"/><path d="M17 91q2-15 12-15t12 15" fill="#6F9DC6"/>
+            <circle cx="60" cy="70" r="9" fill="#DDA77F"/><path d="M48 91q2-15 12-15t12 15" fill="#E5B85F"/>
+            <circle cx="91" cy="70" r="9" fill="#F0C39D"/><path d="M79 91q2-15 12-15t12 15" fill="#9B8ACB"/>
+            <rect x="20" y="95" width="80" height="7" rx="3" fill="#B88B62"/>
+          </svg>
+        </div>
         <div class="offer-details">
           <h4 class="offer-name">Kelas Bahasa Korea Pemula</h4>
           <p class="offer-manager">Pengelola: Mitra pengajar</p>
@@ -526,10 +556,18 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </article>
     </section>
 
-    <section class="offer-category offer-products" aria-labelledby="offer-products-title">
+    <section class="offer-category" aria-labelledby="offer-products-title">
       <h3 class="offer-category-title" id="offer-products-title">Penawaran Produk</h3>
       <article class="offer-listing">
-        <div class="offer-photo"><img src="penawaran/hafalin-produk-kosakata.png" alt="Ilustrasi produk kartu kosakata bahasa Korea" loading="lazy"></div>
+        <div class="offer-photo" role="img" aria-label="Ilustrasi produk kartu kosakata bahasa Korea">
+          <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="110" fill="#F3EEFF"/><rect x="17" y="22" width="47" height="65" rx="6" transform="rotate(-10 17 22)" fill="#fff" stroke="#B7A7DE" stroke-width="2"/>
+            <rect x="57" y="18" width="47" height="65" rx="6" transform="rotate(8 57 18)" fill="#fff" stroke="#B7A7DE" stroke-width="2"/>
+            <text x="39" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#6E58A6">책</text><path d="M28 62h22M28 69h18" stroke="#C5B9E4" stroke-width="3" stroke-linecap="round"/>
+            <text x="81" y="48" text-anchor="middle" font-size="17" font-weight="bold" fill="#6E58A6">단어</text><path d="M70 59h23M70 66h18" stroke="#C5B9E4" stroke-width="3" stroke-linecap="round"/>
+            <path d="M48 94l9-10 8 10" fill="#E5B85F"/><circle cx="57" cy="91" r="4" fill="#E5B85F"/>
+          </svg>
+        </div>
         <div class="offer-details">
           <h4 class="offer-name">Paket Kartu Kosakata Korea</h4>
           <p class="offer-manager">Pengelola: Mitra produk</p>
@@ -541,6 +579,56 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       </article>
     </section>
     <div class="offer-footnote">Nama, deskripsi, pengelola, dan gambar merupakan contoh tampilan. Detail resmi, harga, serta nomor WhatsApp akan diperbarui setelah dikonfirmasi. Tautan TikTok saat ini menggunakan satu profil untuk seluruh kategori penawaran.</div>
+  </section>
+
+  <section class="affiliate-section clay" id="afiliasi">
+    <div class="bank-top">
+      <h2>🛍️ Afiliasi HAFALIN KOREA</h2>
+      <button class="bank-back" onclick="closeAffiliatePage()">Kembali</button>
+    </div>
+    <div class="affiliate-intro">
+      <h2>Produk Pilihan untuk Belajar dan Bergaya</h2>
+      <p>Jelajahi berbagai kategori merchandise dan perlengkapan pendukung belajar bahasa Korea dari HAFALIN KOREA.</p>
+    </div>
+    <div class="affiliate-category-nav" role="group" aria-label="Kategori produk afiliasi">
+      <button type="button" class="affiliate-category-btn active" data-affiliate-category="topi" onclick="showAffiliateCategory('topi',this)">🧢 Topi</button>
+      <button type="button" class="affiliate-category-btn" data-affiliate-category="baju" onclick="showAffiliateCategory('baju',this)">👕 Baju & Kaos</button>
+      <button type="button" class="affiliate-category-btn" data-affiliate-category="buku" onclick="showAffiliateCategory('buku',this)">📚 Buku & Modul</button>
+      <button type="button" class="affiliate-category-btn" data-affiliate-category="kartu" onclick="showAffiliateCategory('kartu',this)">🗂️ Kartu Kosakata</button>
+      <button type="button" class="affiliate-category-btn" data-affiliate-category="alat-tulis" onclick="showAffiliateCategory('alat-tulis',this)">✏️ Alat Tulis</button>
+      <button type="button" class="affiliate-category-btn" data-affiliate-category="aksesoris" onclick="showAffiliateCategory('aksesoris',this)">🎒 Aksesori & Merchandise</button>
+    </div>
+    <section class="affiliate-panel active" data-affiliate-panel="topi">
+      <h3>🧢 Topi HAFALIN KOREA</h3>
+      <p>Topi dan penutup kepala bertema HAFALIN KOREA.</p>
+      <div class="affiliate-product-list" id="affiliateProducts-topi"></div>
+    </section>
+    <section class="affiliate-panel" data-affiliate-panel="baju">
+      <h3>👕 Baju & Kaos</h3>
+      <p>Pilihan pakaian dan kaos bertema bahasa Korea maupun HAFALIN KOREA.</p>
+      <div class="affiliate-product-list" id="affiliateProducts-baju"></div>
+    </section>
+    <section class="affiliate-panel" data-affiliate-panel="buku">
+      <h3>📚 Buku & Modul</h3>
+      <p>Buku, modul, dan bahan bacaan untuk mendukung pembelajaran bahasa Korea.</p>
+      <div class="affiliate-product-list" id="affiliateProducts-buku"></div>
+    </section>
+    <section class="affiliate-panel" data-affiliate-panel="kartu">
+      <h3>🗂️ Kartu Kosakata</h3>
+      <p>Kartu belajar untuk membantu mengenali dan mengulang kosakata bahasa Korea.</p>
+      <div class="affiliate-product-list" id="affiliateProducts-kartu"></div>
+    </section>
+    <section class="affiliate-panel" data-affiliate-panel="alat-tulis">
+      <h3>✏️ Alat Tulis</h3>
+      <p>Perlengkapan menulis dan mencatat untuk menemani kegiatan belajar.</p>
+      <div class="affiliate-product-list" id="affiliateProducts-alat-tulis"></div>
+    </section>
+    <section class="affiliate-panel" data-affiliate-panel="aksesoris">
+      <h3>🎒 Aksesori & Merchandise</h3>
+      <p>Aksesori dan merchandise pendukung dengan tema Korea dan HAFALIN KOREA.</p>
+      <div class="affiliate-product-list" id="affiliateProducts-aksesoris"></div>
+    </section>
+    <div class="affiliate-disclosure">CATATAN: Seluruh nama produk, ilustrasi ikon, dan harga pada katalog ini masih DUMMY untuk contoh tampilan, bukan produk atau penawaran sungguhan. Foto asli, harga resmi, mitra, dan tautan pembelian akan diperbarui setelah dikonfirmasi. Jika tautan afiliasi digunakan, keterangan afiliasi akan ditampilkan secara terbuka.</div>
   </section>
 
   <section class="bank-section clay" id="bankKosakata">
@@ -747,13 +835,6 @@ footer::before{left:8%;top:-45px}footer::after{right:8%;bottom:-45px}
       <div class="profile-item"><label>Tanggal Aktivasi</label><p id="profileCreated">-</p></div>
       <div class="profile-item"><label>Tanggal Expired</label><p id="profileExpires">-</p></div>
     </div>
-    <div class="profile-notice" role="note" aria-label="Imbauan penggunaan akun">
-      <div class="profile-notice-icon" aria-hidden="true">📢</div>
-      <div>
-        <strong>Imbauan</strong>
-        <p>Untuk keamanan dan kenyamanan bersama, mohon gunakan satu akun hanya pada satu perangkat. Terima kasih atas pengertiannya.</p>
-      </div>
-    </div>
     <div class="profile-actions"><button class="logout-button" onclick="logout()">Keluar dari Akun</button></div>
   </section>
 
@@ -922,6 +1003,7 @@ function renderProfile(user){
 }
 
 function showProfile(){
+  closeAffiliatePage();
   closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeExamVocabulary();
@@ -968,6 +1050,7 @@ async function callVocabularyFunction(body){
 }
 
 async function openBankVocabulary(){
+  closeAffiliatePage();
   closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeExamVocabulary();
@@ -1231,6 +1314,7 @@ let memoryTFQuestion=null;
 let memoryTFAnswered=false;
 
 async function openMemoryVocabulary(){
+  closeAffiliatePage();
   closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeBankVocabulary();
@@ -1478,6 +1562,7 @@ function shuffleExamItems(items){
 }
 
 async function openExamVocabulary(){
+  closeAffiliatePage();
   closeOfferPage();
   if(!currentUser){openLogin();return;}
   closeBankVocabulary();
@@ -1670,6 +1755,116 @@ function retryVocabularyExam(){
   startVocabularyExam();
 }
 
+/* AFILIASI PRODUK - HALAMAN PUBLIK */
+function openAffiliatePage(){
+  closeOfferPage();
+  closeBankVocabulary();
+  closeMemoryVocabulary();
+  closeExamVocabulary();
+  hideProfile();
+  document.getElementById("afiliasi").classList.add("show");
+  renderAffiliateProducts("topi");
+  document.getElementById("afiliasi").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeAffiliatePage(){
+  document.getElementById("afiliasi").classList.remove("show");
+}
+
+/* DATA DUMMY PRODUK AFILIASI
+   Semua nama dan harga di bawah hanya contoh tampilan, bukan penawaran sungguhan.
+   Ganti data ini setelah produk, harga, foto, dan tautan mitra dikonfirmasi.
+*/
+const affiliateProducts={
+  topi:[
+    {name:"Topi Baseball Hangeul",description:"Topi kasual dengan tulisan Hangeul.",price:"Contoh: Rp75.000",icon:"🧢"},
+    {name:"Topi Bucket Korea",description:"Model bucket hat untuk gaya santai.",price:"Contoh: Rp89.000",icon:"👒"},
+    {name:"Topi Snapback Hanguk",description:"Topi snapback bertema Korea.",price:"Contoh: Rp95.000",icon:"🧢"},
+    {name:"Topi Bordir Annyeong",description:"Topi dengan desain sapaan Korea.",price:"Contoh: Rp82.000",icon:"🧢"},
+    {name:"Topi Minimalis Korea",description:"Desain sederhana untuk sehari-hari.",price:"Contoh: Rp79.000",icon:"🧢"},
+    {name:"Topi HAFALIN Edition",description:"Contoh merchandise bertema HAFALIN KOREA.",price:"Contoh: Rp99.000",icon:"🎓"}
+  ],
+  baju:[
+    {name:"Kaos Hangeul Basic",description:"Kaos kasual dengan aksen tulisan Korea.",price:"Contoh: Rp95.000",icon:"👕"},
+    {name:"Kaos Annyeonghaseyo",description:"Kaos bertema sapaan bahasa Korea.",price:"Contoh: Rp105.000",icon:"👚"},
+    {name:"Kaos Hanguk Style",description:"Kaos grafis dengan tema Korea.",price:"Contoh: Rp110.000",icon:"👕"},
+    {name:"Hoodie Korean Class",description:"Hoodie untuk suasana belajar yang nyaman.",price:"Contoh: Rp185.000",icon:"🧥"},
+    {name:"Crewneck Hangeul",description:"Crewneck dengan desain tulisan Hangeul.",price:"Contoh: Rp165.000",icon:"🧥"},
+    {name:"Kaos HAFALIN Edition",description:"Contoh kaos merchandise HAFALIN KOREA.",price:"Contoh: Rp115.000",icon:"👕"}
+  ],
+  buku:[
+    {name:"Buku Belajar Hangeul",description:"Contoh buku pengenalan huruf Korea.",price:"Contoh: Rp45.000",icon:"📘"},
+    {name:"Modul Kosakata Pemula",description:"Materi kosakata Korea tingkat dasar.",price:"Contoh: Rp55.000",icon:"📗"},
+    {name:"Buku Latihan Menulis Korea",description:"Latihan menulis dan membaca Hangeul.",price:"Contoh: Rp49.000",icon:"📒"},
+    {name:"Panduan Percakapan Korea",description:"Contoh materi ungkapan sehari-hari.",price:"Contoh: Rp65.000",icon:"📙"},
+    {name:"Jurnal Belajar Bahasa Korea",description:"Buku catatan untuk rutinitas belajar.",price:"Contoh: Rp39.000",icon:"📔"},
+    {name:"Paket Modul HAFALIN",description:"Contoh paket modul belajar bertema Korea.",price:"Contoh: Rp89.000",icon:"📚"}
+  ],
+  kartu:[
+    {name:"Flashcard Hangeul",description:"Kartu latihan mengenali huruf Korea.",price:"Contoh: Rp35.000",icon:"🗂️"},
+    {name:"Kartu 100 Kosakata",description:"Kartu kosakata Korea dan artinya.",price:"Contoh: Rp49.000",icon:"🃏"},
+    {name:"Flashcard Kata Kerja",description:"Contoh kartu latihan kata kerja dasar.",price:"Contoh: Rp42.000",icon:"🗂️"},
+    {name:"Kartu Percakapan Harian",description:"Kartu ungkapan sederhana sehari-hari.",price:"Contoh: Rp45.000",icon:"💬"},
+    {name:"Kartu Tebak Arti",description:"Media latihan mengingat arti kosakata.",price:"Contoh: Rp39.000",icon:"🎴"},
+    {name:"Paket Flashcard HAFALIN",description:"Contoh paket kartu belajar HAFALIN.",price:"Contoh: Rp69.000",icon:"📇"}
+  ],
+  "alat-tulis":[
+    {name:"Buku Catatan Hangeul",description:"Notebook untuk mencatat kosakata baru.",price:"Contoh: Rp28.000",icon:"📓"},
+    {name:"Pulpen Gel Set",description:"Set pulpen untuk kegiatan belajar.",price:"Contoh: Rp25.000",icon:"🖊️"},
+    {name:"Stabilo Pastel",description:"Penanda warna pastel untuk catatan.",price:"Contoh: Rp32.000",icon:"🖍️"},
+    {name:"Sticky Notes Korea",description:"Catatan tempel untuk mengingat kosakata.",price:"Contoh: Rp18.000",icon:"🗒️"},
+    {name:"Pensil Mekanik",description:"Alat tulis untuk latihan Hangeul.",price:"Contoh: Rp22.000",icon:"✏️"},
+    {name:"Paket Alat Tulis Belajar",description:"Contoh paket perlengkapan belajar.",price:"Contoh: Rp59.000",icon:"🎒"}
+  ],
+  aksesoris:[
+    {name:"Gantungan Kunci Hangeul",description:"Aksesori kecil dengan tema tulisan Korea.",price:"Contoh: Rp20.000",icon:"🔑"},
+    {name:"Tote Bag Hanguk",description:"Tas kain untuk membawa perlengkapan belajar.",price:"Contoh: Rp55.000",icon:"👜"},
+    {name:"Stiker Hangeul Pack",description:"Paket stiker bertema bahasa Korea.",price:"Contoh: Rp15.000",icon:"✨"},
+    {name:"Pin Badge Korea",description:"Pin kecil untuk tas atau pakaian.",price:"Contoh: Rp18.000",icon:"📍"},
+    {name:"Lanyard HAFALIN",description:"Contoh tali kartu bertema HAFALIN KOREA.",price:"Contoh: Rp25.000",icon:"🎗️"},
+    {name:"Pouch Belajar Korea",description:"Pouch untuk menyimpan alat tulis.",price:"Contoh: Rp39.000",icon:"👝"}
+  ]
+};
+
+function affiliateEscapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function renderAffiliateProducts(category){
+  const container=document.getElementById("affiliateProducts-"+category);
+  if(!container)return;
+  const products=affiliateProducts[category]||[];
+  if(!products.length){
+    container.innerHTML='<div class="affiliate-empty"><strong>Produk akan segera hadir</strong>Informasi produk, foto, harga, dan tautan pembelian akan ditampilkan setelah tersedia.</div>';
+    return;
+  }
+  container.innerHTML='<div class="affiliate-product-grid">'+products.map(product=>{
+    const name=affiliateEscapeHTML(product.name);
+    const description=affiliateEscapeHTML(product.description);
+    const price=affiliateEscapeHTML(product.price);
+    const image=String(product.image||"");
+    const link=String(product.link||"");
+    const safeImage=/^(https?:\/\/|[A-Za-z0-9_./-]+$)/i.test(image)?affiliateEscapeHTML(image):"";
+    const safeLink=/^https?:\/\//i.test(link)?affiliateEscapeHTML(link):"";
+    const icon=affiliateEscapeHTML(product.icon||"🛍️");
+    const imageHTML=safeImage
+      ? '<img class="affiliate-product-image" src="'+safeImage+'" alt="'+name+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div class="affiliate-product-image-placeholder" style="display:none">'+icon+'</div>'
+      : '<div class="affiliate-product-image-placeholder">'+icon+'</div>';
+    const linkHTML=safeLink
+      ? '<a class="affiliate-product-link" href="'+safeLink+'" target="_blank" rel="noopener noreferrer sponsored">Lihat Produk ↗</a>'
+      : '<span class="affiliate-product-link" aria-disabled="true">Tautan segera hadir</span>';
+    return '<article class="affiliate-product-card">'+imageHTML+'<h4>'+name+'</h4><p>'+description+'</p><div class="affiliate-product-price">'+price+'</div>'+linkHTML+'</article>';
+  }).join("")+'</div>';
+}
+
+function showAffiliateCategory(category,button){
+  document.querySelectorAll(".affiliate-category-btn").forEach(item=>item.classList.toggle("active",item===button));
+  document.querySelectorAll(".affiliate-panel").forEach(panel=>panel.classList.toggle("active",panel.dataset.affiliatePanel===category));
+  renderAffiliateProducts(category);
+}
+
 /* PENAWARAN PUBLIK - TIDAK MEMERLUKAN LOGIN */
 const OFFER_WHATSAPP_NUMBERS={
   access:"",
@@ -1678,6 +1873,7 @@ const OFFER_WHATSAPP_NUMBERS={
 };
 
 function openOfferPage(){
+  closeAffiliatePage();
   closeBankVocabulary();
   closeMemoryVocabulary();
   closeExamVocabulary();
